@@ -20,9 +20,9 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          class="bg-card rounded border border-border px-4 py-3">
           <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
         </div>
       </div>
     </template>
@@ -32,10 +32,10 @@
     </template>
 
     <template #cell-code="{ item }">
-      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded" :class="CLS_FAMILLE[item.famille]">
+      <span class="text-xs font-mono font-bold px-2 py-0.5 rounded" :class="CLS_FAMILLE[item.famille]">
         {{ item.code }}
       </span>
-      <div class="text-[11px] text-muted-foreground">{{ libelleDuCode(item.code) }}</div>
+      <div class="text-xs text-muted-foreground">{{ libelleDuCode(item.code) }}</div>
     </template>
 
     <template #cell-famille="{ item }">
@@ -44,7 +44,7 @@
 
     <template #cell-periode="{ item }">
       <span class="text-xs">{{ fmtDate(item.debut) }}</span>
-      <div class="text-[11px] text-muted-foreground">
+      <div class="text-xs text-muted-foreground">
         {{ item.fin ? `au ${fmtDate(item.fin)}` : 'en cours' }}
       </div>
     </template>
@@ -59,18 +59,18 @@
       <span v-if="store.coutIndispo(item) != null" class="text-xs font-semibold text-danger">
         {{ fmtAr(store.coutIndispo(item)!) }}
       </span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-ot="{ item }">
-      <span v-if="item.ordreTravailId" class="font-mono text-[11px] text-primary">{{ item.ordreTravailId }}</span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-if="item.ordreTravailId" class="font-mono text-xs text-primary">{{ item.ordreTravailId }}</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded" :class="CLS_FAMILLE[item.famille]">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded" :class="CLS_FAMILLE[item.famille]">
             {{ item.code }}
           </span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.vehiculePlaque }}</div>
@@ -78,28 +78,28 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Début</div>{{ fmtDate(item.debut) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Fin</div>{{ item.fin ? fmtDate(item.fin) : 'en cours' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Durée</div>{{ store.dureeIndispo(item) }} jour(s)</div>
-          <div><div class="text-muted-foreground text-[11px]">Famille</div>{{ LIB_FAMILLE_INDISPO[item.famille] }}</div>
+          <div><div class="text-muted-foreground text-xs">Début</div>{{ fmtDate(item.debut) }}</div>
+          <div><div class="text-muted-foreground text-xs">Fin</div>{{ item.fin ? fmtDate(item.fin) : 'en cours' }}</div>
+          <div><div class="text-muted-foreground text-xs">Durée</div>{{ store.dureeIndispo(item) }} jour(s)</div>
+          <div><div class="text-muted-foreground text-xs">Famille</div>{{ LIB_FAMILLE_INDISPO[item.famille] }}</div>
         </div>
 
-        <p v-if="item.commentaire" class="text-[11px] text-muted-foreground leading-snug">
+        <p v-if="item.commentaire" class="text-xs text-muted-foreground leading-snug">
           {{ item.commentaire }}
         </p>
 
         <!-- Le coût réel de l'immobilisation, dès que le manque à gagner
              journalier est paramétré. C'est l'argument à présenter au client. -->
-        <div v-if="store.coutIndispo(item) != null" class="bg-danger-bg rounded-md px-2.5 py-2">
+        <div v-if="store.coutIndispo(item) != null" class="bg-danger-bg rounded px-2.5 py-2">
           <MentionSimulation groupe="immobilisation" texte="coût journalier simulé" class="mb-1" />
           <p class="text-base font-bold leading-none text-danger">{{ fmtAr(store.coutIndispo(item)!) }}</p>
-          <p class="text-[11px] text-danger/80 mt-1 leading-snug">
+          <p class="text-xs text-danger/80 mt-1 leading-snug">
             {{ store.dureeIndispo(item) }} jour(s) × {{ fmtAr(store.coutJournalierDe(item)!) }} de manque
             à gagner. Cette immobilisation relève de la famille
             {{ LIB_FAMILLE_INDISPO[item.famille].toLowerCase() }}.
           </p>
         </div>
-        <div v-else class="bg-background border border-border rounded-md px-2.5 py-2 text-[11px] text-muted-foreground leading-snug">
+        <div v-else class="bg-background border border-border rounded px-2.5 py-2 text-xs text-muted-foreground leading-snug">
           Les jours perdus sont comptés mais non valorisés : le coût d’immobilisation journalier
           n’est pas renseigné dans Paramétrage → Paramètres de l’atelier.
         </div>

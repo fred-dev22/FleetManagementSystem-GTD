@@ -1,6 +1,6 @@
 <template>
   <span
-    class="inline-flex items-center px-2.5 py-[3px] rounded-full text-[11px] font-medium whitespace-nowrap"
+    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap"
     :class="cfg.class"
   >
     {{ cfg.label }}

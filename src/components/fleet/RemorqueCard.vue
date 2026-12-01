@@ -20,53 +20,53 @@
     @cancel="handleCancel"
   >
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <FormSection title="Identification" :recaps="[current.plaque, current.type ?? '']">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">VIN</label>
               <input v-if="isEditMode" v-model="form.vin" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] font-mono text-foreground">{{ current.vin ?? '-' }}</span>
+              <span v-else class="text-sm font-mono text-foreground">{{ current.vin ?? '-' }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Plaque</label>
               <input v-if="isEditMode" v-model="form.plaque" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] font-mono font-semibold text-foreground">{{ current.plaque }}</span>
+              <span v-else class="text-sm font-mono font-semibold text-foreground">{{ current.plaque }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Type</label>
               <template v-if="isEditMode">
                 <SearchableDropdown v-model="form.type" :items="optform_type" />
               </template>
-              <span v-else class="text-[13px] text-foreground">{{ current.type ?? '-' }}</span>
+              <span v-else class="text-sm text-foreground">{{ current.type ?? '-' }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Capacité</label>
-              <span class="text-[13px] text-foreground">{{ current.capacite ? `${current.capacite} ${current.uniteCapacite ?? ''}` : '-' }}</span>
+              <span class="text-sm text-foreground">{{ current.capacite ? `${current.capacite} ${current.uniteCapacite ?? ''}` : '-' }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Date mise en circulation</label>
               <input v-if="isEditMode" v-model="form.dateMiseEnCirculation" type="date" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] text-foreground">{{ fmtDate(current.dateMiseEnCirculation) }}</span>
+              <span v-else class="text-sm text-foreground">{{ fmtDate(current.dateMiseEnCirculation) }}</span>
             </div>
           </div>
         </FormSection>
 
         <FormSection title="État & Attelage" :recaps="[statutLabel(current.statutAdmin), current.tracteurPlaque ?? 'Non attelée']">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Statut administratif</label>
               <template v-if="isEditMode">
                 <SearchableDropdown v-model="form.statutAdmin" :items="optform_statutAdmin" />
               </template>
-              <span v-else class="text-[13px]">
-                <span :class="['text-[11px] font-semibold px-2 py-0.5 rounded-full', statutClass(current.statutAdmin)]">{{ statutLabel(current.statutAdmin) }}</span>
+              <span v-else class="text-sm">
+                <span :class="['text-xs font-semibold px-2 py-0.5 rounded-full', statutClass(current.statutAdmin)]">{{ statutLabel(current.statutAdmin) }}</span>
               </span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Tracteur attelé</label>
-              <span class="text-[13px] font-mono text-foreground">{{ current.tracteurPlaque ?? '-' }}</span>
+              <span class="text-sm font-mono text-foreground">{{ current.tracteurPlaque ?? '-' }}</span>
             </div>
           </div>
         </FormSection>

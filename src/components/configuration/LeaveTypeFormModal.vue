@@ -37,7 +37,7 @@
         <div :class="cls.field">
           <label :class="cls.fieldLabel">Report maximum (jours)</label>
           <input type="number" min="0" v-model.number="form.maxCarryOver" :class="cls.fieldInput" />
-          <div class="text-[11px] text-muted-foreground mt-1">0 = aucun report autorisé</div>
+          <div class="text-xs text-muted-foreground mt-1">0 = aucun report autorisé</div>
         </div>
         <div :class="cls.field">
           <label :class="cls.fieldLabel">Préavis minimum (jours)</label>
@@ -66,7 +66,7 @@
         <div :class="cls.field">
           <label :class="cls.fieldLabel">Couleur dans le calendrier</label>
           <div class="flex flex-wrap gap-2 mt-1">
-            <button v-for="c in COLOR_OPTIONS" :key="c" type="button" class="w-8 h-8 rounded-md border-2 cursor-pointer flex items-center justify-center transition-transform" :class="form.color === c ? 'border-foreground scale-110' : 'border-transparent'" :style="{ background: c }" @click="form.color = c">
+            <button v-for="c in COLOR_OPTIONS" :key="c" type="button" class="w-8 h-8 rounded border-2 cursor-pointer flex items-center justify-center transition-transform" :class="form.color === c ? 'border-foreground scale-110' : 'border-transparent'" :style="{ background: c }" @click="form.color = c">
               <Check v-if="form.color === c" class="w-3.5 h-3.5 text-white" />
             </button>
           </div>
@@ -74,7 +74,7 @@
         <div :class="cls.field">
           <label :class="cls.fieldLabel">Icône</label>
           <div class="flex flex-wrap gap-1.5 mt-1">
-            <button v-for="ic in ICON_OPTIONS" :key="ic" type="button" class="w-9 h-9 rounded-md border cursor-pointer flex items-center justify-center text-base transition-colors" :class="form.icon === ic ? 'bg-primary/10 text-primary border-primary' : 'border-border bg-background text-muted-foreground hover:bg-card hover:text-foreground'" @click="form.icon = ic">
+            <button v-for="ic in ICON_OPTIONS" :key="ic" type="button" class="w-9 h-9 rounded border cursor-pointer flex items-center justify-center text-base transition-colors" :class="form.icon === ic ? 'bg-primary/10 text-primary border-primary' : 'border-border bg-background text-muted-foreground hover:bg-card hover:text-foreground'" @click="form.icon = ic">
               <component :is="ICON_LUCIDE_MAP[ic] ?? Calendar" class="w-4 h-4" aria-hidden="true" />
             </button>
           </div>

@@ -21,10 +21,10 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          class="bg-card rounded border border-border px-4 py-3">
           <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
-          <p v-if="k.cible" class="text-[11px] text-muted-foreground mt-0.5">{{ k.cible }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+          <p v-if="k.cible" class="text-xs text-muted-foreground mt-0.5">{{ k.cible }}</p>
         </div>
       </div>
     </template>
@@ -35,20 +35,20 @@
         @click="item.id && openCard(item.id)">
         {{ item.reference }}
       </button>
-      <div class="text-[11px] text-muted-foreground">{{ item.lieu }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.lieu }}</div>
     </template>
 
     <template #cell-vehicule="{ item }">
       <span class="font-mono text-xs">{{ item.vehiculePlaque }}</span>
-      <div v-if="item.chauffeurNom" class="text-[11px] text-muted-foreground">{{ item.chauffeurNom }}</div>
+      <div v-if="item.chauffeurNom" class="text-xs text-muted-foreground">{{ item.chauffeurNom }}</div>
     </template>
 
     <template #cell-gravite="{ item }">
-      <span v-if="item.gravite" class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+      <span v-if="item.gravite" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
         :class="LIB_GRAVITE_SINISTRE[item.gravite].cls">
         {{ LIB_GRAVITE_SINISTRE[item.gravite].label }}
       </span>
-      <div v-if="item.responsabiliteGtd != null" class="text-[11px] mt-0.5"
+      <div v-if="item.responsabiliteGtd != null" class="text-xs mt-0.5"
         :class="item.responsabiliteGtd ? 'text-danger' : 'text-muted-foreground'">
         {{ item.responsabiliteGtd ? 'responsabilité GTD' : 'tiers responsable' }}
       </div>
@@ -60,11 +60,11 @@
 
     <!-- L'indemnisation est suivie séparément du coût de réparation -->
     <template #cell-indemnisation="{ item }">
-      <span v-if="item.statutIndemnisation" class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+      <span v-if="item.statutIndemnisation" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
         :class="CLS_INDEMNISATION[item.statutIndemnisation]">
         {{ LIB_INDEMNISATION[item.statutIndemnisation] }}
       </span>
-      <div v-if="item.montantIndemniseAr" class="text-[11px] text-success mt-0.5">
+      <div v-if="item.montantIndemniseAr" class="text-xs text-success mt-0.5">
         {{ fmtAr(item.montantIndemniseAr) }}
       </div>
     </template>
@@ -82,7 +82,7 @@
     <!-- ══════════ POLICES ══════════ -->
     <template #cell-police="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.numeroPolice }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.compagnie }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.compagnie }}</div>
     </template>
 
     <template #cell-couverture="{ item }">
@@ -91,20 +91,20 @@
 
     <template #cell-echeance="{ item }">
       <span class="text-xs">{{ item.dateEcheance ? fmtDate(item.dateEcheance) : "-" }}</span>
-      <div v-if="item.dateEcheance" class="text-[11px]" :class="clsEcheance(item.dateEcheance)">
+      <div v-if="item.dateEcheance" class="text-xs" :class="clsEcheance(item.dateEcheance)">
         {{ libelleEcheance(item.dateEcheance) }}
       </div>
     </template>
 
     <template #cell-prime="{ item }">
       <span class="text-xs">{{ item.primeAnnuelleAr ? fmtAr(item.primeAnnuelleAr) : '-' }}</span>
-      <div v-if="item.franchiseAr" class="text-[11px] text-muted-foreground">
+      <div v-if="item.franchiseAr" class="text-xs text-muted-foreground">
         franchise {{ fmtAr(item.franchiseAr) }}
       </div>
     </template>
 
     <template #cell-statutPolice="{ item }">
-      <span v-if="item.statut" class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+      <span v-if="item.statut" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
         :class="LIB_STATUT_POLICE[item.statut].cls">
         {{ LIB_STATUT_POLICE[item.statut].label }}
       </span>
@@ -114,7 +114,7 @@
     <template #details-panel="{ item }">
       <div v-if="vue === 'sinistres'" class="flex flex-col gap-3">
         <div>
-          <span v-if="item.gravite" class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+          <span v-if="item.gravite" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
             :class="LIB_GRAVITE_SINISTRE[item.gravite].cls">
             {{ LIB_GRAVITE_SINISTRE[item.gravite].label }}
           </span>
@@ -126,25 +126,25 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-muted-foreground text-[11px]">Véhicule</div>
+            <div class="text-muted-foreground text-xs">Véhicule</div>
             <span class="font-mono">{{ item.vehiculePlaque }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}
+            <div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Dommages</div>
+            <div class="text-muted-foreground text-xs">Dommages</div>
             {{ item.montantDommagesAr ? fmtAr(item.montantDommagesAr) : '-' }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Reste à charge</div>
+            <div class="text-muted-foreground text-xs">Reste à charge</div>
             <span :class="(item.resteACharge ?? 0) > 0 ? 'text-danger font-medium' : 'text-success'">
               {{ item.resteACharge != null ? fmtAr(item.resteACharge) : '-' }}
             </span>
           </div>
         </div>
 
-        <div v-if="item.ordreTravailId" class="bg-info-bg text-info rounded-md px-2.5 py-2 text-[11px] leading-snug">
+        <div v-if="item.ordreTravailId" class="bg-info-bg text-info rounded px-2.5 py-2 text-xs leading-snug">
           Ordre de travail ouvert : <strong class="font-mono">{{ item.ordreTravailId }}</strong>
         </div>
 
@@ -155,7 +155,7 @@
 
       <div v-else class="flex flex-col gap-3">
         <div>
-          <span v-if="item.statut" class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+          <span v-if="item.statut" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
             :class="LIB_STATUT_POLICE[item.statut].cls">
             {{ LIB_STATUT_POLICE[item.statut].label }}
           </span>
@@ -165,19 +165,19 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Couverture</div>{{ item.couverture }}
+            <div class="text-muted-foreground text-xs">Couverture</div>{{ item.couverture }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Véhicule</div>
+            <div class="text-muted-foreground text-xs">Véhicule</div>
             <span class="font-mono">{{ item.vehiculePlaque }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Échéance</div>{{ fmtDate(item.dateEcheance) }}
+            <div class="text-muted-foreground text-xs">Échéance</div>{{ fmtDate(item.dateEcheance) }}
           </div>
         </div>
 
         <div v-if="item.statut === 'expiree'"
-          class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           Police expirée. Le véhicule ne devrait pas rouler tant qu’elle n’est pas renouvelée.
         </div>
       </div>
@@ -260,7 +260,7 @@ const pageSize    = ref(15)
 const selectedId  = ref<string | null>(null)
 
 const CLS_INDEMNISATION: Record<StatutIndemnisation, string> = {
-  non_declare: 'bg-gray-100 text-gray-500',
+  non_declare: 'bg-muted text-muted-foreground',
   declare:     'bg-info-bg text-info',
   expertise:   'bg-warning-bg text-warning',
   accepte:     'bg-primary/10 text-primary',

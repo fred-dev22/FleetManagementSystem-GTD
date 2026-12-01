@@ -48,7 +48,7 @@
     </template>
 
     <template #cell-code="{ item }">
-      <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">{{ item.code }}</span>
+      <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">{{ item.code }}</span>
     </template>
     <template #cell-nom="{ item }">
       <button class="font-medium text-foreground hover:text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer text-left" @click="openCard(item.id)">
@@ -59,10 +59,10 @@
       <span class="text-muted-foreground text-xs">{{ item.ville }}</span>
     </template>
     <template #cell-type="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', typeBadge(item.type)]">{{ item.type }}</span>
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', typeBadge(item.type)]">{{ item.type }}</span>
     </template>
     <template #cell-statut="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', item.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground border border-border']">
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', item.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground border border-border']">
         {{ item.actif ? 'Actif' : 'Inactif' }}
       </span>
     </template>
@@ -70,13 +70,13 @@
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">{{ item.code }}</span>
+          <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">{{ item.code }}</span>
           <div class="text-sm font-semibold text-foreground mt-1.5">{{ item.nom }}</div>
           <div class="text-xs text-muted-foreground">{{ item.ville }}{{ item.region ? ` · ${item.region}` : '' }}</div>
         </div>
         <div class="flex gap-2 flex-wrap">
-          <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', typeBadge(item.type)]">{{ item.type }}</span>
-          <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', item.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground border border-border']">
+          <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', typeBadge(item.type)]">{{ item.type }}</span>
+          <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', item.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground border border-border']">
             {{ item.actif ? 'Actif' : 'Inactif' }}
           </span>
         </div>
@@ -87,7 +87,7 @@
 
     <template #empty>
       <MapPinned class="w-8 h-8" />
-      <p class="text-[13px]">Aucun site trouvé</p>
+      <p class="text-sm">Aucun site trouvé</p>
     </template>
 
     <SiteCard v-if="openCardId !== null" :sites="store.sites" :site-id="openCardId" @close="openCardId = null" />
@@ -109,8 +109,8 @@ import { useSitesStore } from '../../stores/sites'
 
 const store = useSitesStore()
 
-const kpiItem = 'bg-card border border-border rounded-lg px-3.5 py-3 flex items-center gap-3'
-const kpiIcon = 'w-9 h-9 rounded-lg flex items-center justify-center shrink-0'
+const kpiItem = 'bg-card border border-border rounded px-3.5 py-3 flex items-center gap-3'
+const kpiIcon = 'w-9 h-9 rounded flex items-center justify-center shrink-0'
 const kpiVal  = 'text-[22px] font-bold leading-none'
 const kpiLbl  = 'text-xs text-muted-foreground mt-0.5'
 

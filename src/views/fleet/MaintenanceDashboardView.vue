@@ -11,20 +11,20 @@
     <!-- ═══ Indicateurs, mêmes tuiles que les autres pages ═══ -->
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-3.5">
       <div v-for="k in kpis" :key="k.label"
-        class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+        class="bg-card rounded border border-border px-4 py-3">
         <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-        <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
-        <p v-if="k.cible" class="text-[11px] text-muted-foreground mt-0.5">{{ k.cible }}</p>
+        <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+        <p v-if="k.cible" class="text-xs text-muted-foreground mt-0.5">{{ k.cible }}</p>
       </div>
     </div>
 
     <!-- Onglets, même style que Configuration et fiche conducteur -->
     <div class="flex gap-1 border-b border-border mb-3.5 overflow-x-auto">
       <button v-for="t in onglets" :key="t.key" @click="onglet = t.key"
-        class="px-3.5 py-2 text-[13px] font-medium border-b-2 -mb-px transition-colors whitespace-nowrap cursor-pointer bg-transparent"
-        :class="onglet === t.key ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'">
+        class="px-3 py-2 text-sm border-b-2 -mb-px transition whitespace-nowrap cursor-pointer bg-transparent"
+        :class="onglet === t.key ? 'border-primary text-primary font-medium' : 'border-transparent text-muted-foreground hover:text-card-foreground'">
         {{ t.label }}
-        <span v-if="t.badge" class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-danger-bg text-danger">{{ t.badge }}</span>
+        <span v-if="t.badge" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-danger-bg text-danger">{{ t.badge }}</span>
       </button>
     </div>
 
@@ -35,7 +35,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><CalendarClock class="w-4 h-4 text-primary" /> Échéances à venir</h2>
-          <span class="text-[11px] text-muted-foreground">
+          <span class="text-xs text-muted-foreground">
           </span>
         </div>
 
@@ -58,20 +58,20 @@
               <td :class="L.td"><span class="text-xs">{{ e.operationLibelle }}</span></td>
               <td :class="L.td"><span class="text-xs text-muted-foreground">{{ LIB_SOUS_SYSTEME[e.sousSysteme] }}</span></td>
               <td :class="L.td">
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">
                   {{ LIB_NATURE_OPERATION[e.nature] }}
                 </span>
               </td>
               <td :class="L.td">
                 <span v-if="e.kmProchain" class="text-xs">{{ e.kmProchain.toLocaleString('fr-FR') }} km</span>
-                <div v-if="e.kmRestants != null" class="text-[11px]"
+                <div v-if="e.kmRestants != null" class="text-xs"
                   :class="e.kmRestants < 0 ? 'text-danger font-medium' : 'text-muted-foreground'">
                   {{ e.kmRestants < 0 ? `dépassée de ${Math.abs(e.kmRestants).toLocaleString('fr-FR')} km`
                                       : `dans ${e.kmRestants.toLocaleString('fr-FR')} km` }}
                 </div>
               </td>
               <td :class="L.td">
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="CLS_ECHEANCE[e.statut]">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_ECHEANCE[e.statut]">
                   {{ LIB_ECHEANCE[e.statut] }}
                 </span>
               </td>
@@ -79,7 +79,7 @@
           </tbody>
         </table>
 
-        <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+        <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
           Le déclenchement se fait au premier des deux seuils atteint - kilométrage ou date.
           Le plan constructeur du SINOTRUCK HOWO NX-400 sert de référence, il reste modifiable.
         </p>
@@ -103,17 +103,17 @@
           <tbody>
             <tr :class="L.rowHover">
               <td :class="L.td"><span class="text-xs font-medium">MTTR</span></td>
-              <td :class="L.td"><span class="text-[11px] text-muted-foreground">Durée moyenne ouverture → clôture</span></td>
+              <td :class="L.td"><span class="text-xs text-muted-foreground">Durée moyenne ouverture → clôture</span></td>
               <td :class="L.td"><span class="text-xs font-semibold">{{ store.mttrHeures != null ? store.mttrHeures + ' h' : '-' }}</span></td>
             </tr>
             <tr :class="L.rowHover">
               <td :class="L.td"><span class="text-xs font-medium">MTBF</span></td>
-              <td :class="L.td"><span class="text-[11px] text-muted-foreground">Kilomètres moyens entre deux pannes</span></td>
+              <td :class="L.td"><span class="text-xs text-muted-foreground">Kilomètres moyens entre deux pannes</span></td>
               <td :class="L.td"><span class="text-xs font-semibold">{{ store.mtbfKm != null ? store.mtbfKm.toLocaleString('fr-FR') + ' km' : '-' }}</span></td>
             </tr>
             <tr :class="L.rowHover">
               <td :class="L.td"><span class="text-xs font-medium">Ratio préventif</span></td>
-              <td :class="L.td"><span class="text-[11px] text-muted-foreground">Préventifs ÷ total des ordres</span></td>
+              <td :class="L.td"><span class="text-xs text-muted-foreground">Préventifs ÷ total des ordres</span></td>
               <td :class="L.td">
                 <span class="text-xs font-semibold" :class="(store.ratioPreventif ?? 0) >= 60 ? 'text-success' : 'text-danger'">
                   {{ store.ratioPreventif != null ? store.ratioPreventif + ' %' : '-' }}
@@ -122,13 +122,13 @@
             </tr>
             <tr :class="L.rowHover">
               <td :class="L.td"><span class="text-xs font-medium">Ratio humain / technique</span></td>
-              <td :class="L.td"><span class="text-[11px] text-muted-foreground">Jours perdus humains ÷ techniques</span></td>
+              <td :class="L.td"><span class="text-xs text-muted-foreground">Jours perdus humains ÷ techniques</span></td>
               <td :class="L.td"><span class="text-xs font-semibold">{{ store.ratioHumainTechnique ?? '-' }}</span></td>
             </tr>
           </tbody>
         </table>
 
-        <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+        <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
           Le MTBF est exprimé en kilomètres : GTD ne relève pas d’heures de fonctionnement moteur.
           La cible du ratio préventif est de 60 % au cahier des charges.
         </p>
@@ -147,7 +147,7 @@
               <span class="text-xs text-foreground">{{ LIB_SOUS_SYSTEME[p.sousSysteme] }}</span>
               <span class="text-xs font-semibold">{{ p.nb }}</span>
             </div>
-            <div class="h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div class="h-2 rounded-full bg-muted overflow-hidden">
               <div class="h-full bg-primary rounded-full"
                 :style="{ width: (p.nb / maxPannes * 100) + '%' }" />
             </div>
@@ -165,13 +165,13 @@
               <span class="text-xs text-foreground">{{ LIB_FAMILLE_INDISPO[famille as FamilleIndispo] }}</span>
               <span class="text-xs font-semibold">{{ jours }} j</span>
             </div>
-            <div class="h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div class="h-2 rounded-full bg-muted overflow-hidden">
               <div class="h-full rounded-full" :class="CLS_FAMILLE[famille as FamilleIndispo]"
                 :style="{ width: (totalJours ? (jours as number) / totalJours * 100 : 0) + '%' }" />
             </div>
           </div>
         </div>
-        <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+        <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
           Les jours perdus sont comptés mais non valorisés : le coût d’immobilisation journalier
           n’a pas été communiqué par GTD.
         </p>
@@ -184,7 +184,7 @@
     <div v-else-if="onglet === 'couts'" :class="L.card">
       <div :class="L.cardHeader">
         <h2 :class="L.cardTitle"><Coins class="w-4 h-4 text-primary" /> Coûts par ordre de travail</h2>
-        <span class="text-[11px] text-muted-foreground">pièces et sous-traitance</span>
+        <span class="text-xs text-muted-foreground">pièces et sous-traitance</span>
       </div>
 
       <table :class="L.table">
@@ -203,7 +203,7 @@
               <span class="text-xs">{{ o.sousSysteme ? LIB_SOUS_SYSTEME[o.sousSysteme] : '-' }}</span>
             </td>
             <td :class="L.td">
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full"
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full"
                 :class="o.typeMaintenance === 'preventif' ? 'bg-success-bg text-success' : 'bg-info-bg text-info'">
                 {{ LIB_TYPE_MAINTENANCE[o.typeMaintenance] }}
               </span>
@@ -213,9 +213,9 @@
         </tbody>
       </table>
 
-      <div class="flex items-start gap-2.5 bg-background border border-border rounded-lg px-3.5 py-2.5 mt-3">
+      <div class="flex items-start gap-2.5 bg-background border border-border rounded px-3.5 py-2.5 mt-3">
         <FileQuestion class="w-4 h-4 shrink-0 mt-px text-muted-foreground" />
-        <p class="text-[11px] text-muted-foreground leading-relaxed">
+        <p class="text-xs text-muted-foreground leading-relaxed">
           Le coût au kilomètre et le coût moyen par sous-système ne sont pas produits : ils supposent
           le tarif horaire de la main-d’œuvre interne, que GTD n’a pas communiqué. Seules les pièces
           et la sous-traitance sont valorisées.
@@ -258,7 +258,7 @@ const LIB_ECHEANCE: Record<EcheanceEntretien['statut'], string> = {
 }
 
 const CLS_ECHEANCE: Record<EcheanceEntretien['statut'], string> = {
-  a_venir:  'bg-gray-100 text-gray-600',
+  a_venir:  'bg-muted text-muted-foreground',
   proche:   'bg-warning-bg text-warning',
   depassee: 'bg-danger-bg text-danger',
 }

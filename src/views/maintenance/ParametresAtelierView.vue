@@ -11,7 +11,7 @@
     </div>
 
     <!-- <div v-if="store.groupesSimules.length"
-      class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3.5">
+      class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3.5">
       <FlaskConical class="w-4 h-4 shrink-0 mt-px" />
       <div class="text-xs leading-relaxed">
         <strong>{{ store.groupesSimules.length }} valeur(s) de simulation en service.</strong>
@@ -22,7 +22,7 @@
       </div>
     </div>
 
-    <div v-else class="flex items-start gap-2.5 bg-success-bg text-success rounded-lg px-3.5 py-2.5 mb-3.5">
+    <div v-else class="flex items-start gap-2.5 bg-success-bg text-success rounded px-3.5 py-2.5 mb-3.5">
       <BadgeCheck class="w-4 h-4 shrink-0 mt-px" />
     </div> -->
 
@@ -64,19 +64,19 @@
         </div>
 
         <div v-if="store.capaciteRenseignee"
-          class="mt-3 rounded-lg bg-background border border-border px-3.5 py-2.5">
+          class="mt-3 rounded bg-background border border-border px-3.5 py-2.5">
           <div class="grid grid-cols-2 gap-3">
             <div>
               <p class="text-lg font-bold leading-none text-foreground">
                 {{ store.capaciteHeuresParJour }} h
               </p>
-              <p class="text-[11px] text-muted-foreground mt-1">Capacité par jour</p>
+              <p class="text-xs text-muted-foreground mt-1">Capacité par jour</p>
             </div>
             <div>
               <p class="text-lg font-bold leading-none text-foreground">
                 {{ store.capaciteHeuresParSemaine }} h
               </p>
-              <p class="text-[11px] text-muted-foreground mt-1">Capacité par semaine</p>
+              <p class="text-xs text-muted-foreground mt-1">Capacité par semaine</p>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@
         </div>
 
         <button
-          class="mt-3 text-[11px] font-medium text-primary bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1"
+          class="mt-3 text-xs font-medium text-primary bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1"
           @click="detailSpecialite = !detailSpecialite"
         >
           <ChevronRight class="w-3 h-3 transition-transform" :class="detailSpecialite ? 'rotate-90' : ''" />
@@ -141,7 +141,7 @@
         </div>
 
         <button
-          class="mt-3 text-[11px] font-medium text-primary bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1"
+          class="mt-3 text-xs font-medium text-primary bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1"
           @click="detailTypeVehicule = !detailTypeVehicule"
         >
           <ChevronRight class="w-3 h-3 transition-transform" :class="detailTypeVehicule ? 'rotate-90' : ''" />
@@ -164,11 +164,11 @@
         </div>
 
         <div v-if="store.coutTotalImmobilisations != null"
-          class="mt-3 rounded-lg bg-danger-bg px-3.5 py-2.5">
+          class="mt-3 rounded bg-danger-bg px-3.5 py-2.5">
           <p class="text-lg font-bold leading-none text-danger">
             {{ fmtAr(store.coutTotalImmobilisations) }}
           </p>
-          <p class="text-[11px] text-danger/80 mt-1">
+          <p class="text-xs text-danger/80 mt-1">
             Coût des {{ totalJoursPerdus }} jours d’immobilisation enregistrés
           </p>
         </div>
@@ -189,7 +189,7 @@
             <component :is="manquants.length ? EyeOff : Eye" class="w-4 h-4 text-primary" />
             Indicateurs et formules de calcul
           </h2>
-          <span class="text-[11px]" :class="manquants.length ? 'text-warning' : 'text-success'">
+          <span class="text-xs" :class="manquants.length ? 'text-warning' : 'text-success'">
             {{ calcules.length }} calculé(s) sur {{ INDICATEURS.length }}
           </span>
         </div>
@@ -206,11 +206,11 @@
             <tr v-for="i in INDICATEURS" :key="i.cle" :class="L.rowHover">
               <td :class="L.td">
                 <span class="text-xs font-medium">{{ i.libelle }}</span>
-                <span class="text-[10px] text-muted-foreground block">{{ i.unite }}</span>
+                <span class="text-xs text-muted-foreground block">{{ i.unite }}</span>
               </td>
 
               <td :class="L.td">
-                <code class="text-[11px] font-mono text-foreground bg-background rounded px-1.5 py-0.5 inline-block leading-relaxed">
+                <code class="text-xs font-mono text-foreground bg-background rounded px-1.5 py-0.5 inline-block leading-relaxed">
                   {{ i.formule }}
                 </code>
               </td>
@@ -219,7 +219,7 @@
               <!-- <td :class="L.td">
                 <div class="flex flex-col gap-1.5">
                   <div v-for="t in i.termes" :key="t.cle" class="flex items-center gap-1.5">
-                    <span class="text-[11px] text-muted-foreground w-36 shrink-0">{{ t.libelle }}</span>
+                    <span class="text-xs text-muted-foreground w-36 shrink-0">{{ t.libelle }}</span>
                     <input
                       v-if="t.saisissable"
                       :value="t.valeur()" type="number" min="0" :step="t.pas ?? 1"
@@ -230,7 +230,7 @@
                     />
                     <span v-else class="text-xs font-medium text-foreground">
                       {{ t.valeur() != null ? Number(t.valeur()).toLocaleString('fr-FR') : '-' }}
-                      <span class="text-[10px] text-muted-foreground">{{ t.origine }}</span>
+                      <span class="text-xs text-muted-foreground">{{ t.origine }}</span>
                     </span>
                   </div>
                 </div>
@@ -240,19 +240,19 @@
                 <span v-if="i.resultat() != null" class="text-sm font-bold text-foreground">
                   {{ i.format(i.resultat()!) }}
                 </span>
-                <span v-else class="text-[11px] text-warning leading-snug block">
+                <span v-else class="text-xs text-warning leading-snug block">
                   Masqué : {{ i.manque() }}
                 </span>
               </td>
 
               <td :class="L.td">
-                <span class="text-[11px] text-muted-foreground">{{ i.ecran }}</span>
+                <span class="text-xs text-muted-foreground">{{ i.ecran }}</span>
               </td>
             </tr>
           </tbody>
         </table>
 
-        <!-- <div class="flex items-start gap-2.5 bg-info-bg text-info rounded-lg px-3.5 py-2.5 mt-3">
+        <!-- <div class="flex items-start gap-2.5 bg-info-bg text-info rounded px-3.5 py-2.5 mt-3">
           <Info class="w-4 h-4 shrink-0 mt-px" />
         </div> -->
       <!--</div> -->

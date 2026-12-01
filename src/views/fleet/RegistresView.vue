@@ -20,13 +20,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@
         class="text-xs font-medium px-2 py-0.5 rounded-full">{{ LIB_APTITUDE[item.aptitude].label }}</span>
       <span v-else-if="item.positif === false" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Négatif</span>
       <span v-else-if="item.positif === true" class="text-xs font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">Positif</span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-validite="{ item }">
@@ -90,15 +90,15 @@
         :class="+new Date(item.valableJusquau) < Date.now() ? 'text-danger font-medium' : ''">
         {{ fmtDate(item.valableJusquau) }}
       </span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
       <div v-if="item.valableJusquau && +new Date(item.valableJusquau) < Date.now()"
-        class="text-[11px] text-danger">Affectation bloquée</div>
+        class="text-xs text-danger">Affectation bloquée</div>
     </template>
 
     <!-- ══════════ REMONTÉES CHAUFFEURS ══════════ -->
     <template #cell-auteur="{ item }">
       <span class="font-medium text-foreground">{{ item.chauffeurNom }}</span>
-      <div v-if="item.vehiculePlaque" class="text-[11px] text-muted-foreground font-mono">{{ item.vehiculePlaque }}</div>
+      <div v-if="item.vehiculePlaque" class="text-xs text-muted-foreground font-mono">{{ item.vehiculePlaque }}</div>
     </template>
 
     <template #cell-categorie="{ item }">
@@ -126,7 +126,7 @@
       <span class="text-xs font-medium">
         {{ item.moment === 'chargement' ? 'Safe to Load' : 'Safe to Unload' }}
       </span>
-      <div class="text-[11px] text-muted-foreground font-mono">{{ item.voyageRef }}</div>
+      <div class="text-xs text-muted-foreground font-mono">{{ item.voyageRef }}</div>
     </template>
 
     <template #cell-site="{ item }">
@@ -135,7 +135,7 @@
 
     <template #cell-dateSafe="{ item }">
       <span class="text-xs">{{ fmtDateTime(item.date) }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.controleur }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.controleur }}</div>
     </template>
 
     <template #cell-anomalies="{ item }">
@@ -151,7 +151,7 @@
     <!-- ══════════ NON-CONFORMITÉS CLIENT ══════════ -->
     <template #cell-reference="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.reference }}</span>
-      <div v-if="item.voyageRef" class="text-[11px] text-muted-foreground font-mono">{{ item.voyageRef }}</div>
+      <div v-if="item.voyageRef" class="text-xs text-muted-foreground font-mono">{{ item.voyageRef }}</div>
     </template>
 
     <template #cell-client="{ item }">
@@ -189,14 +189,14 @@
           <div class="text-xs text-muted-foreground">{{ item.type ? LIB_EXAMEN[item.type] : '' }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Date</div>{{ fmtDate(item.date) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Valable jusqu’au</div>{{ fmtDate(item.valableJusquau) }}</div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Praticien</div>{{ item.praticien ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Date</div>{{ fmtDate(item.date) }}</div>
+          <div><div class="text-muted-foreground text-xs">Valable jusqu’au</div>{{ fmtDate(item.valableJusquau) }}</div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Praticien</div>{{ item.praticien ?? '-' }}</div>
         </div>
-        <div v-if="item.restrictions" class="bg-warning-bg text-warning rounded-md px-2.5 py-2 text-[11px]">
+        <div v-if="item.restrictions" class="bg-warning-bg text-warning rounded px-2.5 py-2 text-xs">
           {{ item.restrictions }}
         </div>
-        <div v-if="item.observation" class="text-[11px] text-muted-foreground">{{ item.observation }}</div>
+        <div v-if="item.observation" class="text-xs text-muted-foreground">{{ item.observation }}</div>
       </div>
 
       <!-- Remontées -->
@@ -210,10 +210,10 @@
         </div>
         <div v-if="item.description" class="text-xs text-foreground leading-relaxed">{{ item.description }}</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Événement</div>{{ fmtDate(item.dateEvenement) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Remontée</div>{{ fmtDate(item.dateRemontee) }}</div>
+          <div><div class="text-muted-foreground text-xs">Événement</div>{{ fmtDate(item.dateEvenement) }}</div>
+          <div><div class="text-muted-foreground text-xs">Remontée</div>{{ fmtDate(item.dateRemontee) }}</div>
         </div>
-        <div v-if="item.reponse" class="bg-success-bg text-success rounded-md px-2.5 py-2 text-[11px]">
+        <div v-if="item.reponse" class="bg-success-bg text-success rounded px-2.5 py-2 text-xs">
           {{ item.reponse }}
         </div>
         <button v-if="item.statut !== 'close'" :class="L.btnOutline" class="w-full justify-center"
@@ -241,10 +241,10 @@
             <component :is="pt.conforme === false ? XCircle : CheckCircle2" class="w-3 h-3 shrink-0 mt-0.5"
               :class="pt.conforme === false ? 'text-danger' : 'text-success'" />
             <div class="min-w-0">
-              <p class="text-[11px]" :class="pt.conforme === false ? 'text-danger font-medium' : 'text-foreground'">
+              <p class="text-xs" :class="pt.conforme === false ? 'text-danger font-medium' : 'text-foreground'">
                 {{ pt.libelle }}
               </p>
-              <p v-if="pt.observation" class="text-[10px] text-muted-foreground">{{ pt.observation }}</p>
+              <p v-if="pt.observation" class="text-xs text-muted-foreground">{{ pt.observation }}</p>
             </div>
           </li>
         </ul>
@@ -261,10 +261,10 @@
         </div>
         <div class="text-xs text-foreground leading-relaxed">{{ item.description }}</div>
         <div class="flex flex-col gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Cause immédiate</div>{{ item.causeImmediate ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Cause profonde</div>{{ item.causeProfonde ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Action corrective</div>{{ item.actionCorrective ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Responsable</div>{{ item.responsable ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Cause immédiate</div>{{ item.causeImmediate ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Cause profonde</div>{{ item.causeProfonde ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Action corrective</div>{{ item.actionCorrective ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Responsable</div>{{ item.responsable ?? '-' }}</div>
         </div>
         <button v-if="item.statut !== 'close'" :class="L.btnOutline" class="w-full justify-center"
           @click="item.id && store.cloturerNCR(item.id)">
@@ -503,7 +503,7 @@ const CLS_REMONTEE: Record<StatutRemontee, string> = {
   close:    'bg-success-bg text-success',
 }
 const CLS_GRAVITE_NCR: Record<GraviteNCR, string> = {
-  mineure:  'bg-gray-100 text-gray-600',
+  mineure:  'bg-muted text-muted-foreground',
   majeure:  'bg-warning-bg text-warning',
   critique: 'bg-danger-bg text-danger',
 }

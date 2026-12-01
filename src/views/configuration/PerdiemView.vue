@@ -1,11 +1,11 @@
 <template>
-  <div class="px-7 py-6 flex flex-col gap-4">
+  <div class="px-2 py-4 flex flex-col gap-4">
 
         <!-- En-tête -->
         <div class="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 class="text-xl font-bold text-foreground">Perdiems</h1>
-            <p class="text-[13px] text-muted-foreground mt-0.5">Taux de per diem par catégorie d'employé</p>
+            <p class="text-sm text-muted-foreground mt-0.5">Taux de per diem par catégorie d'employé</p>
           </div>
           <button :class="L.btnPrimary" @click="openAdd">
             <Plus class="w-4 h-4" />
@@ -14,7 +14,7 @@
         </div>
 
         <!-- Banner avertissement -->
-        <div class="flex items-start gap-2.5 bg-warning-bg border-l-4 border-warning rounded-md px-4 py-3 text-[13px] text-foreground leading-relaxed">
+        <div class="flex items-start gap-2.5 bg-warning-bg border-l-4 border-warning rounded px-4 py-3 text-sm text-foreground leading-relaxed">
           <TriangleAlert class="w-4 h-4 text-warning shrink-0 mt-px" />
           <span>
             Les montants affichés sont <strong>provisoires</strong>.
@@ -24,7 +24,7 @@
 
         <!-- Table perdiems -->
         <div :class="L.tableCard">
-          <table class="w-full border-collapse text-[13px]">
+          <table class="w-full border-collapse text-sm">
             <thead>
               <tr>
                 <th :class="thUpper">Catégorie</th>
@@ -35,7 +35,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="pd in calendar.perdiemRates ?? []" :key="pd.id" class="hover:bg-background">
+              <tr v-for="pd in calendar.perdiemRates ?? []" :key="pd.id" class="hover:bg-accent">
                 <td :class="[tdCell, 'font-semibold text-foreground']">{{ pd.category }}</td>
                 <td :class="[tdCell, 'text-muted-foreground text-xs']">{{ pd.description }}</td>
                 <td :class="[tdCell, 'font-semibold text-foreground']">{{ pd.ratePerDay.toLocaleString('fr-FR') }}</td>
@@ -106,9 +106,9 @@ const calStore  = useCalendarStore()
 const { calendar } = storeToRefs(calStore)
 
 // ── Classes du design system ─────────────────────────────────
-const thUpper = 'px-4 py-2.5 text-left text-[11px] font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
+const thUpper = 'px-4 py-2.5 text-left text-xs font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
 const tdCell = 'px-4 py-3 border-b border-border'
-const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded-md bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
+const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
 
 const showModal  = ref(false)
 const editingId  = ref<string | null>(null)

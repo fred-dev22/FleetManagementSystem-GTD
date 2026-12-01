@@ -1,77 +1,80 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-primary/10 max-[480px]:items-start max-[480px]:p-4">
-    <div class="bg-card rounded-xl p-10 w-full max-w-[420px] shadow-[0_2px_16px_rgba(0,0,0,0.08)] max-[480px]:p-6 max-[480px]:w-[90%] max-[480px]:my-4">
-
-      <div class="flex justify-center mb-4">
-        <img src="@/assets/logo-gtd.png" class="h-14 w-auto object-contain bg-white rounded-lg px-2 py-1" alt="GTD Logo" />
-      </div>
-
-      <h1 class="text-[22px] font-bold text-foreground text-center mb-2">{{ t('login.title') }}</h1>
-      <p class="text-[13px] text-muted-foreground text-center mb-6">{{ t('login.subtitle') }}</p>
-
-      <div class="mb-4">
-        <label for="userCode" :class="labelClass">{{ t('login.username') }}</label>
-        <input
-          id="userCode"
-          v-model="userCode"
-          type="text"
-          placeholder="USER001"
-          autocomplete="off"
-          :class="inputClass"
-        />
-      </div>
-
-      <div class="mb-4">
-        <label for="password" :class="labelClass">{{ t('login.password') }}</label>
-        <div class="relative">
-          <input
-            id="password"
-            v-model="password"
-            :type="showPassword ? 'text' : 'password'"
-            placeholder="••••••••"
-            :class="[inputClass, 'pr-11']"
-          />
-          <button
-            type="button"
-            class="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-0 cursor-pointer text-muted-foreground flex items-center hover:text-foreground"
-            @click="showPassword = !showPassword"
-            tabindex="-1"
-          >
-            <EyeOff v-if="showPassword" class="w-[18px] h-[18px]" />
-            <Eye v-else class="w-[18px] h-[18px]" />
-          </button>
+  <div class="min-h-screen flex items-center justify-center bg-muted/50 p-4">
+    <div class="w-full max-w-md bg-card rounded-lg">
+      <div class="text-center space-y-4 p-6">
+        <div class="flex justify-center">
+          <img src="@/assets/logo-gtd.png" class="h-12 w-auto object-contain" alt="GTD Logo" />
         </div>
+        <h1 class="text-2xl font-semibold text-card-foreground">{{ t('login.title') }}</h1>
+        <p class="text-sm text-muted-foreground">{{ t('login.subtitle') }}</p>
       </div>
 
-      <p v-if="error" class="text-xs text-danger bg-danger-bg px-3 py-2 rounded-md mb-3.5">{{ error }}</p>
+      <div class="space-y-6 px-6 pb-6">
+        <form class="space-y-4" @submit.prevent="handleLogin">
+          <p v-if="error" class="text-sm text-destructive bg-destructive/10 border border-destructive/30 px-3 py-2 rounded">{{ error }}</p>
 
-      <button
-        class="login-btn w-full h-12 bg-primary text-primary-foreground rounded-lg text-sm font-semibold cursor-pointer transition-colors flex items-center justify-center gap-2 mb-5 hover:bg-primary/90"
-        @click="handleLogin"
-      >
-        <ArrowRight class="w-[18px] h-[18px]" />
-        {{ t('login.submit') }}
-      </button>
-
-      <!-- Sélecteur de rôle temporaire — sera supprimé en production -->
-      <div class="mt-1">
-        <label :class="[labelClass, 'mb-1.5']">
-          {{ t('login.role_label') }}
-          <span class="text-[9px] bg-warning-bg text-warning px-1.5 py-0.5 rounded ml-1.5">{{ t('login.dev_only') }}</span>
-        </label>
-        <div class="grid grid-cols-3 max-sm:grid-cols-2 gap-2">
-          <div
-            v-for="role in ROLES" :key="role.value"
-            :class="[roleOptClass, selectedRole === role.value && roleOptSelected]"
-            @click="selectedRole = role.value"
-          >
-            <component :is="role.icon" class="w-[18px] h-[18px] mx-auto mb-1" />
-            <div class="text-xs font-semibold mt-1">{{ role.label }}</div>
-            <div class="text-[10px] mt-0.5 leading-[1.3]" :class="selectedRole === role.value ? 'text-primary/80' : 'text-muted-foreground'">{{ role.sub }}</div>
+          <div class="space-y-2">
+            <label for="userCode" :class="labelClass">{{ t('login.username') }}</label>
+            <input
+              id="userCode"
+              v-model="userCode"
+              type="text"
+              placeholder="USER001"
+              autocomplete="username"
+              :class="inputClass"
+            />
           </div>
-        </div>
-      </div>
 
+          <div class="space-y-2">
+            <label for="password" :class="labelClass">{{ t('login.password') }}</label>
+            <div class="relative">
+              <input
+                id="password"
+                v-model="password"
+                :type="showPassword ? 'text' : 'password'"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                :class="[inputClass, 'pr-10']"
+              />
+              <button
+                type="button"
+                tabindex="-1"
+                class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground cursor-pointer"
+                @click="showPassword = !showPassword"
+              >
+                <EyeOff v-if="showPassword" class="h-4 w-4" />
+                <Eye v-else class="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full h-9 px-4 bg-primary text-primary-foreground rounded text-sm font-medium cursor-pointer transition hover:opacity-90 flex items-center justify-center gap-2"
+          >
+            <LogIn class="h-4 w-4" />
+            {{ t('login.submit') }}
+          </button>
+        </form>
+
+        <!-- Comptes de démonstration (retiré en production) -->
+        <section class="space-y-2">
+          <h2 class="text-sm font-medium text-card-foreground">{{ t('login.role_label') }}</h2>
+          <p class="text-xs text-muted-foreground">{{ t('login.demo_hint') }}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              v-for="role in ROLES" :key="role.value"
+              type="button"
+              class="text-left rounded border px-3 py-2 transition hover:border-primary cursor-pointer"
+              :class="selectedRole === role.value ? 'border-primary bg-primary/5' : 'border-border'"
+              @click="selectedRole = role.value"
+            >
+              <span class="block text-sm font-medium text-card-foreground">{{ role.label }}</span>
+              <span class="block text-xs text-muted-foreground">{{ role.sub }}</span>
+            </button>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </template>
@@ -80,7 +83,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Eye, EyeOff, ArrowRight, Shield, Users, Truck, Wrench, User } from 'lucide-vue-next'
+import { Eye, EyeOff, LogIn } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
 import type { UserRole } from '../types'
 
@@ -95,17 +98,15 @@ const selectedRole = ref<UserRole>('admin')
 const error        = ref('')
 
 // ── Classes du design system ─────────────────────────────────
-const labelClass = 'block text-[13px] font-medium text-foreground mb-1.5'
-const inputClass = 'w-full h-12 px-3 border border-border rounded-lg text-sm bg-primary/10 text-foreground outline-none transition-colors focus:border-primary focus:bg-card'
-const roleOptClass = 'p-2.5 border border-border rounded-md text-center cursor-pointer text-xs text-muted-foreground transition-colors'
-const roleOptSelected = '!border-primary bg-primary/10 !text-primary font-medium'
+const labelClass = 'block text-sm font-medium text-card-foreground'
+const inputClass = 'w-full h-9 min-w-0 px-3 py-1.5 border border-border rounded text-sm text-card-foreground bg-card focus:outline-none focus:border-primary'
 
 const ROLES = [
-  { value: 'admin'       as UserRole, icon: Shield,  label: 'Administrateur',          sub: 'Accès complet Personnel + Flotte' },
-  { value: 'rh'          as UserRole, icon: Users,   label: 'RH',                      sub: 'Module Personnel complet' },
-  { value: 'operations'  as UserRole, icon: Truck,   label: 'Gestionnaire Opérations', sub: 'Module Flotte complet' },
-  { value: 'maintenance' as UserRole, icon: Wrench,  label: 'Maintenance',             sub: 'Flotte : lecture + diagnostics' },
-  { value: 'chauffeur'   as UserRole, icon: User,    label: 'Chauffeur',               sub: 'Espace personnel uniquement' },
+  { value: 'admin'       as UserRole, label: 'Administrateur',          sub: 'Accès complet Personnel + Flotte' },
+  { value: 'rh'          as UserRole, label: 'RH',                      sub: 'Module Personnel complet' },
+  { value: 'operations'  as UserRole, label: 'Gestionnaire Opérations', sub: 'Module Flotte complet' },
+  { value: 'maintenance' as UserRole, label: 'Maintenance',             sub: 'Flotte : lecture + diagnostics' },
+  { value: 'chauffeur'   as UserRole, label: 'Chauffeur',               sub: 'Espace personnel uniquement' },
 ]
 
 function handleLogin() {

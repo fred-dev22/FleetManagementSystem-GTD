@@ -42,8 +42,8 @@
     <template #above-table>
       <!-- US 2.2.4 - la nature de la pièce consultée, et ce qui la rend opposable -->
       <div v-if="etatConsulte"
-        class="flex items-start gap-2.5 rounded-lg px-3.5 py-2.5 mb-3.5"
-        :class="etatConsulte.rectifieDe ? 'bg-warning-bg text-warning' : 'bg-gray-100 text-gray-600'">
+        class="flex items-start gap-2.5 rounded px-3.5 py-2.5 mb-3.5"
+        :class="etatConsulte.rectifieDe ? 'bg-warning-bg text-warning' : 'bg-muted text-muted-foreground'">
         <FileCheck2 class="w-4 h-4 shrink-0 mt-px" />
         <div class="text-xs leading-relaxed">
           <template v-if="etatConsulte.rectifieDe">
@@ -69,13 +69,13 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -106,46 +106,46 @@
 
     <template #cell-vehicule="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.vehiculePlaque }}</span>
-      <div v-if="item.citernePlaque" class="text-[11px] text-muted-foreground font-mono">
+      <div v-if="item.citernePlaque" class="text-xs text-muted-foreground font-mono">
         {{ item.citernePlaque }}
       </div>
     </template>
 
     <template #cell-chauffeur="{ item }">
       <span class="text-xs">{{ item.chauffeurNom ?? 'Non assigné' }}</span>
-      <div v-if="item.voyageRef" class="text-[11px] text-muted-foreground font-mono">
+      <div v-if="item.voyageRef" class="text-xs text-muted-foreground font-mono">
         {{ item.voyageRef }}
       </div>
     </template>
 
     <template #cell-etat="{ item }">
-      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded" :class="CLS_GROUPE[groupeDeLEtat(item.etat)]">
+      <span class="text-xs font-mono font-bold px-2 py-0.5 rounded" :class="CLS_GROUPE[groupeDeLEtat(item.etat)]">
         {{ item.etat }}
       </span>
-      <div class="text-[11px] text-muted-foreground">{{ libelleEtat(item.etat) }}</div>
+      <div class="text-xs text-muted-foreground">{{ libelleEtat(item.etat) }}</div>
     </template>
 
     <template #cell-immobilisation="{ item }">
       <template v-if="item.codeIndispo">
-        <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-danger-bg text-danger">
+        <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-danger-bg text-danger">
           {{ item.codeIndispo }}
         </span>
-        <div class="text-[11px] text-muted-foreground">{{ item.motifIndispo }}</div>
+        <div class="text-xs text-muted-foreground">{{ item.motifIndispo }}</div>
       </template>
-      <span v-else class="text-[11px] text-success font-medium">Disponible</span>
+      <span v-else class="text-xs text-success font-medium">Disponible</span>
     </template>
 
     <template #cell-remise="{ item }">
       <span v-if="item.remiseEnServicePrevue" class="text-xs">
         {{ fmtDate(item.remiseEnServicePrevue) }}
       </span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded"
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded"
             :class="CLS_GROUPE[groupeDeLEtat(item.etat)]">{{ item.etat }}</span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.vehiculePlaque }}</div>
           <div class="text-xs text-muted-foreground">{{ libelleEtat(item.etat) }}</div>
@@ -153,26 +153,26 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div v-if="item.citernePlaque">
-            <div class="text-muted-foreground text-[11px]">Citerne</div>
+            <div class="text-muted-foreground text-xs">Citerne</div>
             <span class="font-mono">{{ item.citernePlaque }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? 'Non assigné' }}
+            <div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? 'Non assigné' }}
           </div>
           <div v-if="item.voyageRef" class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Voyage</div>
+            <div class="text-muted-foreground text-xs">Voyage</div>
             <span class="font-mono">{{ item.voyageRef }}</span>
           </div>
         </div>
 
-        <div v-if="item.codeIndispo" class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+        <div v-if="item.codeIndispo" class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           <strong class="font-mono">{{ item.codeIndispo }}</strong> - {{ item.motifIndispo }}
           <div v-if="item.remiseEnServicePrevue" class="mt-1">
             Remise en service prévue le {{ fmtDate(item.remiseEnServicePrevue) }}.
           </div>
         </div>
 
-        <p v-if="item.observation" class="text-[11px] text-muted-foreground leading-snug">
+        <p v-if="item.observation" class="text-xs text-muted-foreground leading-snug">
           {{ item.observation }}
         </p>
       </div>
@@ -191,7 +191,7 @@
     <div v-if="demandeRectification"
       class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4"
       @click.self="demandeRectification = ''">
-      <div class="bg-card rounded-lg border border-border shadow-lg w-full max-w-lg p-4">
+      <div class="bg-card rounded border border-border shadow-lg w-full max-w-lg p-4">
         <h3 class="text-sm font-semibold text-foreground mb-2">État déjà transmis</h3>
         <p class="text-xs text-muted-foreground leading-relaxed">{{ demandeRectification }}</p>
 
@@ -200,11 +200,11 @@
             Motif de la rectification <span class="text-danger">*</span>
           </label>
           <textarea v-model="motifRectification" rows="3"
-            class="border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+            class="border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
             placeholder="Ex. : le code d’indisponibilité de MG-3356-TX était VET, il aurait dû être MTN." />
         </div>
 
-        <p v-if="erreurRectification" class="text-[11px] text-danger flex items-start gap-1.5 mt-2">
+        <p v-if="erreurRectification" class="text-xs text-danger flex items-start gap-1.5 mt-2">
           <AlertCircle class="w-3.5 h-3.5 shrink-0 mt-px" /> {{ erreurRectification }}
         </p>
 

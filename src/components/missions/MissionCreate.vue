@@ -135,11 +135,11 @@ function saveDraft() {
           <!-- Bénéficiaire -->
           <FormSection title="Bénéficiaire">
           <ForWhomSelector v-model="forWhom" :available-employees="employeeItems" />
-          <div v-if="selectedEmployee" class="flex items-center gap-2.5 mt-3 mb-7 px-3.5 py-2.5 bg-background border border-border rounded-lg">
+          <div v-if="selectedEmployee" class="flex items-center gap-2.5 mt-3 mb-7 px-3.5 py-2.5 bg-background border border-border rounded">
             <UserAvatar :name="selectedEmployee.name" size="sm" />
             <div>
-              <div class="text-[13px] font-medium text-foreground">{{ selectedEmployee.name }}</div>
-              <div class="text-[11px] text-muted-foreground">Catégorie {{ employeeCategory.slice(-1).toUpperCase() }}</div>
+              <div class="text-sm font-medium text-foreground">{{ selectedEmployee.name }}</div>
+              <div class="text-xs text-muted-foreground">Catégorie {{ employeeCategory.slice(-1).toUpperCase() }}</div>
             </div>
           </div>
           </FormSection>
@@ -180,15 +180,15 @@ function saveDraft() {
 
           <!-- Per diem -->
           <FormSection title="Indemnité per diem">
-          <div v-if="selectedEmployee && computedDays > 0" class="bg-background border border-border rounded-lg p-3.5 flex flex-col gap-2">
-            <div class="flex items-center justify-between text-[13px]"><span class="text-muted-foreground">Taux hôtel / jour</span><span class="font-medium text-foreground">{{ fmt(allowance.hotelPerDay) }} MGA</span></div>
-            <div class="flex items-center justify-between text-[13px]"><span class="text-muted-foreground">Taux repas / jour</span><span class="font-medium text-foreground">{{ fmt(allowance.mealPerDay) }} MGA</span></div>
-            <div class="flex items-center justify-between text-[13px]"><span class="text-muted-foreground">Transport (forfait)</span><span class="font-medium text-foreground">{{ fmt(allowance.transportFlat) }} MGA</span></div>
-            <div class="flex items-center justify-between text-[13px]"><span class="text-muted-foreground">Nombre de jours</span><span class="font-medium text-foreground">{{ computedDays }}</span></div>
+          <div v-if="selectedEmployee && computedDays > 0" class="bg-background border border-border rounded p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-sm"><span class="text-muted-foreground">Taux hôtel / jour</span><span class="font-medium text-foreground">{{ fmt(allowance.hotelPerDay) }} MGA</span></div>
+            <div class="flex items-center justify-between text-sm"><span class="text-muted-foreground">Taux repas / jour</span><span class="font-medium text-foreground">{{ fmt(allowance.mealPerDay) }} MGA</span></div>
+            <div class="flex items-center justify-between text-sm"><span class="text-muted-foreground">Transport (forfait)</span><span class="font-medium text-foreground">{{ fmt(allowance.transportFlat) }} MGA</span></div>
+            <div class="flex items-center justify-between text-sm"><span class="text-muted-foreground">Nombre de jours</span><span class="font-medium text-foreground">{{ computedDays }}</span></div>
             <div class="h-px bg-border"></div>
             <div class="flex items-center justify-between"><span class="font-bold text-foreground">Total per diem</span><span class="text-[15px] font-bold text-primary">{{ fmt(perdiemTotal) }} MGA</span></div>
           </div>
-          <div v-else class="bg-background border border-dashed border-border rounded-lg p-5 text-center text-xs text-muted-foreground">
+          <div v-else class="bg-background border border-dashed border-border rounded p-5 text-center text-xs text-muted-foreground">
             Sélectionnez un employé et des dates pour calculer le per diem
           </div>
 

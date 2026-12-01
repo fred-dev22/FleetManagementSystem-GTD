@@ -25,7 +25,7 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- ═══════════════════════════════════════════════════
              1. LA RECHARGE - ce qui a été déclaré
@@ -34,7 +34,7 @@
           title="La recharge"
           :recaps="[item.vehiculePlaque, `${item.nombreBons ?? '-'} bon(s)`, fmtL(item.litres)]"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Date et heure déclarées</label>
               <span class="text-sm text-foreground">{{ fmtDateTime(item.date) }}</span>
@@ -115,13 +115,13 @@
         >
           <ul class="flex flex-col gap-1.5">
             <li v-for="c in item.controles" :key="c.code"
-              class="flex items-start gap-2.5 rounded-md px-3 py-2"
+              class="flex items-start gap-2.5 rounded px-3 py-2"
               :class="c.ok ? 'bg-background' : 'bg-danger-bg'">
               <component :is="c.ok ? CheckCircle2 : XCircle" class="w-4 h-4 shrink-0 mt-px"
                 :class="c.ok ? 'text-success' : 'text-danger'" />
               <div class="min-w-0">
                 <p class="text-xs font-medium" :class="c.ok ? 'text-foreground' : 'text-danger'">{{ c.libelle }}</p>
-                <p class="text-[11px] text-muted-foreground">{{ c.detail }}</p>
+                <p class="text-xs text-muted-foreground">{{ c.detail }}</p>
               </div>
             </li>
           </ul>
@@ -138,7 +138,7 @@
           :recaps="[`écart ${item.positionVehicule.ecartKm.toFixed(1)} km`]"
           :default-open="ecartPosition > 2"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 mb-3">
+          <div class="fiche-grid mb-3">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Lieu déclaré</label>
               <span class="text-sm text-foreground">{{ item.lieu }}</span>
@@ -154,12 +154,12 @@
 
           <FleetMap :markers="marqueurs" height="240px" :show-legend="false" />
 
-          <p v-if="ecartPosition > 2" class="text-[11px] text-danger mt-2 leading-relaxed">
+          <p v-if="ecartPosition > 2" class="text-xs text-danger mt-2 leading-relaxed">
             Le véhicule se trouvait à {{ item.positionVehicule.ecartKm.toFixed(1) }} km du lieu de
             recharge déclaré à l’horodatage indiqué, selon la télématique. Le point bleu est le lieu
             déclaré, le point rouge la position réelle.
           </p>
-          <p v-else class="text-[11px] text-success mt-2">
+          <p v-else class="text-xs text-success mt-2">
             Position cohérente avec le lieu déclaré.
           </p>
         </FormSection>
@@ -173,7 +173,7 @@
           :default-open="item.statut === 'anomalie' || item.statut === 'qualifie'"
         >
           <template v-if="item.statut === 'qualifie'">
-            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+            <div class="fiche-grid">
               <div class="flex flex-col gap-1">
                 <label :class="F.fieldLabel">Cause retenue</label>
                 <span class="text-sm font-medium text-foreground">{{ LIB_QUALIF[item.qualification!] }}</span>
@@ -224,7 +224,7 @@
           :recaps="[LIB_STATUT_RECHARGE[item.statut], item.montantRefacture ? fmtAr(item.montantRefacture) : '-']"
           :default-open="true"
         >
-          <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3">
+          <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3">
             <ShieldAlert class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               L’écart est qualifié « {{ LIB_QUALIF[item.qualification!] }} », cause imputable au conducteur.
@@ -272,12 +272,12 @@
           </template>
 
           <p v-else-if="item.statut === 'refacture'"
-            class="text-[11px] text-success mt-4 flex items-start gap-1.5">
+            class="text-xs text-success mt-4 flex items-start gap-1.5">
             <CheckCircle2 class="w-3.5 h-3.5 shrink-0 mt-px" />
             Validations acquises : retenue transmissible à la paie.
           </p>
           <p v-else-if="item.statut === 'classe'"
-            class="text-[11px] text-muted-foreground mt-4">
+            class="text-xs text-muted-foreground mt-4">
             Dossier classé sans suite - aucune retenue appliquée.
           </p>
         </FormSection>
@@ -321,11 +321,11 @@ const STATUT: Record<StatutRecharge, { label: string; cls: string }> = {
   valide:           { label: 'Conforme',          cls: 'bg-success-bg text-success' },
   anomalie:         { label: 'En anomalie',       cls: 'bg-danger-bg text-danger'   },
   en_qualification: { label: 'En qualification',  cls: 'bg-warning-bg text-warning' },
-  qualifie:         { label: 'Qualifiée',         cls: 'bg-gray-100 text-gray-600'  },
+  qualifie:         { label: 'Qualifiée',         cls: 'bg-muted text-muted-foreground'  },
   validation_1:     { label: 'Validation 1/2',    cls: 'bg-warning-bg text-warning' },
   validation_2:     { label: 'Validation 2/2',    cls: 'bg-warning-bg text-warning' },
   refacture:        { label: 'Refacturée',        cls: 'bg-danger-bg text-danger'   },
-  classe:           { label: 'Classée sans suite',cls: 'bg-gray-100 text-gray-600'  },
+  classe:           { label: 'Classée sans suite',cls: 'bg-muted text-muted-foreground'  },
 }
 
 const nbEchecs = computed(() => item.value.controles.filter(c => !c.ok).length)

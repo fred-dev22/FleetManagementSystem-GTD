@@ -1,5 +1,5 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <!-- En-tête -->
         <div :class="L.pageHeader">
@@ -13,7 +13,7 @@
         </div>
 
         <div class="flex justify-center">
-          <div class="w-full max-w-[800px] bg-card border border-border rounded-lg p-6 flex flex-col gap-6">
+          <div class="w-full max-w-[800px] bg-card border border-border rounded p-6 flex flex-col gap-6">
 
             <!-- ── Section 1 : Informations générales ── -->
             <div class="flex flex-col gap-3.5">
@@ -97,9 +97,9 @@
               </p>
 
               <div class="flex flex-col gap-2.5">
-                <div v-for="level in ([1, 2, 3, 4] as const)" :key="level" class="flex items-center gap-3 px-3 py-2.5 bg-background rounded-lg border border-border">
+                <div v-for="level in ([1, 2, 3, 4] as const)" :key="level" class="flex items-center gap-3 px-3 py-2.5 bg-background rounded border border-border">
                   <div class="shrink-0">
-                    <span class="text-[11px] font-bold px-2.5 py-[3px] rounded-full bg-primary/10 text-primary border border-primary/20">N+{{ level }}</span>
+                    <span class="text-xs font-bold px-2.5 py-[3px] rounded-full bg-primary/10 text-primary border border-primary/20">N+{{ level }}</span>
                   </div>
                   <div class="flex-1 flex items-center gap-2">
                     <template v-if="getPool(level)">
@@ -111,10 +111,10 @@
                         show-avatar
                         @update:model-value="v => updatePoolEmployee(level, v ?? '')"
                       />
-                      <div class="w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0" :style="{ background: getPool(level)!.validatorColor }">
+                      <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" :style="{ background: getPool(level)!.validatorColor }">
                         {{ getPool(level)!.validatorInitials }}
                       </div>
-                      <button class="w-7 h-7 rounded-md cursor-pointer flex items-center justify-center bg-danger-bg text-danger shrink-0 transition-opacity hover:opacity-75" @click="removePool(level)" title="Supprimer ce validateur">
+                      <button class="w-7 h-7 rounded cursor-pointer flex items-center justify-center bg-danger-bg text-danger shrink-0 transition-opacity hover:opacity-75" @click="removePool(level)" title="Supprimer ce validateur">
                         <Trash2 class="w-3.5 h-3.5" />
                       </button>
                     </template>

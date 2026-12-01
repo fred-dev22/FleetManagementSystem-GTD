@@ -21,13 +21,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div>
             <p class="text-2xl font-bold leading-none">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -59,12 +59,12 @@
     <template #cell-id="{ item }">
       <button class="font-mono font-semibold text-foreground hover:text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer"
         @click="openCard(item.id)">{{ item.id }}</button>
-      <div class="text-[11px] text-muted-foreground font-mono">{{ item.voyageRef }}</div>
+      <div class="text-xs text-muted-foreground font-mono">{{ item.voyageRef }}</div>
     </template>
 
     <template #cell-type="{ item }">
       <span class="text-xs text-foreground">{{ LIB_TYPE_ECART[item.type] }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.lieu ?? '-' }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.lieu ?? '-' }}</div>
     </template>
 
     <template #cell-gravite="{ item }">
@@ -87,12 +87,12 @@
         {{ item.chauffeurNom }}
       </button>
       <span v-else class="text-xs">{{ item.chauffeurNom ?? '-' }}</span>
-      <div class="text-[11px] text-muted-foreground font-mono">{{ item.vehiculePlaque }}</div>
+      <div class="text-xs text-muted-foreground font-mono">{{ item.vehiculePlaque }}</div>
     </template>
 
     <template #cell-mesure="{ item }">
       <span class="text-xs">{{ fmtDuree(item.dureeMin) }}</span>
-      <div v-if="item.ecartLateralMaxM" class="text-[11px] text-muted-foreground">
+      <div v-if="item.ecartLateralMaxM" class="text-xs text-muted-foreground">
         écart {{ (item.ecartLateralMaxM / 1000).toFixed(1) }} km
       </div>
     </template>
@@ -127,15 +127,15 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-muted-foreground text-[11px]">Voyage</div>
+            <div class="text-muted-foreground text-xs">Voyage</div>
             <span class="font-mono">{{ item.voyageRef }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Véhicule</div>
+            <div class="text-muted-foreground text-xs">Véhicule</div>
             <span class="font-mono">{{ item.vehiculePlaque }}</span>
           </div>
           <div class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Chauffeur</div>
+            <div class="text-muted-foreground text-xs">Chauffeur</div>
             <button v-if="item.chauffeurId"
               class="text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
               @click="voirConducteur(item.chauffeurId)">
@@ -144,18 +144,18 @@
             <span v-else>{{ item.chauffeurNom ?? '-' }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Durée</div>{{ fmtDuree(item.dureeMin) }}
+            <div class="text-muted-foreground text-xs">Durée</div>{{ fmtDuree(item.dureeMin) }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Détecté le</div>{{ fmtDate(item.detecteLe) }}
+            <div class="text-muted-foreground text-xs">Détecté le</div>{{ fmtDate(item.detecteLe) }}
           </div>
           <div v-if="item.lieu" class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Lieu</div>{{ item.lieu }}
+            <div class="text-muted-foreground text-xs">Lieu</div>{{ item.lieu }}
           </div>
         </div>
 
         <div v-if="item.nature === 'a_qualifier'"
-          class="bg-warning-bg text-warning rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-warning-bg text-warning rounded px-2.5 py-2 text-xs leading-snug">
           Écart en attente de qualification. Tant qu'un responsable ne l'a pas qualifié,
           il n'a aucune conséquence pour le conducteur.
         </div>

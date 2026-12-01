@@ -133,13 +133,14 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
       <div class="absolute inset-0 bg-black/60 backdrop-blur-md" @click="attemptClose"></div>
 
       <div
-        class="static z-10 flex flex-col h-full w-full bg-card overflow-x-visible overflow-y-hidden transition-[margin] duration-200"
-        :class="isEnlarged ? 'lg:mx-12' : 'lg:mx-40'"
+        class="static z-10 flex flex-col h-full w-full bg-white overflow-x-visible overflow-y-hidden transition-[margin] duration-200 mx-0"
+        :class="isEnlarged ? 'lg:mx-16' : 'lg:mx-48'"
       >
         <button
           v-if="hasNext"
           @click="emit('go-next')"
-          class="cursor-pointer absolute top-[53%] -translate-y-1/2 z-20 w-9 h-9 bg-card border border-border rounded-full shadow-md flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition right-0 xl:right-6"
+          class="cursor-pointer absolute top-[53%] -translate-y-1/2 z-20 w-10 h-10 bg-gray-300 border border-border rounded-full shadow-md flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-[right,background-color] duration-200"
+          :class="isEnlarged ? 'xl:right-10 right-0' : 'xl:right-42 right-0'"
           title="Suivant"
         >
           <ChevronRight class="w-5 h-5" />
@@ -187,7 +188,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         <template v-else-if="hasData">
           <div class="flex flex-1 overflow-x-visible overflow-y-hidden min-h-0 relative">
             <!-- Navigateur de N° -->
-            <div class="shrink-0 flex flex-col bg-background overflow-y-auto" :style="{ width: `${sidebarWidth}px` }" aria-label="Liste des numéros">
+            <div class="shrink-0 flex flex-col bg-muted/40 overflow-y-auto" :style="{ width: `${sidebarWidth}px` }" aria-label="Liste des numéros">
               <div class="py-2">
                 <p class="px-3 py-1 text-xs font-semibold text-muted-foreground uppercase">N°</p>
                 <button
@@ -197,7 +198,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                   @click="emit('select-sidebar', item.no)"
                   :class="[
                     'cursor-pointer block w-full text-left px-3 py-1.5 text-sm transition truncate',
-                    item.no === currentNo ? 'bg-primary/10 text-primary font-semibold' : 'text-primary hover:bg-primary/5 hover:underline',
+                    item.no === currentNo ? 'bg-accent text-primary font-semibold' : 'text-primary hover:bg-accent hover:underline',
                   ]"
                 >{{ item.no }}</button>
               </div>
@@ -214,7 +215,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
             <!-- Fiche -->
             <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
               <!-- Barre de titre -->
-              <div class="bg-card border-b border-border px-6 py-2 shrink-0">
+              <div class="bg-card border-b border-border px-6 py-1 shrink-0">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-4">
                     <h1 class="text-2xl font-semibold text-card-foreground">
@@ -239,7 +240,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                       <button
                         @click="emit('cancel-edit')"
                         :disabled="isSaving || actionsDisabled"
-                        class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-background transition disabled:opacity-50"
+                        class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-accent transition disabled:opacity-50"
                       >
                         <X class="w-4 h-4" /> Annuler
                       </button>
@@ -249,7 +250,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                         v-if="showEdit"
                         @click="emit('enter-edit')"
                         :disabled="isLoading || actionsDisabled"
-                        class="cursor-pointer p-2 text-primary hover:bg-background rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="cursor-pointer p-2 text-primary hover:bg-accent rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
                         title="Modifier"
                       >
                         <Edit3 class="w-5 h-5" />
@@ -257,7 +258,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                       <button
                         v-if="showTitleNewButton"
                         :disabled="isLoading || actionsDisabled"
-                        class="cursor-pointer p-2 text-primary hover:bg-background rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="cursor-pointer p-2 text-primary hover:bg-accent rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
                         title="Créer"
                         @click="emit('create')"
                       >
@@ -265,7 +266,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                       </button>
                       <template v-if="showTitleOverflowMenu">
                         <div class="border-l border-border h-6 mx-1"></div>
-                        <button type="button" class="cursor-pointer p-2 text-primary hover:bg-background rounded transition" title="Plus d'options">
+                        <button type="button" class="cursor-pointer p-2 text-primary hover:bg-accent rounded transition" title="Plus d'options">
                           <MoreVertical class="w-5 h-5" />
                         </button>
                       </template>
@@ -274,7 +275,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                 </div>
 
                 <!-- Erreur / succès -->
-                <div v-if="saveError" class="mt-3 px-4 py-2 bg-danger border border-danger/30 rounded text-sm text-white flex items-start gap-2">
+                <div v-if="saveError" class="mt-3 px-4 py-2 bg-destructive border border-destructive/30 rounded text-sm text-white flex items-start gap-2">
                   <AlertCircle class="w-4 h-4 shrink-0 mt-0.5" />
                   <span class="flex-1 min-w-0 break-words">{{ saveError }}</span>
                   <button type="button" class="shrink-0 p-1 rounded hover:bg-white/15" title="Fermer" @click="emit('clear-save-error')">
@@ -301,7 +302,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
             <button
               v-if="hasPrev"
               @click="emit('go-prev')"
-              class="cursor-pointer absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 w-9 h-9 bg-card border border-border rounded-full shadow-md flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition"
+              class="cursor-pointer absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 w-10 h-10 bg-gray-300 border border-border rounded-full shadow-md flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition"
               :style="{ left: `${sidebarWidth}px` }"
               title="Précédent"
             >
@@ -324,3 +325,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
     />
   </Teleport>
 </template>
+<style scoped>
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-muted); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted-foreground); }
+</style>

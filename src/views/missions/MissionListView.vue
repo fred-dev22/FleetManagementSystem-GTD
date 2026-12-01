@@ -40,10 +40,10 @@
       </div>
     </template>
     <template #cell-dates="{ item }">
-      <span class="whitespace-nowrap text-[11px]">{{ shortDate(item.departureDate) }} → {{ shortDate(item.returnDate) }}</span>
+      <span class="whitespace-nowrap text-xs">{{ shortDate(item.departureDate) }} → {{ shortDate(item.returnDate) }}</span>
     </template>
     <template #cell-numberOfDays="{ item }">
-      <span class="bg-info-bg text-info text-[11px] font-semibold px-2 py-0.5 rounded-full">{{ item.numberOfDays }}j</span>
+      <span class="bg-info-bg text-info text-xs font-semibold px-2 py-0.5 rounded-full">{{ item.numberOfDays }}j</span>
     </template>
     <template #cell-totalMission="{ item }">
       <span class="font-semibold whitespace-nowrap tabular-nums">{{ fmtNum(item.totalMission) }} MGA</span>
@@ -59,22 +59,22 @@
           <UserAvatar :name="item.employeeName" size="md" />
           <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground truncate">{{ item.employeeName }}</div>
-            <div class="text-[11px] text-muted-foreground font-mono">{{ item.code }}</div>
+            <div class="text-xs text-muted-foreground font-mono">{{ item.code }}</div>
           </div>
         </div>
         <div><StatusPill :status="item.status" /></div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Destination</div>{{ item.destination }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Durée</div>{{ item.numberOfDays }}j</div>
-          <div><div class="text-muted-foreground text-[11px]">Départ</div>{{ shortDate(item.departureDate) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Retour</div>{{ shortDate(item.returnDate) }}</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Destination</div>{{ item.destination }}</div>
+          <div><div class="text-muted-foreground text-xs">Durée</div>{{ item.numberOfDays }}j</div>
+          <div><div class="text-muted-foreground text-xs">Départ</div>{{ shortDate(item.departureDate) }}</div>
+          <div><div class="text-muted-foreground text-xs">Retour</div>{{ shortDate(item.returnDate) }}</div>
         </div>
-        <div class="text-[12px]">
-          <div class="text-muted-foreground text-[11px]">Total mission</div>
+        <div class="text-xs">
+          <div class="text-muted-foreground text-xs">Total mission</div>
           <span class="font-semibold text-primary">{{ fmtNum(item.totalMission) }} MGA</span>
         </div>
-        <div v-if="item.purpose" class="text-[12px]">
-          <div class="text-muted-foreground text-[11px]">Objet</div>{{ item.purpose }}
+        <div v-if="item.purpose" class="text-xs">
+          <div class="text-muted-foreground text-xs">Objet</div>{{ item.purpose }}
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
         <MissionWorkflowActions :mission="item" />
@@ -84,7 +84,7 @@
     <!-- État vide -->
     <template #empty>
       <Plane class="w-8 h-8" />
-      <p class="text-[13px]">Aucune mission trouvée</p>
+      <p class="text-sm">Aucune mission trouvée</p>
     </template>
 
     <!-- Fiche (double-clic) + création -->

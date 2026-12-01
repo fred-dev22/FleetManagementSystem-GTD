@@ -1,7 +1,7 @@
 <template>
   <div class="fixed inset-0 z-[1000] flex items-start justify-center bg-black/40 overflow-y-auto py-8"
     @click.self="emit('close')">
-    <div class="bg-card rounded-xl shadow-xl w-full max-w-[980px] mx-4 flex flex-col">
+    <div class="bg-card rounded shadow-xl w-full max-w-[980px] mx-4 flex flex-col">
 
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-border">
         <div>
@@ -14,9 +14,9 @@
 
         <!-- Étape 1 - le fichier -->
         <div>
-          <p class="text-[13px] font-semibold text-foreground mb-2">1. Choisir le fichier</p>
+          <p class="text-sm font-semibold text-foreground mb-2">1. Choisir le fichier</p>
           <label
-            class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg py-7 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors">
+            class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded py-7 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors">
             <Upload class="w-6 h-6 text-muted-foreground" />
             <span class="text-xs text-muted-foreground">
               {{ nomFichier || 'Cliquer pour sélectionner un fichier CSV' }}
@@ -31,7 +31,7 @@
         <template v-if="entetes.length">
           <!-- Étape 2 - correspondance des colonnes -->
           <div>
-            <p class="text-[13px] font-semibold text-foreground mb-1">2. Faire correspondre les colonnes</p>
+            <p class="text-sm font-semibold text-foreground mb-1">2. Faire correspondre les colonnes</p>
 
             <div class="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
               <div v-for="ch in CHAMPS" :key="ch.cle" :class="F.field">
@@ -51,7 +51,7 @@
 
           <!-- Étape 3 - contrôles et aperçu -->
           <div>
-            <p class="text-[13px] font-semibold text-foreground mb-2">
+            <p class="text-sm font-semibold text-foreground mb-2">
               3. Vérifier les contrôles
               <span class="font-normal text-muted-foreground">
                 - {{ lignesValides.length }} ligne(s) importable(s), {{ lignesRejetees.length }} rejetée(s)
@@ -60,13 +60,13 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
               <div v-for="c in bilanControles" :key="c.label"
-                class="bg-white rounded-xl border border-gray-100 px-3 py-2.5">
+                class="bg-white rounded border border-border px-3 py-2.5">
                 <p class="text-lg font-bold leading-none" :class="c.nb ? 'text-danger' : 'text-success'">{{ c.nb }}</p>
-                <p class="text-[11px] text-gray-500 mt-1">{{ c.label }}</p>
+                <p class="text-xs text-muted-foreground mt-1">{{ c.label }}</p>
               </div>
             </div>
 
-            <div class="border border-border rounded-lg overflow-hidden max-h-[280px] overflow-y-auto">
+            <div class="border border-border rounded overflow-hidden max-h-[280px] overflow-y-auto">
               <table :class="L.table">
                 <thead><tr>
                   <th :class="L.th" class="cursor-default">Plaque</th>
@@ -79,20 +79,20 @@
                   <tr v-for="(l, i) in apercu" :key="i" :class="L.rowHover">
                     <td :class="L.td"><span class="font-mono text-xs">{{ l.plaque || '-' }}</span></td>
                     <td :class="L.td"><span class="text-xs">{{ l.typeVehicule || '-' }}</span></td>
-                    <td :class="L.td"><span class="font-mono text-[11px]">{{ l.vin || '-' }}</span></td>
+                    <td :class="L.td"><span class="font-mono text-xs">{{ l.vin || '-' }}</span></td>
                     <td :class="L.td"><span class="text-xs">{{ [l.marque, l.modele].filter(Boolean).join(' ') || '-' }}</span></td>
                     <td :class="L.td">
-                      <span v-if="l.valide" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">
+                      <span v-if="l.valide" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">
                         Importable
                       </span>
-                      <span v-else class="text-[11px] text-danger">{{ l.motif }}</span>
+                      <span v-else class="text-xs text-danger">{{ l.motif }}</span>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+            <p class="text-xs text-muted-foreground mt-2 leading-relaxed">
               Contrôles appliqués : VIN en double dans le fichier ou déjà présent au parc, plaque
               manquante ou déjà connue, date de mise en circulation invalide, type non reconnu.
             </p>
@@ -100,7 +100,7 @@
         </template>
 
         <!-- Rapport d'import -->
-        <div v-if="rapport" class="rounded-lg border border-border overflow-hidden">
+        <div v-if="rapport" class="rounded border border-border overflow-hidden">
           <div class="px-3.5 py-2.5 bg-background border-b border-border">
             <p class="text-xs font-semibold text-foreground">Rapport d’import</p>
           </div>
@@ -110,7 +110,7 @@
             </p>
             <template v-if="rapport.rejets.length">
               <p class="text-xs text-danger font-medium mb-1">{{ rapport.rejets.length }} ligne(s) rejetée(s) :</p>
-              <div v-for="(r, i) in rapport.rejets" :key="i" class="text-[11px] text-muted-foreground">
+              <div v-for="(r, i) in rapport.rejets" :key="i" class="text-xs text-muted-foreground">
                 Ligne {{ r.ligne }} - {{ r.plaque || 'sans plaque' }} : {{ r.motif }}
               </div>
             </template>
@@ -119,7 +119,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-t border-border">
-        <span class="text-[11px] text-muted-foreground">
+        <span class="text-xs text-muted-foreground">
           {{ entetes.length ? 'Aucune ligne n’est importée partiellement.' : 'Aucun fichier chargé.' }}
         </span>
         <div class="flex items-center gap-2 shrink-0">

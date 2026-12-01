@@ -1,10 +1,10 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <div class="flex items-start justify-between mb-5 gap-3 flex-wrap">
           <div>
             <div class="text-xl font-bold text-foreground">Mon Profil</div>
-            <div class="text-[13px] text-muted-foreground mt-0.5">{{ employee?.jobTitle }} · {{ employee?.entityName }}</div>
+            <div class="text-sm text-muted-foreground mt-0.5">{{ employee?.jobTitle }} · {{ employee?.entityName }}</div>
           </div>
           <div class="flex gap-2">
             <button v-if="isHR" :class="L.btnOutline">
@@ -42,7 +42,7 @@
               <div class="flex flex-col gap-2.5 mt-2.5">
                 <div class="flex flex-col gap-1" v-for="b in myBalances" :key="b.label">
                   <div class="flex justify-between">
-                    <span class="text-[11px] text-muted-foreground">{{ b.label }}</span>
+                    <span class="text-xs text-muted-foreground">{{ b.label }}</span>
                     <span class="text-xs font-semibold text-foreground">{{ b.remaining }}j</span>
                   </div>
                   <div class="h-1 bg-border rounded-sm overflow-hidden">
@@ -106,27 +106,27 @@
               <div class="grid grid-cols-2 gap-3 mt-1 max-sm:grid-cols-1">
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Matricule</span>
-                  <span class="text-[13px] text-foreground">{{ employee?.code }}</span>
+                  <span class="text-sm text-foreground">{{ employee?.code }}</span>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Poste</span>
-                  <span class="text-[13px] text-foreground">{{ employee?.jobTitle }}</span>
+                  <span class="text-sm text-foreground">{{ employee?.jobTitle }}</span>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Entité</span>
-                  <span class="text-[13px] text-foreground">{{ employee?.entityName }}</span>
+                  <span class="text-sm text-foreground">{{ employee?.entityName }}</span>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Type de contrat</span>
-                  <span class="text-[13px] text-foreground">{{ employee?.contractType }}</span>
+                  <span class="text-sm text-foreground">{{ employee?.contractType }}</span>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Date d'embauche</span>
-                  <span class="text-[13px] text-foreground">{{ employee?.hireDate }}</span>
+                  <span class="text-sm text-foreground">{{ employee?.hireDate }}</span>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   <span :class="infoLabel">Rôle système</span>
-                  <span class="text-[13px] text-foreground">{{ roleLabel }}</span>
+                  <span class="text-sm text-foreground">{{ roleLabel }}</span>
                 </div>
               </div>
             </div>
@@ -182,11 +182,11 @@ const route         = useRoute()
 
 // ── Classes du design system ─────────────────────────────────
 const card = 'bg-card border border-border rounded-[10px] p-4'
-const cardTitle = 'text-[13px] font-semibold text-foreground flex items-center gap-1.5'
-const quickBtn = 'flex items-center gap-2 px-3 py-2 rounded-md text-[13px] text-foreground no-underline bg-background border border-border transition-colors hover:bg-primary/10 hover:text-primary'
+const cardTitle = 'text-sm font-semibold text-foreground flex items-center gap-1.5'
+const quickBtn = 'flex items-center gap-2 px-3 py-2 rounded text-sm text-foreground no-underline bg-background border border-border transition-colors hover:bg-primary/10 hover:text-primary'
 const formGrid = 'grid grid-cols-2 gap-3 max-sm:grid-cols-1'
 const fieldLabel = 'text-xs font-medium text-muted-foreground'
-const infoLabel = 'text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.04em]'
+const infoLabel = 'text-xs font-semibold text-muted-foreground uppercase tracking-[0.04em]'
 
 const isHR = computed(() => route.path.startsWith('/hr'))
 

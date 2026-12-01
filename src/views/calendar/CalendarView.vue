@@ -1,12 +1,12 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <!-- ── En-tête ── -->
         <div class="flex items-start justify-between gap-4 mb-5 flex-wrap">
           <div>
             <h1 class="text-xl font-bold text-foreground">Calendrier de l'entreprise</h1>
-            <p class="text-[13px] text-muted-foreground mt-0.5">Configuration des jours ouvrables, fériés et règles de congés</p>
-            <span class="inline-flex items-center gap-1 text-[11px] text-muted-foreground bg-card border border-border rounded-full px-2.5 py-[3px] mt-2">
+            <p class="text-sm text-muted-foreground mt-0.5">Configuration des jours ouvrables, fériés et règles de congés</p>
+            <span class="inline-flex items-center gap-1 text-xs text-muted-foreground bg-card border border-border rounded-full px-2.5 py-[3px] mt-2">
               <ClockArrowDown class="w-3 h-3" />
               Dernière mise à jour : {{ calendar.updatedAt }} par {{ calendar.updatedBy }}
             </span>
@@ -18,7 +18,7 @@
         </div>
 
         <!-- ── Toast ── -->
-        <div v-if="showToast" class="fixed bottom-6 right-6 bg-success text-white px-5 py-3 rounded-lg text-[13px] font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)]">
+        <div v-if="showToast" class="fixed bottom-6 right-6 bg-success text-white px-5 py-3 rounded text-sm font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)]">
           <Check class="w-4 h-4" />
           Calendrier mis à jour
         </div>
@@ -70,7 +70,7 @@
               <table :class="dataTable">
                 <thead><tr><th :class="th">Nom</th><th :class="th">Date</th><th :class="th">Actions</th></tr></thead>
                 <tbody>
-                  <tr v-for="h in annualHolidays" :key="h.id" class="hover:bg-background">
+                  <tr v-for="h in annualHolidays" :key="h.id" class="hover:bg-accent">
                     <td :class="td">{{ h.name }}</td>
                     <td :class="td"><span :class="dateBadge">{{ formatAnnualDate(h.date) }}</span></td>
                     <td :class="[td, 'flex gap-1']">
@@ -107,11 +107,11 @@
               <table :class="dataTable">
                 <thead><tr><th :class="th">Nom</th><th :class="th">Date</th><th :class="th">Actions</th></tr></thead>
                 <tbody>
-                  <tr v-for="h in ponctualHolidays" :key="h.id" class="hover:bg-background">
+                  <tr v-for="h in ponctualHolidays" :key="h.id" class="hover:bg-accent">
                     <td :class="td">{{ h.name }}</td>
                     <td :class="td">
                       <span :class="dateBadge">{{ h.date }}</span>
-                      <span class="text-[10px] font-bold text-white bg-danger rounded px-1.5 py-px ml-1">{{ h.date.slice(0, 4) }}</span>
+                      <span class="text-xs font-bold text-white bg-danger rounded px-1.5 py-px ml-1">{{ h.date.slice(0, 4) }}</span>
                     </td>
                     <td :class="[td, 'flex gap-1']">
                       <button :class="iconBtn" @click="openEditModal(h)"><Pencil class="w-3.5 h-3.5" /></button>
@@ -163,14 +163,14 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="{ lt, rule } in unifiedTypes" :key="lt.id" class="hover:bg-background">
+                  <tr v-for="{ lt, rule } in unifiedTypes" :key="lt.id" class="hover:bg-accent">
                     <td :class="td">
-                      <div class="w-7 h-7 rounded-md flex items-center justify-center text-white" :style="{ background: lt.color }">
+                      <div class="w-7 h-7 rounded flex items-center justify-center text-white" :style="{ background: lt.color }">
                         <component :is="leaveIcon(lt.icon)" class="w-3.5 h-3.5" />
                       </div>
                     </td>
                     <td :class="td">
-                      <span class="text-[13px] font-medium text-foreground mr-1">{{ lt.name }}</span>
+                      <span class="text-sm font-medium text-foreground mr-1">{{ lt.name }}</span>
                       <Lock v-if="lt.isSystem" class="w-3 h-3 text-muted-foreground inline-block align-middle" title="Type système" />
                     </td>
                     <td :class="[td, 'text-center']">
@@ -184,8 +184,8 @@
                       <span v-else>—</span>
                     </td>
                     <td :class="[td, 'text-center']">
-                      <span v-if="!lt.maxCarryOver" class="text-[11px] text-muted-foreground">Aucun</span>
-                      <span v-else class="text-[11px] font-medium text-info">{{ lt.maxCarryOver }}j max</span>
+                      <span v-if="!lt.maxCarryOver" class="text-xs text-muted-foreground">Aucun</span>
+                      <span v-else class="text-xs font-medium text-info">{{ lt.maxCarryOver }}j max</span>
                     </td>
                     <td :class="[td, 'text-center']">
                       <input v-if="rule" type="number" min="0" :class="ruleInput" :value="rule.noticeDays"
@@ -309,15 +309,15 @@ const leaveTypesStore = useLeaveTypesStore()
 const { calendar, annualHolidays, ponctualHolidays } = storeToRefs(calendarStore)
 
 // ── Classes du design system ─────────────────────────────────
-const tabBtn = 'flex items-center gap-1.5 px-[18px] py-2.5 text-[13px] font-medium text-muted-foreground bg-transparent border-0 border-b-2 border-transparent cursor-pointer whitespace-nowrap transition-colors hover:text-foreground'
+const tabBtn = 'flex items-center gap-1.5 px-[18px] py-2.5 text-sm font-medium text-muted-foreground bg-transparent border-0 border-b-2 border-transparent cursor-pointer whitespace-nowrap transition-colors hover:text-foreground'
 const tabActive = '!text-primary !border-primary'
 const sectionCard = 'bg-card border border-border rounded-[10px] p-5 mb-4'
 const sectionHeader = 'flex items-center justify-between mb-4 gap-3 flex-wrap'
-const dataTable = 'w-full border-collapse text-[13px]'
-const th = 'text-left px-3 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.06em] bg-background border-b border-border'
+const dataTable = 'w-full border-collapse text-sm'
+const th = 'text-left px-3 py-2 text-xs font-bold text-muted-foreground uppercase tracking-[0.06em] bg-background border-b border-border'
 const td = 'px-3 py-2.5 border-b border-border text-foreground'
 const dateBadge = 'text-xs font-medium bg-background border border-border rounded px-2 py-0.5 mr-1.5'
-const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded-md bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
+const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
 const ruleInput = 'w-[60px] h-7 px-1.5 text-center border border-border rounded bg-background text-xs text-foreground outline-none focus:border-primary'
 const toggleTrack = "w-8 h-[18px] rounded-full bg-border transition-colors peer-checked:bg-primary relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:shadow after:transition-all peer-checked:after:left-[16px]"
 

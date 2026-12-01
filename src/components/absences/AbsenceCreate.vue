@@ -87,7 +87,7 @@ function saveDraft() {
             </div>
             <div :class="cls.field">
               <label :class="cls.fieldLabel">Jours ouvrés</label>
-              <div class="text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center">
+              <div class="text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center">
                 {{ workingDays }} jour(s)
               </div>
             </div>

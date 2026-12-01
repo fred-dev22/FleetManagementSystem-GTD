@@ -86,8 +86,8 @@ function save() {
 function printPage() { window.print() }
 
 const pageTitle = computed(() => (current.value ? `${current.value.code} · ${current.value.employeeName}` : ''))
-const readBox = 'text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center'
-const th = 'text-left px-2.5 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
+const readBox = 'text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center'
+const th = 'text-left px-2.5 py-2 text-xs font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
 const td = 'px-2.5 py-2 border-b border-border'
 </script>
 
@@ -132,7 +132,7 @@ const td = 'px-2.5 py-2 border-b border-border'
             <label :class="cls.fieldLabel">Nom</label>
             <div class="flex items-center gap-2 h-[38px]">
               <UserAvatar :name="current.employeeName" size="sm" />
-              <span class="text-[13px] font-medium text-foreground">{{ current.employeeName }}</span>
+              <span class="text-sm font-medium text-foreground">{{ current.employeeName }}</span>
             </div>
           </div>
           <div :class="cls.field">
@@ -193,7 +193,7 @@ const td = 'px-2.5 py-2 border-b border-border'
 
         <!-- Section Indemnités -->
         <FormSection title="Indemnités" :recaps="[`${fmtNum(current.totalMission)} MGA`]">
-        <table class="w-full border-collapse text-[13px]">
+        <table class="w-full border-collapse text-sm">
           <thead>
             <tr>
               <th :class="th">Nature</th>

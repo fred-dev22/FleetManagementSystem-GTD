@@ -1,5 +1,5 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
     <div :class="L.pageHeader">
       <div>
@@ -12,7 +12,7 @@
     </div>
 
     <div class="flex justify-center">
-      <div class="w-full max-w-[800px] bg-card border border-border rounded-lg p-6 flex flex-col gap-6">
+      <div class="w-full max-w-[800px] bg-card border border-border rounded p-6 flex flex-col gap-6">
 
         <!-- ── Section 1 : Identité ── -->
         <div class="flex flex-col gap-3.5">
@@ -234,13 +234,13 @@
             </div>
             <div :class="cls.field" v-if="selectedManager">
               <label :class="cls.fieldLabel">Manager sélectionné</label>
-              <div class="flex items-center gap-2.5 px-3 py-2 bg-background rounded-lg border border-border">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" :style="{ background: selectedManager.avatarBg, color: selectedManager.avatarText }">
+              <div class="flex items-center gap-2.5 px-3 py-2 bg-background rounded border border-border">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" :style="{ background: selectedManager.avatarBg, color: selectedManager.avatarText }">
                   {{ selectedManager.initials }}
                 </div>
                 <div>
-                  <div class="text-[13px] font-medium">{{ selectedManager.name }}</div>
-                  <div class="text-[11px] text-muted-foreground mt-px">{{ selectedManager.fonction ?? selectedManager.jobTitle }} · {{ selectedManager.entityName }}</div>
+                  <div class="text-sm font-medium">{{ selectedManager.name }}</div>
+                  <div class="text-xs text-muted-foreground mt-px">{{ selectedManager.fonction ?? selectedManager.jobTitle }} · {{ selectedManager.entityName }}</div>
                 </div>
               </div>
             </div>
@@ -248,7 +248,7 @@
         </div>
 
         <!-- ── Erreur globale (ex: CIN dupliqué) ── -->
-        <div v-if="globalError" class="px-4 py-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
+        <div v-if="globalError" class="px-4 py-3 rounded bg-destructive/10 border border-destructive/30 text-destructive text-sm">
           {{ globalError }}
         </div>
 

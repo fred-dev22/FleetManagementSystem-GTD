@@ -1,5 +1,5 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <!-- Entité introuvable -->
         <div v-if="!entity" class="flex flex-col items-center gap-3 py-20 text-muted-foreground">
@@ -20,7 +20,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-lg font-bold m-0">{{ entity.name }}</h1>
                 <span :class="codeChip">{{ entity.code }}</span>
-                <span class="text-[11px] font-medium px-2.5 py-[3px] rounded-full whitespace-nowrap" :class="statusClass">{{ statusLabel }}</span>
+                <span class="text-xs font-medium px-2.5 py-[3px] rounded-full whitespace-nowrap" :class="statusClass">{{ statusLabel }}</span>
               </div>
             </div>
             <div class="flex gap-2 shrink-0 flex-wrap">
@@ -66,7 +66,7 @@
                 <div :class="cardTitle"><Info class="w-[15px] h-[15px] text-primary" /> Informations</div>
                 <div class="flex flex-col gap-2">
                   <div :class="infoRow"><span :class="infoLbl">Code</span><span :class="codeChip">{{ entity.code }}</span></div>
-                  <div :class="infoRow"><span :class="infoLbl">Type</span><span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="typeBadge(entity.type)">{{ typeLabel }}</span></div>
+                  <div :class="infoRow"><span :class="infoLbl">Type</span><span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="typeBadge(entity.type)">{{ typeLabel }}</span></div>
                   <div :class="infoRow" v-if="entity.legalIdentifier"><span :class="infoLbl">Identifiant légal</span><span>{{ entity.legalIdentifier }}</span></div>
                   <div :class="infoRow" v-if="entity.address"><span :class="infoLbl">Adresse</span><span>{{ entity.address }}</span></div>
                   <div :class="infoRow" v-if="entity.phone"><span :class="infoLbl">Téléphone</span><span>{{ entity.phone }}</span></div>
@@ -112,7 +112,7 @@
                     :to="{ name: 'hr-entity-detail', params: { id: child.id } }"
                     :class="entityLink"
                   >
-                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="typeBadge(child.type)">{{ typeLabelOf(child.type) }}</span>
+                    <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="typeBadge(child.type)">{{ typeLabelOf(child.type) }}</span>
                     <span :class="codeChip">{{ child.code }}</span>
                     <span>{{ child.name }}</span>
                     <ArrowRight class="w-3 h-3 ml-auto text-muted-foreground" />
@@ -130,15 +130,15 @@
               <div :class="card">
                 <div :class="cardTitle"><ShieldCheck class="w-[15px] h-[15px] text-primary" /> Pools de validation</div>
                 <div v-if="entity.validatorPools.length > 0" class="flex flex-col gap-2.5">
-                  <div v-for="pool in sortedPools" :key="pool.level" class="flex items-center gap-2.5 px-2.5 py-2 bg-background rounded-md">
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0" :style="{ background: pool.validatorColor }">
+                  <div v-for="pool in sortedPools" :key="pool.level" class="flex items-center gap-2.5 px-2.5 py-2 bg-background rounded">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" :style="{ background: pool.validatorColor }">
                       {{ pool.validatorInitials }}
                     </div>
                     <div class="flex-1">
-                      <div class="text-[13px] font-medium">{{ pool.validatorName }}</div>
-                      <div class="text-[11px] text-muted-foreground">Validateur N+{{ pool.level }}</div>
+                      <div class="text-sm font-medium">{{ pool.validatorName }}</div>
+                      <div class="text-xs text-muted-foreground">Validateur N+{{ pool.level }}</div>
                     </div>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 shrink-0">N+{{ pool.level }}</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 shrink-0">N+{{ pool.level }}</span>
                   </div>
                 </div>
                 <div v-else :class="emptyInfo">
@@ -150,11 +150,11 @@
               <!-- Card Employés rattachés -->
               <div :class="card">
                 <div :class="cardTitle"><Users class="w-[15px] h-[15px] text-primary" /> Employés rattachés</div>
-                <div class="text-[13px] font-medium">{{ entity.headcount }} employé{{ entity.headcount > 1 ? 's' : '' }}</div>
+                <div class="text-sm font-medium">{{ entity.headcount }} employé{{ entity.headcount > 1 ? 's' : '' }}</div>
                 <div class="flex flex-col gap-1.5">
                   <div v-for="emp in mockEmployees" :key="emp.name" class="flex items-center gap-2 py-1.5">
-                    <div class="w-[26px] h-[26px] rounded-full flex items-center justify-center text-[9px] font-bold" :style="{ background: emp.color }">{{ emp.initials }}</div>
-                    <div class="text-[13px]">{{ emp.name }}</div>
+                    <div class="w-[26px] h-[26px] rounded-full flex items-center justify-center text-xs font-bold" :style="{ background: emp.color }">{{ emp.initials }}</div>
+                    <div class="text-sm">{{ emp.name }}</div>
                   </div>
                 </div>
                 <div v-if="entity.headcount > 3" class="text-xs text-info cursor-pointer mt-1">
@@ -169,22 +169,22 @@
                   <div class="flex items-start gap-2.5">
                     <div :class="histIcon"><CirclePlus class="w-3.5 h-3.5" /></div>
                     <div>
-                      <div class="text-[11px] text-muted-foreground">Créée le</div>
-                      <div class="text-[13px] font-medium">{{ entity.createdAt }}</div>
+                      <div class="text-xs text-muted-foreground">Créée le</div>
+                      <div class="text-sm font-medium">{{ entity.createdAt }}</div>
                     </div>
                   </div>
                   <div v-if="entity.submittedAt" class="flex items-start gap-2.5">
                     <div :class="[histIcon, '!bg-warning-bg !text-warning']"><Send class="w-3.5 h-3.5" /></div>
                     <div>
-                      <div class="text-[11px] text-muted-foreground">Soumise le</div>
-                      <div class="text-[13px] font-medium">{{ entity.submittedAt }}</div>
+                      <div class="text-xs text-muted-foreground">Soumise le</div>
+                      <div class="text-sm font-medium">{{ entity.submittedAt }}</div>
                     </div>
                   </div>
                   <div v-if="entity.approvedAt" class="flex items-start gap-2.5">
                     <div :class="[histIcon, '!bg-success-bg !text-success']"><Check class="w-3.5 h-3.5" /></div>
                     <div>
-                      <div class="text-[11px] text-muted-foreground">Approuvée le</div>
-                      <div class="text-[13px] font-medium">{{ entity.approvedAt }}</div>
+                      <div class="text-xs text-muted-foreground">Approuvée le</div>
+                      <div class="text-sm font-medium">{{ entity.approvedAt }}</div>
                     </div>
                   </div>
                 </div>
@@ -217,12 +217,12 @@ const route    = useRoute()
 const router   = useRouter()
 
 // ── Classes du design system ─────────────────────────────────
-const card = 'bg-card border border-border rounded-lg p-4 flex flex-col gap-3'
-const cardTitle = 'flex items-center gap-1.5 text-[13px] font-semibold pb-2.5 border-b border-border text-foreground'
-const infoRow = 'flex items-center justify-between text-[13px] gap-2'
+const card = 'bg-card border border-border rounded p-4 flex flex-col gap-3'
+const cardTitle = 'flex items-center gap-1.5 text-sm font-semibold pb-2.5 border-b border-border text-foreground'
+const infoRow = 'flex items-center justify-between text-sm gap-2'
 const infoLbl = 'text-xs text-muted-foreground shrink-0'
-const codeChip = 'text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]'
-const entityLink = 'flex items-center gap-2 px-2.5 py-2 rounded-md bg-background no-underline text-foreground text-[13px] transition-colors hover:bg-primary/10'
+const codeChip = 'text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]'
+const entityLink = 'flex items-center gap-2 px-2.5 py-2 rounded bg-background no-underline text-foreground text-sm transition-colors hover:bg-primary/10'
 const emptyInfo = 'text-xs text-muted-foreground flex items-center gap-1.5'
 const histIcon = 'w-7 h-7 rounded-full bg-background text-muted-foreground flex items-center justify-center shrink-0'
 const btnSuccess = L.btnOutline + ' !bg-success-bg !text-success !border-success'

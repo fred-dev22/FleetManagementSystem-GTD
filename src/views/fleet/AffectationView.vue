@@ -1,176 +1,144 @@
 <template>
-  <div class="px-7 py-6 space-y-6">
-    <!-- Header -->
-    <div :class="L.pageHeader">
+  <ListPageLayout
+    title="Affectations chauffeurs"
+    subtitle="Gestion des affectations chauffeur ↔ tracteur"
+    :columns="columns"
+    :items="pageItems"
+    :total="totalCount"
+    :total-text="`${totalCount} affectation(s)`"
+    search-placeholder="Rechercher par chauffeur ou tracteur…"
+    scope-label="Affectations :"
+    :scope-options="scopeOptions"
+    v-model:scope="activeScope"
+    v-model:search-query="searchQuery"
+    v-model:sort-key="sortKey"
+    v-model:sort-dir="sortDir"
+    v-model:page="page"
+    v-model:page-size="pageSize"
+    @reset-filters="resetFilters"
+  >
+    <template #header-actions>
+      <button :class="L.btnPrimary" @click="showForm = true">Nouvelle affectation</button>
+    </template>
+
+    <template #above-table>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
+        <div v-for="k in kpis" :key="k.label" class="bg-card rounded border border-border px-4 py-3">
+          <p class="text-2xl font-semibold leading-none tabular-nums" :class="k.color ?? 'text-card-foreground'">{{ k.value }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+        </div>
+      </div>
+
+      <!-- Formulaire nouvelle affectation -->
+      <div v-if="showForm" class="bg-card rounded border border-border mb-3.5">
+        <div class="px-4 py-3 border-b border-border">
+          <h2 class="text-base font-semibold text-card-foreground">Nouvelle affectation</h2>
+        </div>
+        <div class="p-4">
+          <div v-if="alerteBlockage" class="mb-4 flex items-start gap-2 px-4 py-2 bg-destructive text-white rounded text-sm">
+            <AlertCircle class="w-4 h-4 mt-0.5 shrink-0" />
+            <span>{{ alerteBlockage }}</span>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-x-12 gap-y-3">
+            <div>
+              <label :class="L.fpFieldLabel">Chauffeur *</label>
+              <SearchableDropdown
+                :model-value="newAff.chauffeurId"
+                :items="optionsChauffeurs"
+                placeholder="Sélectionner un chauffeur"
+                show-avatar compact
+                @update:model-value="onChauffeurChange"
+              />
+            </div>
+            <div>
+              <label :class="L.fpFieldLabel">Tracteur *</label>
+              <SearchableDropdown
+                :model-value="newAff.tracteurId"
+                :items="optionsTracteurs"
+                placeholder="Sélectionner un tracteur"
+                compact
+                @update:model-value="onTracteurChange"
+              />
+            </div>
+            <div>
+              <label :class="L.fpFieldLabel">Date début *</label>
+              <input v-model="newAff.dateDebut" type="date" :class="L.fpFieldInput" />
+            </div>
+          </div>
+          <p v-if="submitError" class="flex items-center gap-1.5 text-xs text-destructive mt-3">
+            <AlertCircle class="w-3.5 h-3.5" /> {{ submitError }}
+          </p>
+          <div class="flex gap-2 mt-4 justify-end">
+            <button :class="L.btnOutline" @click="showForm = false; resetForm()">Annuler</button>
+            <button :class="L.btnPrimary" :disabled="!canSubmit || !!alerteBlockage" @click="submitAff">
+              <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
+              Affecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template #filters>
       <div>
-        <h1 :class="L.pageTitle">Affectations chauffeurs</h1>
-        <p :class="L.pageSub">Gestion des affectations chauffeur ↔ tracteur</p>
+        <label :class="L.fpFieldLabel">Alerte permis</label>
+        <select v-model="filterPermis" :class="L.fpSelect">
+          <option value="">Toutes</option>
+          <option value="alerte">Permis expiré</option>
+          <option value="ok">Permis valide</option>
+        </select>
       </div>
-    </div>
+    </template>
 
-    <!-- KPIs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div v-for="k in kpis" :key="k.label" class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
-        <p class="text-xs text-gray-500 font-medium">{{ k.label }}</p>
-        <p class="text-2xl font-bold mt-0.5" :class="k.color ?? 'text-gray-800'">{{ k.value }}</p>
-      </div>
-    </div>
-
-    <!-- Affectations actives -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-        <div class="flex items-center gap-2 text-gray-800 font-semibold">
-          <UserCheck class="w-5 h-5 text-primary" />
-          Affectations actives
+    <template #cell-chauffeur="{ item }">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold shrink-0">
+          {{ item.chauffeurNom.slice(0, 2).toUpperCase() }}
         </div>
-        <button :class="L.btnPrimary" @click="showForm = true">
-          <Plus class="w-4 h-4" />
-          Nouvelle affectation
-        </button>
+        <span class="font-medium text-card-foreground truncate">{{ item.chauffeurNom }}</span>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full">
-          <thead>
-            <tr class="border-b border-gray-100 bg-gray-50">
-              <th :class="L.th">Chauffeur</th>
-              <th :class="L.th">Tracteur</th>
-              <th :class="L.th">Début</th>
-              <th :class="L.th">Alerte permis</th>
-              <th :class="L.th">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-if="!actives.length">
-              <td colspan="5" class="text-center py-8 text-gray-400 text-sm">Aucune affectation active.</td>
-            </tr>
-            <tr v-for="a in actives" :key="a.id" :class="L.rowHover">
-              <td :class="L.td">
-                <div class="flex items-center gap-2">
-                  <div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
-                    {{ a.chauffeurNom.slice(0, 2).toUpperCase() }}
-                  </div>
-                  <span class="font-medium text-gray-800">{{ a.chauffeurNom }}</span>
-                </div>
-              </td>
-              <td :class="L.td">
-                <span class="font-mono font-semibold text-gray-800">{{ a.tracteurPlaque }}</span>
-              </td>
-              <td :class="L.td"><span class="text-gray-600 text-sm">{{ formatDate(a.dateDebut) }}</span></td>
-              <td :class="L.td">
-                <span v-if="getAlertePermis(a.chauffeurId)" class="flex items-center gap-1 text-xs text-danger font-medium">
-                  <AlertCircle class="w-3.5 h-3.5" />
-                  Permis expiré
-                </span>
-                <span v-else class="text-xs text-success font-medium">OK</span>
-              </td>
-              <td :class="L.td">
-                <button @click="terminerAff = a; showTerminer = true"
-                  class="text-xs text-danger hover:underline">
-                  Terminer
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </template>
+    <template #cell-tracteur="{ item }">
+      <span class="font-mono font-semibold text-card-foreground">{{ item.tracteurPlaque }}</span>
+    </template>
+    <template #cell-debut="{ item }">{{ formatDate(item.dateDebut) }}</template>
+    <template #cell-fin="{ item }">{{ formatDate(item.dateFin) }}</template>
+    <template #cell-duree="{ item }">{{ duree(item.dateDebut, item.dateFin) }}</template>
+    <template #cell-permis="{ item }">
+      <span v-if="item.dateFin" class="text-muted-foreground">-</span>
+      <span v-else-if="getAlertePermis(item.chauffeurId)" class="flex items-center gap-1 text-xs text-destructive font-medium">
+        <AlertCircle class="w-3.5 h-3.5" /> Permis expiré
+      </span>
+      <span v-else class="text-xs text-success font-medium">OK</span>
+    </template>
+    <template #cell-statut="{ item }">
+      <span
+        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+        :class="item.dateFin ? 'bg-neutral-bg text-neutral' : 'bg-success-bg text-success'"
+      >{{ item.dateFin ? 'Terminée' : 'Active' }}</span>
+    </template>
+    <template #cell-actions="{ item }">
+      <button v-if="!item.dateFin" class="text-xs text-destructive hover:underline cursor-pointer"
+        @click.stop="terminerAff = item; showTerminer = true">Terminer</button>
+    </template>
 
-    <!-- Formulaire nouvelle affectation -->
-    <div v-if="showForm" class="bg-white rounded-2xl shadow-sm border border-gray-100">
-      <div class="px-6 py-4 bg-primary rounded-t-2xl">
-        <h2 class="text-white font-semibold">Nouvelle affectation</h2>
-      </div>
-      <div class="p-6">
-        <!-- Alerte blocage -->
-        <div v-if="alerteBlockage" class="mb-4 flex items-start gap-2 p-3 bg-danger-bg text-danger rounded-lg text-sm border border-danger/20">
-          <AlertCircle class="w-4 h-4 mt-0.5 shrink-0" />
-          <span>{{ alerteBlockage }}</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label :class="L.fpFieldLabel">Chauffeur *</label>
-            <SearchableDropdown
-              :model-value="newAff.chauffeurId"
-              :items="optionsChauffeurs"
-              placeholder="Sélectionner un chauffeur"
-              show-avatar compact
-              @update:model-value="onChauffeurChange"
-            />
-          </div>
-          <div>
-            <label :class="L.fpFieldLabel">Tracteur *</label>
-            <SearchableDropdown
-              :model-value="newAff.tracteurId"
-              :items="optionsTracteurs"
-              placeholder="Sélectionner un tracteur"
-              compact
-              @update:model-value="onTracteurChange"
-            />
-          </div>
-          <div>
-            <label :class="L.fpFieldLabel">Date début *</label>
-            <input v-model="newAff.dateDebut" type="date" :class="L.fpFieldInput" />
-          </div>
-        </div>
-        <p v-if="submitError" class="flex items-center gap-1.5 text-xs text-danger mt-3">
-          <AlertCircle class="w-3.5 h-3.5" /> {{ submitError }}
-        </p>
-        <div class="flex gap-3 mt-4 justify-end">
-          <button :class="L.btnOutline" @click="showForm = false; resetForm()">Annuler</button>
-          <button :class="L.btnPrimary" :disabled="!canSubmit || !!alerteBlockage" @click="submitAff">
-            <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
-            Affecter
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Historique -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-      <div class="px-6 py-4 border-b border-gray-100 flex items-center gap-2 text-gray-800 font-semibold">
-        <History class="w-5 h-5 text-gray-400" />
-        Historique des affectations
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full">
-          <thead>
-            <tr class="border-b border-gray-100 bg-gray-50">
-              <th :class="L.th">Chauffeur</th>
-              <th :class="L.th">Tracteur</th>
-              <th :class="L.th">Début</th>
-              <th :class="L.th">Fin</th>
-              <th :class="L.th">Durée</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-if="!historique.length">
-              <td colspan="5" class="text-center py-6 text-gray-400 text-sm">Aucun historique.</td>
-            </tr>
-            <tr v-for="a in historique" :key="a.id" :class="L.rowHover">
-              <td :class="L.td"><span class="text-gray-700">{{ a.chauffeurNom }}</span></td>
-              <td :class="L.td"><span class="font-mono text-sm text-gray-700">{{ a.tracteurPlaque }}</span></td>
-              <td :class="L.td"><span class="text-gray-600 text-sm">{{ formatDate(a.dateDebut) }}</span></td>
-              <td :class="L.td"><span class="text-gray-600 text-sm">{{ formatDate(a.dateFin) }}</span></td>
-              <td :class="L.td"><span class="text-gray-600 text-sm">{{ duree(a.dateDebut, a.dateFin) }}</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+    <template #empty>
+      <p class="text-muted-foreground text-center">Aucune affectation ne correspond.</p>
+    </template>
+  </ListPageLayout>
 
   <!-- Modal terminer -->
   <Teleport to="body">
-    <div v-if="showTerminer" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
-        <h3 class="font-semibold text-gray-800 mb-2">Terminer l'affectation</h3>
-        <p class="text-sm text-gray-600 mb-4">Chauffeur : <strong>{{ terminerAff?.chauffeurNom }}</strong></p>
+    <div v-if="showTerminer" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md">
+      <div class="bg-card rounded border border-border shadow-lg p-6 w-full max-w-sm">
+        <h3 class="text-base font-semibold text-card-foreground mb-2">Terminer l'affectation</h3>
+        <p class="text-sm text-muted-foreground mb-4">Chauffeur : <strong>{{ terminerAff?.chauffeurNom }}</strong></p>
         <div class="mb-4">
           <label :class="L.fpFieldLabel">Date de fin *</label>
           <input v-model="dateFin" type="date" :class="L.fpFieldInput" />
         </div>
-        <div class="flex gap-3 justify-end">
+        <div class="flex gap-2 justify-end">
           <button :class="L.btnOutline" @click="showTerminer = false">Annuler</button>
           <button :class="L.btnPrimary" :disabled="!dateFin" @click="confirmTerminer">Confirmer</button>
         </div>
@@ -180,12 +148,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
-import { UserCheck, Plus, History, AlertCircle, Loader2 } from 'lucide-vue-next'
+import { ref, computed, reactive, watch } from 'vue'
+import { AlertCircle, Loader2 } from 'lucide-vue-next'
+import { ListPageLayout } from '../../components'
+import type { ListColumn } from '../../components/shared/ListPageLayout.vue'
 import SearchableDropdown from '../../components/ui/SearchableDropdown.vue'
 import type { DropdownItem } from '../../components/ui/SearchableDropdown.vue'
 import { useAffectationsChauffeursStore } from '../../stores/affectationsChauffeurs'
-import { useVehiculesStore } from '../../stores/vehicules'
+import { useTracteurStore } from '../../stores/tracteurs'
 import { useEmployeeStore } from '../../stores/employees'
 import { useConduceteursProfilesStore } from '../../stores/conducteursProfiles'
 import { useDocumentsVehiculesStore } from '../../stores/documentsVehicules'
@@ -193,10 +163,10 @@ import type { AffectationChauffeur } from '../../types'
 import * as L from '../../lib/listClasses'
 
 const affStore   = useAffectationsChauffeursStore()
-/* Comme pour AttelageView : `stores/vehicules.ts` est la source lue par
-   les 16 autres écrans (Véhicules, Voyages, Maintenance, Carte…) - c'est
-   elle qu'il faut mettre à jour ici. */
-const vehStore   = useVehiculesStore()
+/* Comme pour AttelageView : basculé de `stores/vehicules.ts` (jeu de
+   données isolé) vers `stores/tracteurs.ts`, la source utilisée par le
+   reste de l'application. */
+const tracStore  = useTracteurStore()
 const empStore   = useEmployeeStore()
 const profStore  = useConduceteursProfilesStore()
 const docsStore  = useDocumentsVehiculesStore()
@@ -217,7 +187,7 @@ const historique = computed(() => affStore.affectations.filter(a => !!a.dateFin)
 const kpis = computed(() => [
   { label: 'Affectations actives', value: actives.value.length,                                              color: 'text-primary'  },
   { label: 'Tracteurs libres',     value: tracteursLibres.value.length,                                       color: 'text-success'  },
-  { label: 'Total historique',     value: historique.value.length,                                            color: 'text-gray-800' },
+  { label: 'Total historique',     value: historique.value.length,                                            color: 'text-card-foreground' },
   { label: 'Alertes permis',       value: actives.value.filter(a => getAlertePermis(a.chauffeurId)).length,   color: 'text-danger'   },
 ])
 
@@ -231,7 +201,7 @@ const conducteursDisponibles = computed(() => {
    proposé - les deux sources doivent rester cohérentes. */
 const tracteursLibres = computed(() => {
   const affectesIds = new Set(actives.value.map(a => a.tracteurId))
-  return vehStore.getTracteurLibre().filter(t => !affectesIds.has(t.id))
+  return tracStore.tracteurActifs.filter(t => !t.chauffeurId && !affectesIds.has(t.id))
 })
 
 /* La plaque identifie le camion, la marque et le modèle le confirment :
@@ -259,7 +229,7 @@ function onChauffeurChange(id: string) {
 
 function onTracteurChange(id: string) {
   newAff.tracteurId = id
-  const t = vehStore.getById(id)
+  const t = tracStore.getTracteurById(id)
   newAff.tracteurPlaque = t?.plaque ?? ''
   checkBlockage()
 }
@@ -297,7 +267,7 @@ function submitAff() {
   submitError.value = ''
   try {
     affStore.affecter(newAff.chauffeurId, newAff.chauffeurNom, newAff.tracteurId, newAff.tracteurPlaque, newAff.dateDebut)
-    vehStore.affecter(newAff.tracteurId, newAff.chauffeurId, newAff.chauffeurNom)
+    tracStore.assignerChauffeur(newAff.tracteurId, newAff.chauffeurId, newAff.chauffeurNom)
     resetForm()
     showForm.value = false
   } catch (err: any) {
@@ -317,7 +287,7 @@ function confirmTerminer() {
   if (!terminerAff.value || !dateFin.value) return
   try {
     affStore.terminerAffectation(terminerAff.value.id, dateFin.value)
-    vehStore.desaffecter(terminerAff.value.tracteurId)
+    tracStore.desassignerChauffeur(terminerAff.value.tracteurId)
     showTerminer.value = false
     dateFin.value = ''
     terminerAff.value = null
@@ -340,4 +310,71 @@ function duree(debut: string, fin?: string) {
   const d = Math.ceil((new Date(fin).getTime() - new Date(debut).getTime()) / 86400000)
   return `${d} j`
 }
+
+/* ── Liste (même coquille que les autres écrans) ──────────────── */
+const searchQuery  = ref('')
+const activeScope  = ref('active')
+const filterPermis = ref('')
+const sortKey      = ref('')
+const sortDir      = ref<'asc' | 'desc'>('asc')
+const page         = ref(1)
+const pageSize     = ref(15)
+
+const scopeOptions = [
+  { value: 'active',     label: 'Actives' },
+  { value: 'historique', label: 'Historique' },
+  { value: '',           label: 'Toutes les affectations' },
+]
+
+const columns = computed<ListColumn[]>(() => [
+  { key: 'chauffeur', label: 'Chauffeur', sortable: true, width: 220 },
+  { key: 'tracteur',  label: 'Tracteur',  sortable: true, width: 140 },
+  { key: 'debut',     label: 'Début',     sortable: true, width: 120 },
+  { key: 'fin',       label: 'Fin',       width: 120 },
+  { key: 'duree',     label: 'Durée',     width: 90 },
+  { key: 'permis',    label: 'Alerte permis', width: 140 },
+  { key: 'statut',    label: 'Statut',    width: 110 },
+  { key: 'actions',   label: 'Actions',   width: 100 },
+])
+
+watch([activeScope, filterPermis, searchQuery, pageSize], () => { page.value = 1 })
+
+function resetFilters() {
+  activeScope.value = 'active'; filterPermis.value = ''; searchQuery.value = ''; page.value = 1
+}
+
+const SORT_FIELD: Record<string, keyof AffectationChauffeur> = {
+  chauffeur: 'chauffeurNom', tracteur: 'tracteurPlaque', debut: 'dateDebut',
+}
+
+const filtered = computed(() => {
+  let rows = affStore.affectations.filter(a => {
+    if (activeScope.value === 'active' && a.dateFin) return false
+    if (activeScope.value === 'historique' && !a.dateFin) return false
+    if (filterPermis.value) {
+      const alerte = !a.dateFin && !!getAlertePermis(a.chauffeurId)
+      if (filterPermis.value === 'alerte' && !alerte) return false
+      if (filterPermis.value === 'ok' && alerte) return false
+    }
+    if (searchQuery.value) {
+      const q = searchQuery.value.toLowerCase()
+      if (!`${a.chauffeurNom} ${a.tracteurPlaque}`.toLowerCase().includes(q)) return false
+    }
+    return true
+  })
+  const f = SORT_FIELD[sortKey.value]
+  if (f) {
+    rows = [...rows].sort((a, b) => {
+      const cmp = String(a[f] ?? '').localeCompare(String(b[f] ?? ''), 'fr', { numeric: true })
+      return sortDir.value === 'asc' ? cmp : -cmp
+    })
+  }
+  return rows
+})
+
+const totalCount = computed(() => filtered.value.length)
+const pageItems = computed(() => {
+  const start = (page.value - 1) * pageSize.value
+  return filtered.value.slice(start, start + pageSize.value)
+})
 </script>

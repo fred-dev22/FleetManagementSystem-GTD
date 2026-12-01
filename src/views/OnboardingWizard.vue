@@ -8,7 +8,7 @@
         <span class="w-px h-5 mx-3.5 bg-border" aria-hidden="true"></span>
         <span class="text-base font-extrabold tracking-[0.05em] text-foreground">GTD Fleet</span>
       </div>
-      <span class="bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-[11px] font-semibold">Configuration initiale</span>
+      <span class="bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-xs font-semibold">Configuration initiale</span>
     </header>
 
     <!-- ── Zone centrale ── -->
@@ -36,18 +36,18 @@
       </div>
 
       <!-- Card contenu principale -->
-      <div class="max-w-[860px] w-full bg-card rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.10)] border border-border overflow-hidden">
+      <div class="max-w-[860px] w-full bg-card rounded shadow-[0_8px_32px_rgba(0,0,0,0.10)] border border-border overflow-hidden">
         <Transition name="step" mode="out-in">
           <div :key="ob.currentStep">
 
             <!-- En-tête de la card -->
             <div class="px-7 py-5 border-b border-border bg-background flex items-center gap-3.5 max-md:px-4">
-              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded bg-primary/10 flex items-center justify-center shrink-0">
                 <component :is="currentMeta.icon" class="w-6 h-6 text-primary" />
               </div>
               <div>
                 <div class="text-lg font-bold text-foreground">{{ currentMeta.title }}</div>
-                <div class="text-[13px] text-muted-foreground mt-1">{{ currentMeta.sub }}</div>
+                <div class="text-sm text-muted-foreground mt-1">{{ currentMeta.sub }}</div>
               </div>
             </div>
 
@@ -76,14 +76,14 @@
                   <div
                     v-for="{ entity, depth } in flatEntities"
                     :key="entity.id"
-                    class="flex items-center gap-2.5 px-2.5 py-2 bg-background border border-border rounded-lg"
+                    class="flex items-center gap-2.5 px-2.5 py-2 bg-background border border-border rounded"
                     :style="{ paddingLeft: `${10 + depth * 24}px` }"
                   >
-                    <span class="text-[10px] font-bold px-2 py-[3px] rounded whitespace-nowrap shrink-0 tracking-[0.03em]" :class="entTypeBadge(entity.type)">
+                    <span class="text-xs font-bold px-2 py-[3px] rounded whitespace-nowrap shrink-0 tracking-[0.03em]" :class="entTypeBadge(entity.type)">
                       {{ TYPE_LABELS[entity.type] ?? entity.type }}
                     </span>
-                    <span class="flex-1 text-[13px] font-medium text-foreground">{{ entity.name }}</span>
-                    <span v-if="entity.responsibleName" class="text-[11px] text-muted-foreground flex items-center gap-1 shrink-0">
+                    <span class="flex-1 text-sm font-medium text-foreground">{{ entity.name }}</span>
+                    <span v-if="entity.responsibleName" class="text-xs text-muted-foreground flex items-center gap-1 shrink-0">
                       <User class="w-3 h-3" /> {{ entity.responsibleName }}
                     </span>
                   </div>
@@ -127,11 +127,11 @@
 
                 <!-- Liste compacte (uniquement les employés visibles dans le wizard) -->
                 <div class="flex flex-col gap-1">
-                  <div v-for="emp in obEmployees" :key="emp.id" class="flex items-center gap-2.5 px-2.5 py-2 bg-background border border-border rounded-lg">
+                  <div v-for="emp in obEmployees" :key="emp.id" class="flex items-center gap-2.5 px-2.5 py-2 bg-background border border-border rounded">
                     <UserAvatar :name="emp.name" size="sm" />
-                    <span class="text-[13px] font-medium text-foreground">{{ emp.name }}</span>
+                    <span class="text-sm font-medium text-foreground">{{ emp.name }}</span>
                     <span class="flex-1 text-xs text-muted-foreground">{{ emp.entityName }}</span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary whitespace-nowrap shrink-0">{{ ROLE_LABELS[emp.role] ?? emp.role }}</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary whitespace-nowrap shrink-0">{{ ROLE_LABELS[emp.role] ?? emp.role }}</span>
                   </div>
                 </div>
 
@@ -163,7 +163,7 @@
     </div>
 
     <!-- ── Pied de page ── -->
-    <footer class="h-12 shrink-0 bg-card border-t border-border flex items-center justify-center text-[11px] text-muted-foreground">
+    <footer class="h-12 shrink-0 bg-card border-t border-border flex items-center justify-center text-xs text-muted-foreground">
       Vous pourrez modifier ces configurations à tout moment dans le menu Configuration
     </footer>
 
@@ -198,11 +198,11 @@ const ob            = useOnboardingStore()
 const router        = useRouter()
 
 // ── Classes du design system ─────────────────────────────────
-const cardBody = 'px-7 py-6 flex flex-col gap-4 max-md:px-4 max-md:py-5'
+const cardBody = 'px-2 py-4 flex flex-col gap-4 max-md:px-4 max-md:py-5'
 const cardFoot = 'px-7 py-4 border-t border-border flex items-center max-md:px-4'
-const infoCard = 'bg-info-bg border-l-[3px] border-info rounded-lg px-4 py-3 flex items-start gap-2 text-[13px] text-foreground leading-relaxed'
-const btnPrimary = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer border-0 bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap max-[480px]:w-full max-[480px]:justify-center'
-const btnOutline = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer bg-card text-foreground border border-border transition-colors hover:bg-background whitespace-nowrap max-[480px]:w-full max-[480px]:justify-center'
+const infoCard = 'bg-info-bg border-l-[3px] border-info rounded px-4 py-3 flex items-start gap-2 text-sm text-foreground leading-relaxed'
+const btnPrimary = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded text-sm font-semibold cursor-pointer border-0 bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap max-[480px]:w-full max-[480px]:justify-center'
+const btnOutline = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded text-sm font-semibold cursor-pointer bg-card text-foreground border border-border transition-colors hover:bg-accent whitespace-nowrap max-[480px]:w-full max-[480px]:justify-center'
 
 // Dégradé de fond (bleu clair → blanc → rouge clair)
 const bgStyle = {

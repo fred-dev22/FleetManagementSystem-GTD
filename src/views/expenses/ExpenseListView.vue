@@ -46,7 +46,7 @@
       <span class="font-semibold whitespace-nowrap tabular-nums">{{ fmtNum(item.totalAmount) }} {{ item.currency }}</span>
     </template>
     <template #cell-submittedAt="{ item }">
-      <span class="text-muted-foreground whitespace-nowrap text-[11px]">{{ item.submittedAt ?? '—' }}</span>
+      <span class="text-muted-foreground whitespace-nowrap text-xs">{{ item.submittedAt ?? '—' }}</span>
     </template>
     <template #cell-status="{ item }">
       <StatusPill :status="item.status" />
@@ -58,16 +58,16 @@
           <UserAvatar :name="item.employeeName" size="md" />
           <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground truncate">{{ item.employeeName }}</div>
-            <div class="text-[11px] text-muted-foreground font-mono">{{ item.code }}</div>
+            <div class="text-xs text-muted-foreground font-mono">{{ item.code }}</div>
           </div>
         </div>
         <div><StatusPill :status="item.status" /></div>
-        <div class="text-[12px]">
-          <div class="text-muted-foreground text-[11px]">Titre</div>{{ item.title }}
+        <div class="text-xs">
+          <div class="text-muted-foreground text-xs">Titre</div>{{ item.title }}
         </div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Lignes</div>{{ item.lines.length }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Total</div><span class="font-semibold text-primary">{{ fmtNum(item.totalAmount) }} {{ item.currency }}</span></div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Lignes</div>{{ item.lines.length }}</div>
+          <div><div class="text-muted-foreground text-xs">Total</div><span class="font-semibold text-primary">{{ fmtNum(item.totalAmount) }} {{ item.currency }}</span></div>
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
         <ExpenseWorkflowActions :report="item" />
@@ -76,7 +76,7 @@
 
     <template #empty>
       <ReceiptText class="w-8 h-8" />
-      <p class="text-[13px]">Aucune note de frais</p>
+      <p class="text-sm">Aucune note de frais</p>
     </template>
 
     <ExpenseCard v-if="openCardId !== null" :reports="filtered" :report-id="openCardId" @close="openCardId = null" />

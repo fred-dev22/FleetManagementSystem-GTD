@@ -39,7 +39,7 @@
       <!-- US 2.1.5 - la sortie du parc est une clôture de cycle de vie,
            pas un statut de plus : la vue le rappelle explicitement -->
       <div v-if="vueArchives"
-        class="flex items-start gap-2.5 bg-gray-100 text-gray-600 rounded-lg px-3.5 py-2.5 mb-3.5">
+        class="flex items-start gap-2.5 bg-muted text-muted-foreground rounded px-3.5 py-2.5 mb-3.5">
         <Archive class="w-4 h-4 shrink-0 mt-px" />
         <p class="text-xs leading-relaxed">
           Ces {{ store.archives.length }} véhicule(s) sont sortis du parc. Ils n’entrent plus
@@ -50,13 +50,13 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
-        <div v-for="k in kpis" :key="k.label" class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+        <div v-for="k in kpis" :key="k.label" class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div>
             <p class="text-2xl font-bold leading-none">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -91,23 +91,23 @@
         <span class="font-mono font-semibold text-foreground group-hover:text-primary group-hover:underline block">
           {{ item.plaque }}
         </span>
-        <span v-if="item.vehiculeLiePlaque" class="font-mono text-[11px] text-primary flex items-center gap-1 mt-0.5">
+        <span v-if="item.vehiculeLiePlaque" class="font-mono text-xs text-primary flex items-center gap-1 mt-0.5">
           <Link2 class="w-3 h-3" />{{ item.vehiculeLiePlaque }}
         </span>
-        <span v-else-if="item.typeVehicule === 'tracteur'" class="text-[11px] text-gray-400 mt-0.5 block">
+        <span v-else-if="item.typeVehicule === 'tracteur'" class="text-xs text-muted-foreground mt-0.5 block">
           non attelé
         </span>
       </button>
     </template>
 
     <template #cell-chauffeur="{ item }">
-      <span v-if="item.chauffeurNom" class="text-xs text-gray-600">{{ item.chauffeurNom }}</span>
-      <span v-else-if="item.typeVehicule === 'tracteur'" class="text-[11px] text-gray-400">non affecté</span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-if="item.chauffeurNom" class="text-xs text-muted-foreground">{{ item.chauffeurNom }}</span>
+      <span v-else-if="item.typeVehicule === 'tracteur'" class="text-xs text-muted-foreground">non affecté</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-typeVehicule="{ item }">
-      <span :class="item.typeVehicule === 'tracteur' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'"
+      <span :class="item.typeVehicule === 'tracteur' ? 'bg-info-bg text-info' : 'bg-primary/10 text-primary'"
         class="px-2 py-0.5 rounded-full text-xs font-medium capitalize">
         {{ item.typeVehicule }}
       </span>
@@ -128,19 +128,19 @@
     <template #cell-sortie="{ item }">
       <span v-if="item.sortie" class="text-xs">
         <span class="text-foreground">{{ LIB_MOTIF_SORTIE[item.sortie.motif] }}</span>
-        <span class="text-muted-foreground text-[11px] block">{{ fmtDate(item.sortie.date) }}</span>
+        <span class="text-muted-foreground text-xs block">{{ fmtDate(item.sortie.date) }}</span>
       </span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-site="{ item }">
-      <span class="text-xs text-gray-600">{{ item.siteAffectation ?? '-' }}</span>
+      <span class="text-xs text-muted-foreground">{{ item.siteAffectation ?? '-' }}</span>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span :class="item.typeVehicule === 'tracteur' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'"
+          <span :class="item.typeVehicule === 'tracteur' ? 'bg-info-bg text-info' : 'bg-primary/10 text-primary'"
             class="text-xs font-medium px-2 py-0.5 rounded-full capitalize">{{ item.typeVehicule }}</span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.plaque }}</div>
           <div class="text-xs text-muted-foreground">{{ item.marque }} {{ item.modele }}</div>
@@ -150,29 +150,29 @@
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div v-if="item.typeVehicule === 'tracteur'">
-            <div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}
+            <div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">{{ item.typeVehicule === 'tracteur' ? 'Remorque' : 'Tracteur' }}</div>
+            <div class="text-muted-foreground text-xs">{{ item.typeVehicule === 'tracteur' ? 'Remorque' : 'Tracteur' }}</div>
             <span class="font-mono">{{ item.vehiculeLiePlaque ?? '-' }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Site</div>{{ item.siteAffectation ?? '-' }}
+            <div class="text-muted-foreground text-xs">Site</div>{{ item.siteAffectation ?? '-' }}
           </div>
           <div v-if="item.typeVehicule === 'tracteur' && item.kilometrage != null">
-            <div class="text-muted-foreground text-[11px]">Kilométrage</div>{{ item.kilometrage.toLocaleString('fr-FR') }} km
+            <div class="text-muted-foreground text-xs">Kilométrage</div>{{ item.kilometrage.toLocaleString('fr-FR') }} km
           </div>
         </div>
         <!-- US 2.1.5 - la sortie porte son motif, sa date et son auteur -->
-        <div v-if="item.sortie" class="bg-gray-100 rounded-md px-2.5 py-2">
-          <p class="text-xs font-semibold text-gray-700">{{ LIB_MOTIF_SORTIE[item.sortie.motif] }}</p>
-          <p class="text-[11px] text-gray-500 mt-0.5">
+        <div v-if="item.sortie" class="bg-muted rounded px-2.5 py-2">
+          <p class="text-xs font-semibold text-card-foreground">{{ LIB_MOTIF_SORTIE[item.sortie.motif] }}</p>
+          <p class="text-xs text-muted-foreground mt-0.5">
             Sorti le {{ fmtDate(item.sortie.date) }} par {{ item.sortie.par }}
             <template v-if="item.sortie.kilometrageSortie">
               · {{ item.sortie.kilometrageSortie.toLocaleString('fr-FR') }} km au compteur
             </template>
           </p>
-          <p v-if="item.sortie.commentaire" class="text-[11px] text-gray-500 mt-1 leading-snug">
+          <p v-if="item.sortie.commentaire" class="text-xs text-muted-foreground mt-1 leading-snug">
             {{ item.sortie.commentaire }}
           </p>
         </div>
@@ -258,8 +258,8 @@ const optionsSites = computed<DropdownItem[]>(() =>
    dans le total du parc gonflerait la flotte d'un véhicule qui n'existe plus. */
 const kpis = computed(() => [
   { label: 'Parc courant', value: store.auParc.length,   icon: Truck,         bg: 'bg-primary/10', iconColor: 'text-primary'    },
-  { label: 'Tracteurs',    value: store.tracteurs.length, icon: Truck,         bg: 'bg-blue-50',    iconColor: 'text-blue-600'   },
-  { label: 'Remorques',    value: store.remorques.length, icon: Truck,         bg: 'bg-purple-50',  iconColor: 'text-purple-600' },
+  { label: 'Tracteurs',    value: store.tracteurs.length, icon: Truck,         bg: 'bg-info-bg',    iconColor: 'text-info'   },
+  { label: 'Remorques',    value: store.remorques.length, icon: Truck,         bg: 'bg-primary/10',  iconColor: 'text-primary' },
   { label: 'Immobilisés',  value: store.auParc.filter(v => v.statutAdmin === 'hors_service' || v.statutAdmin === 'en_reparation').length,
     icon: AlertTriangle, bg: 'bg-danger-bg', iconColor: 'text-danger' },
 ])
@@ -356,8 +356,8 @@ const STATUT_MAP: Record<StatutAdminVehicule, { label: string; cls: string }> = 
   affecte:       { label: 'Affecté',        cls: 'bg-primary/10 text-primary' },
   en_reparation: { label: 'En réparation',  cls: 'bg-warning-bg text-warning' },
   hors_service:  { label: 'Hors service',   cls: 'bg-danger-bg text-danger'   },
-  vendu:         { label: 'Vendu',          cls: 'bg-gray-100 text-gray-500'  },
-  archive:       { label: 'Archivé',        cls: 'bg-gray-100 text-gray-400'  },
+  vendu:         { label: 'Vendu',          cls: 'bg-muted text-muted-foreground'  },
+  archive:       { label: 'Archivé',        cls: 'bg-muted text-muted-foreground'  },
 }
 const statutLabel = (s: StatutAdminVehicule) => STATUT_MAP[s]?.label ?? s
 const statutClass = (s: StatutAdminVehicule) => STATUT_MAP[s]?.cls ?? ''

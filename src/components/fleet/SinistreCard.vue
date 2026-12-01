@@ -25,10 +25,10 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <FormSection title="Circonstances" :recaps="[fmtDate(item.date), item.lieu]">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Référence</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.reference }}</span>
@@ -100,7 +100,7 @@
             <span class="text-sm font-medium text-foreground">{{ LIB_INDEMNISATION[item.statutIndemnisation] }}</span>
           </div>
 
-          <div v-if="police" class="grid grid-cols-2 gap-x-6 gap-y-4 mt-4">
+          <div v-if="police" class="fiche-grid mt-4">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Police</label>
               <span class="text-sm font-mono text-foreground">{{ police.numeroPolice }}</span>
@@ -119,7 +119,7 @@
             </div>
           </div>
 
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Le suivi de l’indemnisation est distinct du coût de réparation : un sinistre peut être
             réparé sans être encore indemnisé, ou indemnisé partiellement.
           </p>
@@ -127,7 +127,7 @@
 
         <FormSection title="Conséquences" :recaps="[item.ordreTravailId ? 'réparation ouverte' : 'aucune réparation']">
           <div v-if="item.ordreTravailId"
-            class="flex items-start gap-2.5 bg-info-bg text-info rounded-lg px-3.5 py-2.5 mb-3">
+            class="flex items-start gap-2.5 bg-info-bg text-info rounded px-3.5 py-2.5 mb-3">
             <Wrench class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               Un ordre de travail a été ouvert : <strong class="font-mono">{{ item.ordreTravailId }}</strong>.
@@ -135,9 +135,9 @@
             </p>
           </div>
 
-          <div class="flex items-start gap-2.5 bg-background border border-border rounded-lg px-3.5 py-2.5">
+          <div class="flex items-start gap-2.5 bg-background border border-border rounded px-3.5 py-2.5">
             <TrendingDown class="w-4 h-4 shrink-0 mt-px text-muted-foreground" />
-            <p class="text-[11px] text-muted-foreground leading-relaxed">
+            <p class="text-xs text-muted-foreground leading-relaxed">
               Ce sinistre alimente l’indicateur « accidents par million de kilomètres » du cahier
               des charges, dont la cible est de tendre vers zéro.
             </p>

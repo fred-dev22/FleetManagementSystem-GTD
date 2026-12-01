@@ -103,7 +103,7 @@
     </FormSection>
 
     <div class="pt-2">
-      <button class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium border border-border rounded text-foreground hover:bg-background transition cursor-pointer" @click="handleDraft">
+      <button class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium border border-border rounded text-foreground hover:bg-accent transition cursor-pointer" @click="handleDraft">
         <Save class="w-4 h-4" /> Enregistrer en brouillon
       </button>
     </div>

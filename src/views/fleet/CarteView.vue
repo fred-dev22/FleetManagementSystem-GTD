@@ -1,7 +1,7 @@
 <template>
   <!-- ═══ MODIF 1 : marge de page canonique, carte présentée en carte ═══ -->
-  <div class="px-7 py-6 h-[calc(100vh-56px)]">
-    <div class="flex h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+  <div class="px-2 py-4 h-[calc(100vh-56px)]">
+    <div class="flex h-full overflow-hidden rounded border border-border bg-card">
 
     <!-- ── Panneau gauche : liste des camions ── -->
     <div class="w-[280px] shrink-0 flex flex-col border-r border-border bg-card overflow-hidden">
@@ -10,8 +10,8 @@
       <div class="px-4 pt-4 pb-3 border-b border-border">
         <div class="flex items-center gap-2 mb-2.5">
           <Truck class="w-4 h-4 text-primary shrink-0" />
-          <span class="text-[13px] font-semibold text-foreground">Flotte GTD</span>
-          <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">
+          <span class="text-sm font-semibold text-foreground">Flotte GTD</span>
+          <span class="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">
             {{ recherche ? `${tracteursFiltres.length}/${tracteurs.length}` : tracteurs.length }}
           </span>
         </div>
@@ -23,7 +23,7 @@
             v-model="recherche"
             type="text"
             placeholder="Plaque, chauffeur, marque…"
-            class="w-full h-[30px] pl-8 pr-7 rounded-lg border border-border bg-background text-[12px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+            class="w-full h-[30px] pl-8 pr-7 rounded border border-border bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
           />
           <button
             v-if="recherche"
@@ -39,7 +39,7 @@
         <button
           @click="toggleSimulation"
           :class="[
-            'w-full inline-flex items-center justify-center gap-2 py-1.5 rounded-lg text-[12px] font-semibold transition-colors',
+            'w-full inline-flex items-center justify-center gap-2 py-1.5 rounded text-xs font-semibold transition-colors',
             simRunning
               ? 'bg-danger-bg text-danger hover:bg-danger/10'
               : 'bg-primary/10 text-primary hover:bg-primary/20'
@@ -50,8 +50,8 @@
         </button>
 
         <div v-if="simRunning" class="flex items-center gap-1.5 mt-2">
-          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0"></span>
-          <span class="text-[10px] text-muted-foreground">Simulation en cours · {{ tick }}s</span>
+          <span class="w-2 h-2 rounded-full bg-success animate-pulse shrink-0"></span>
+          <span class="text-xs text-muted-foreground">Simulation en cours · {{ tick }}s</span>
         </div>
       </div>
 
@@ -72,24 +72,24 @@
           ></div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-              <span class="text-[12px] font-bold text-foreground">{{ t.id }}</span>
-              <span class="text-[10px] font-mono text-muted-foreground">{{ t.plaque }}</span>
+              <span class="text-xs font-bold text-foreground">{{ t.id }}</span>
+              <span class="text-xs font-mono text-muted-foreground">{{ t.plaque }}</span>
               <!-- ═══ AJOUT 2 : alerte visible sans avoir à cliquer ═══ -->
               <AlertTriangle v-if="alertesDuVehicule(t.id).length" class="w-3 h-3 text-danger shrink-0" />
             </div>
-            <div class="text-[11px] text-muted-foreground mt-0.5 truncate">
+            <div class="text-xs text-muted-foreground mt-0.5 truncate">
               {{ t.marque }} {{ t.modele }}
             </div>
             <div class="flex items-center gap-1.5 mt-1">
               <span
-                class="text-[10px] font-medium px-1.5 py-px rounded-full"
+                class="text-xs font-medium px-1.5 py-px rounded-full"
                 :style="{ background: statusColor(t.statutOp) + '22', color: statusColor(t.statutOp) }"
               >{{ statusLabel(t.statutOp) }}</span>
-              <span v-if="t.statutOp === 'en_mouvement'" class="text-[10px] text-muted-foreground">
+              <span v-if="t.statutOp === 'en_mouvement'" class="text-xs text-muted-foreground">
                 {{ simPositions[t.id]?.vitesse ?? t.position?.vitesse ?? 0 }} km/h
               </span>
             </div>
-            <div v-if="t.chauffeurNom" class="text-[10px] text-muted-foreground mt-0.5 truncate">
+            <div v-if="t.chauffeurNom" class="text-xs text-muted-foreground mt-0.5 truncate">
               <User class="w-2.5 h-2.5 inline-block mr-0.5 align-[-1px]" />{{ t.chauffeurNom }}
             </div>
           </div>
@@ -97,7 +97,7 @@
             v-if="t.niveauCarburant !== undefined"
             class="shrink-0 flex flex-col items-end gap-0.5"
           >
-            <span class="text-[10px] text-muted-foreground">{{ t.niveauCarburant }}%</span>
+            <span class="text-xs text-muted-foreground">{{ t.niveauCarburant }}%</span>
             <div class="w-8 h-1.5 rounded-full bg-border overflow-hidden">
               <div
                 class="h-full rounded-full transition-all"
@@ -112,7 +112,7 @@
       <div class="px-3.5 py-3 border-t border-border grid grid-cols-2 gap-x-3 gap-y-1.5">
         <div v-for="s in STATUTS" :key="s.key" class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: s.color }"></span>
-          <span class="text-[10px] text-muted-foreground">{{ s.label }}</span>
+          <span class="text-xs text-muted-foreground">{{ s.label }}</span>
         </div>
       </div>
     </div>
@@ -124,28 +124,28 @@
       <Transition name="slide-down">
         <div
           v-if="selectedTruck"
-          class="absolute top-3 left-1/2 -translate-x-1/2 z-[500] bg-card/95 backdrop-blur-sm border border-border rounded-xl shadow-xl px-5 py-3 flex items-center gap-5 min-w-[420px] max-w-[600px]"
+          class="absolute top-3 left-1/2 -translate-x-1/2 z-[500] bg-card/95 backdrop-blur-sm border border-border rounded shadow-xl px-5 py-3 flex items-center gap-5 min-w-[420px] max-w-[600px]"
         >
           <div
-            class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+            class="w-9 h-9 rounded flex items-center justify-center shrink-0"
             :style="{ background: statusColor(selectedTruck.statutOp) + '20' }"
           >
             <Truck class="w-5 h-5" :style="{ color: statusColor(selectedTruck.statutOp) }" />
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-bold text-foreground text-[14px]">{{ selectedTruck.id }}</span>
-              <span class="font-mono text-[12px] text-muted-foreground">{{ selectedTruck.plaque }}</span>
+              <span class="font-bold text-foreground text-sm">{{ selectedTruck.id }}</span>
+              <span class="font-mono text-xs text-muted-foreground">{{ selectedTruck.plaque }}</span>
               <span
-                class="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                class="ml-auto text-xs font-semibold px-2 py-0.5 rounded-full"
                 :style="{ background: statusColor(selectedTruck.statutOp) + '22', color: statusColor(selectedTruck.statutOp) }"
               >{{ statusLabel(selectedTruck.statutOp) }}</span>
             </div>
-            <div class="flex items-center gap-4 mt-0.5 text-[11px] text-muted-foreground">
+            <div class="flex items-center gap-4 mt-0.5 text-xs text-muted-foreground">
               <span>{{ selectedTruck.marque }} {{ selectedTruck.modele }}</span>
               <span v-if="selectedTruck.chauffeurNom"><User class="w-3 h-3 inline mr-0.5" />{{ selectedTruck.chauffeurNom }}</span>
               <span v-if="selectedTruck.statutOp === 'en_mouvement'">
-                <span class="text-green-600 font-medium">{{ simPositions[selectedTruck.id]?.vitesse ?? selectedTruck.position?.vitesse ?? 0 }} km/h</span>
+                <span class="text-success font-medium">{{ simPositions[selectedTruck.id]?.vitesse ?? selectedTruck.position?.vitesse ?? 0 }} km/h</span>
               </span>
             </div>
           </div>
@@ -164,29 +164,29 @@
       <Transition name="slide-left">
         <div
           v-if="voyageSelectionne"
-          class="absolute top-3 left-3 z-[600] w-[300px] max-h-[calc(100%-24px)] overflow-y-auto bg-card border border-border rounded-xl shadow-lg"
+          class="absolute top-3 left-3 z-[600] w-[300px] max-h-[calc(100%-24px)] overflow-y-auto bg-card border border-border rounded shadow-lg"
         >
           <div class="px-3.5 py-2.5 border-b border-border">
             <div class="flex items-center gap-1.5">
               <Route class="w-3.5 h-3.5 text-primary shrink-0" />
-              <span class="font-mono text-[12px] font-semibold text-foreground">{{ voyageSelectionne.reference }}</span>
+              <span class="font-mono text-xs font-semibold text-foreground">{{ voyageSelectionne.reference }}</span>
             </div>
-            <p class="text-[11px] text-muted-foreground truncate mt-0.5">
+            <p class="text-xs text-muted-foreground truncate mt-0.5">
               {{ voyageSelectionne.trajetLibelle ?? 'Trajet ponctuel' }}
             </p>
           </div>
 
           <div class="px-3.5 py-3 flex flex-col gap-3">
-            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
-              <div><dt class="text-muted-foreground text-[10px]">Client</dt><dd class="text-foreground">{{ voyageSelectionne.clientNom }}</dd></div>
-              <div><dt class="text-muted-foreground text-[10px]">Produit</dt><dd class="text-foreground">{{ voyageSelectionne.volumes.produit }}</dd></div>
-              <div><dt class="text-muted-foreground text-[10px]">Km référence</dt><dd class="text-foreground">{{ voyageSelectionne.kmReference }} km</dd></div>
-              <div><dt class="text-muted-foreground text-[10px]">Citerne</dt><dd class="font-mono text-foreground">{{ voyageSelectionne.citernePlaque ?? '-' }}</dd></div>
+            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+              <div><dt class="text-muted-foreground text-xs">Client</dt><dd class="text-foreground">{{ voyageSelectionne.clientNom }}</dd></div>
+              <div><dt class="text-muted-foreground text-xs">Produit</dt><dd class="text-foreground">{{ voyageSelectionne.volumes.produit }}</dd></div>
+              <div><dt class="text-muted-foreground text-xs">Km référence</dt><dd class="text-foreground">{{ voyageSelectionne.kmReference }} km</dd></div>
+              <div><dt class="text-muted-foreground text-xs">Citerne</dt><dd class="font-mono text-foreground">{{ voyageSelectionne.citernePlaque ?? '-' }}</dd></div>
             </dl>
 
             <!-- Points de passage : franchis en vert -->
             <div v-if="voyageSelectionne.etapes.length">
-              <p class="text-[11px] font-semibold text-foreground mb-1.5">
+              <p class="text-xs font-semibold text-foreground mb-1.5">
                 Points de passage
                 <span class="font-normal text-muted-foreground">({{ nbFranchis }}/{{ voyageSelectionne.etapes.length }})</span>
               </p>
@@ -194,10 +194,10 @@
                 <li v-for="e in voyageSelectionne.etapes" :key="e.id" class="relative">
                   <span
                     class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full border-2 border-card"
-                    :class="e.franchi ? 'bg-green-600' : 'bg-gray-300'"
+                    :class="e.franchi ? 'bg-success' : 'bg-border'"
                   ></span>
-                  <p class="text-[11px] font-medium text-foreground leading-tight">{{ e.siteNom }}</p>
-                  <p class="text-[10px] text-muted-foreground">
+                  <p class="text-xs font-medium text-foreground leading-tight">{{ e.siteNom }}</p>
+                  <p class="text-xs text-muted-foreground">
                     {{ LIB_ROLE_ETAPE[e.role] }}<span v-if="e.intervalleMin"> · +{{ e.intervalleMin }} min</span>
                   </p>
                 </li>
@@ -205,7 +205,7 @@
             </div>
 
             <button
-              class="w-full py-1.5 rounded-lg text-[12px] font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+              class="w-full py-1.5 rounded text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
               @click="router.push({ name: 'fleet-voyage-detail', params: { id: voyageSelectionne.id } })"
             >
               Ouvrir le dossier de voyage
@@ -221,14 +221,14 @@
         <Transition name="fab">
           <div
             v-if="alertesOuvertes"
-            class="w-[320px] max-h-[380px] overflow-y-auto bg-card border border-border rounded-xl shadow-xl"
+            class="w-[320px] max-h-[380px] overflow-y-auto bg-card border border-border rounded shadow-xl"
           >
             <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-border sticky top-0 bg-card">
-              <span class="text-[12px] font-semibold text-foreground">Alertes en cours</span>
-              <span class="text-[11px] text-muted-foreground">{{ alertes.length }}</span>
+              <span class="text-xs font-semibold text-foreground">Alertes en cours</span>
+              <span class="text-xs text-muted-foreground">{{ alertes.length }}</span>
             </div>
 
-            <div v-if="!alertes.length" class="px-3.5 py-6 text-center text-[11px] text-muted-foreground">
+            <div v-if="!alertes.length" class="px-3.5 py-6 text-center text-xs text-muted-foreground">
               Aucune alerte active.
             </div>
 
@@ -243,9 +243,9 @@
                   :class="a.gravite === 'critique' ? 'text-danger' : 'text-warning'"
                 />
                 <div class="min-w-0 flex-1">
-                  <p class="text-[12px] font-medium text-foreground">{{ a.titre }}</p>
-                  <p class="text-[11px] text-muted-foreground leading-snug">{{ a.detail }}</p>
-                  <p class="text-[11px] text-primary font-medium mt-0.5">{{ a.aFaire }}</p>
+                  <p class="text-xs font-medium text-foreground">{{ a.titre }}</p>
+                  <p class="text-xs text-muted-foreground leading-snug">{{ a.detail }}</p>
+                  <p class="text-xs text-primary font-medium mt-0.5">{{ a.aFaire }}</p>
                 </div>
               </div>
             </button>
@@ -262,7 +262,7 @@
           <Bell v-else class="w-6 h-6 text-white" />
           <span
             v-if="alertes.length && !alertesOuvertes"
-            class="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-white text-danger text-[11px] font-bold flex items-center justify-center border-2 border-danger"
+            class="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-white text-danger text-xs font-bold flex items-center justify-center border-2 border-danger"
           >{{ alertes.length }}</span>
         </button>
       </div>

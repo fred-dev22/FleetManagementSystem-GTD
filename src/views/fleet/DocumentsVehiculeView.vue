@@ -15,11 +15,11 @@
     <!-- Alertes -->
     <template #above-table>
       <div class="flex flex-wrap gap-2.5 mb-3.5">
-        <div v-if="store.documentsExpires.length" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-danger-bg border border-danger/20 text-danger text-sm font-medium">
+        <div v-if="store.documentsExpires.length" class="flex items-center gap-2 px-3 py-2 rounded bg-danger-bg border border-danger/20 text-danger text-sm font-medium">
           <AlertTriangle class="w-4 h-4" />
           {{ store.documentsExpires.length }} document(s) expiré(s)
         </div>
-        <div v-if="store.documentsExpiresSous30Jours.length" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-warning-bg border border-warning/20 text-warning text-sm font-medium">
+        <div v-if="store.documentsExpiresSous30Jours.length" class="flex items-center gap-2 px-3 py-2 rounded bg-warning-bg border border-warning/20 text-warning text-sm font-medium">
           <Clock class="w-4 h-4" />
           {{ store.documentsExpiresSous30Jours.length }} expiration(s) dans {{ PREAVIS_JOURS }} jours
         </div>
@@ -27,9 +27,9 @@
 
       <!-- KPIs -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-        <div v-for="k in kpis" :key="k.label" class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
-          <p class="text-xs text-gray-500 font-medium">{{ k.label }}</p>
-          <p class="text-2xl font-bold mt-0.5" :class="k.color ?? 'text-gray-800'">{{ k.value }}</p>
+        <div v-for="k in kpis" :key="k.label" class="bg-card rounded border border-border px-4 py-3">
+          <p class="text-xs text-muted-foreground font-medium">{{ k.label }}</p>
+          <p class="text-2xl font-bold mt-0.5" :class="k.color ?? 'text-card-foreground'">{{ k.value }}</p>
         </div>
       </div>
     </template>
@@ -65,11 +65,11 @@
     <!-- Colonnes -->
     <template #cell-entityId="{ item }">
       <div class="flex items-center gap-2">
-        <span :class="item.entityType === 'vehicule' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'"
+        <span :class="item.entityType === 'vehicule' ? 'bg-info-bg text-info' : 'bg-primary/10 text-primary'"
           class="px-1.5 py-0.5 rounded text-xs font-medium">
           {{ item.entityType === 'vehicule' ? 'VÉH' : 'CND' }}
         </span>
-        <span class="font-mono text-sm font-semibold text-gray-800">{{ item.entityId }}</span>
+        <span class="font-mono text-sm font-semibold text-card-foreground">{{ item.entityId }}</span>
       </div>
     </template>
 
@@ -77,7 +77,7 @@
       <div class="flex flex-col gap-3">
         <div>
           <span class="text-xs font-medium px-2 py-0.5 rounded-full"
-            :class="item.entityType === 'vehicule' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'">
+            :class="item.entityType === 'vehicule' ? 'bg-info-bg text-info' : 'bg-primary/10 text-primary'">
             {{ item.entityType === 'vehicule' ? 'Véhicule' : 'Conducteur' }}
           </span>
           <div class="font-medium text-foreground mt-1.5">{{ item.type }}</div>
@@ -86,23 +86,23 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-muted-foreground text-[11px]">N°</div>
+            <div class="text-muted-foreground text-xs">N°</div>
             <span class="font-mono">{{ item.numero ?? '-' }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Statut</div>{{ LIB_STATUT[item.statut] ?? item.statut }}
+            <div class="text-muted-foreground text-xs">Statut</div>{{ LIB_STATUT[item.statut] ?? item.statut }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Émission</div>{{ fmtDate(item.dateEmission) }}
+            <div class="text-muted-foreground text-xs">Émission</div>{{ fmtDate(item.dateEmission) }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Expiration</div>
+            <div class="text-muted-foreground text-xs">Expiration</div>
             {{ item.dateExpiration ? fmtDate(item.dateExpiration) : '-' }}
           </div>
         </div>
 
         <!-- Échéance : le seuil vient des paramètres d'exploitation, plus du code -->
-        <div v-if="item.dateExpiration" class="rounded-md px-2.5 py-2 text-[11px] leading-snug"
+        <div v-if="item.dateExpiration" class="rounded px-2.5 py-2 text-xs leading-snug"
           :class="clsEcheance(item.dateExpiration)">
           {{ libelleEcheance(item.dateExpiration) }}
         </div>
@@ -114,14 +114,14 @@
     </template>
 
     <template #cell-type="{ item }">
-      <span class="text-gray-700 text-sm">{{ item.type }}</span>
+      <span class="text-card-foreground text-sm">{{ item.type }}</span>
     </template>
 
     <template #cell-dateExpiration="{ item }">
       <span v-if="item.dateExpiration" :class="statutDateClass(item.dateExpiration)" class="px-2 py-0.5 rounded text-xs font-medium">
         {{ formatDate(item.dateExpiration) }}
       </span>
-      <span v-else class="text-gray-300 text-xs">-</span>
+      <span v-else class="text-muted-foreground text-xs">-</span>
     </template>
 
     <template #cell-statut="{ item }">
@@ -138,14 +138,14 @@
     </template>
 
     <template #empty>
-      <p class="text-gray-500">Aucun document trouvé.</p>
+      <p class="text-muted-foreground">Aucun document trouvé.</p>
     </template>
   </ListPageLayout>
 
   <!-- Modal ajout / modification -->
   <Teleport to="body">
     <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @click.self="showModal = false">
-      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-white rounded shadow-2xl w-full max-w-md overflow-hidden">
         <div class="bg-primary px-6 py-4 flex items-center justify-between">
           <h2 class="text-white font-semibold">{{ editingDoc ? 'Modifier' : 'Ajouter' }} un document</h2>
           <button class="text-white/80 hover:text-white" @click="showModal = false"><X class="w-5 h-5" /></button>
@@ -155,21 +155,17 @@
             <label :class="L.fpFieldLabel">Entité *</label>
             <div class="flex gap-2 mb-2">
               <button v-for="et in ['vehicule','conducteur']" :key="et"
-                @click="onEntityTypeChange(et as 'vehicule' | 'conducteur')"
-                :class="form.entityType === et ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 text-gray-600'"
-                class="flex-1 py-1.5 rounded-lg border-2 text-sm font-medium capitalize transition-colors">
+                @click="form.entityType = et as any"
+                :class="form.entityType === et ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground'"
+                class="flex-1 py-1.5 rounded border-2 text-sm font-medium capitalize transition-colors">
                 {{ et }}
               </button>
             </div>
-            <SearchableDropdown
-              v-model="form.entityId"
-              :items="entityOptions"
-              :placeholder="form.entityType === 'vehicule' ? 'Sélectionner un véhicule…' : 'Sélectionner un conducteur…'"
-            />
+            <input v-model="form.entityId" :class="L.fpField" placeholder="ID (ex: TRC-001 ou CP-001)" />
           </div>
           <div>
             <label :class="L.fpFieldLabel">Type de document *</label>
-            <input v-model="form.type" list="types-list" :class="L.fpFieldInput" placeholder="Carte grise, Assurance…" />
+            <input v-model="form.type" list="types-list" :class="L.fpField" placeholder="Carte grise, Assurance…" />
             <datalist id="types-list">
               <option v-for="t in typesDoc" :key="t" :value="t" />
             </datalist>
@@ -177,11 +173,11 @@
           <div class="grid grid-cols-2 gap-4">
             <div>
               <label :class="L.fpFieldLabel">Date d'émission *</label>
-              <input v-model="form.dateEmission" type="date" :class="L.fpFieldInput" />
+              <input v-model="form.dateEmission" type="date" :class="L.fpField" />
             </div>
             <div>
               <label :class="L.fpFieldLabel">Date d'expiration</label>
-              <input v-model="form.dateExpiration" type="date" :class="L.fpFieldInput" />
+              <input v-model="form.dateExpiration" type="date" :class="L.fpField" />
             </div>
           </div>
           <div>
@@ -194,7 +190,7 @@
             />
           </div>
         </div>
-        <div class="px-6 py-4 bg-gray-50 border-t flex justify-end gap-3">
+        <div class="px-6 py-4 bg-muted border-t flex justify-end gap-3">
           <button :class="L.btnOutline" @click="showModal = false">Annuler</button>
           <button :class="L.btnPrimary" :disabled="!canSave" @click="saveDoc">
             {{ editingDoc ? 'Enregistrer' : 'Ajouter' }}
@@ -205,12 +201,12 @@
 
     <!-- Confirm delete -->
     <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
-        <h3 class="font-semibold text-gray-800 mb-2">Supprimer ce document ?</h3>
-        <p class="text-sm text-gray-600 mb-4">{{ deleteTarget.type }} - {{ deleteTarget.entityId }}</p>
+      <div class="bg-white rounded shadow-2xl p-6 w-full max-w-sm">
+        <h3 class="font-semibold text-card-foreground mb-2">Supprimer ce document ?</h3>
+        <p class="text-sm text-muted-foreground mb-4">{{ deleteTarget.type }} - {{ deleteTarget.entityId }}</p>
         <div class="flex gap-3 justify-end">
           <button :class="L.btnOutline" @click="deleteTarget = null">Annuler</button>
-          <button class="px-4 py-2 bg-danger text-white rounded-lg text-sm font-semibold hover:bg-danger/90 transition-colors"
+          <button class="px-4 py-2 bg-danger text-white rounded text-sm font-semibold hover:bg-danger/90 transition-colors"
             @click="doDelete">Supprimer</button>
         </div>
       </div>
@@ -226,23 +222,11 @@ import { Plus, AlertTriangle, Clock, X } from 'lucide-vue-next'
 import { ListPageLayout } from '../../components'
 import { useDocumentsVehiculesStore } from '../../stores/documentsVehicules'
 import { useConfigurationStore } from '../../stores/configuration'
-import { useVehiculesStore } from '../../stores/vehicules'
-import { useConduceteursProfilesStore } from '../../stores/conducteursProfiles'
-import { useEmployeeStore } from '../../stores/employees'
 import type { DocumentVehicule } from '../../types'
 import { fmtDate } from '../../lib/fmsUtils'
 import * as L from '../../lib/listClasses'
 
 const store = useDocumentsVehiculesStore()
-/* Le champ Entité était un texte libre ("ID (ex: TRC-001 ou CP-001)") :
-   il fallait connaître et taper l'identifiant interne exact, ce qui, en
-   pratique, faisait qu'on ne créait jamais de document conducteur - le
-   bouton "conducteur" changeait le type, mais rien n'aidait à trouver
-   le bon ID. Remplacé par une vraie liste déroulante, qui change de
-   source selon le type d'entité choisi. */
-const vehiculeStore = useVehiculesStore()
-const profilsStore  = useConduceteursProfilesStore()
-const empStore      = useEmployeeStore()
 
 const search       = ref('')
 const filterEntity = ref('')
@@ -278,7 +262,7 @@ const kpis = computed(() => {
   const all = store.documents
   const valid = all.filter(d => d.statut === 'valide').length
   return [
-    { label: 'Total',              value: all.length,                                      color: 'text-gray-800' },
+    { label: 'Total',              value: all.length,                                      color: 'text-card-foreground' },
     { label: 'Valides',            value: valid,                                            color: 'text-success'  },
     { label: 'Expirés',            value: store.documentsExpires.length,                   color: 'text-danger'   },
     { label: `Expirent < ${PREAVIS_JOURS.value} j`,   value: store.documentsExpiresSous30Jours.length,        color: 'text-warning'  },
@@ -342,25 +326,6 @@ function clsEcheance(iso: string): string {
   return 'bg-success-bg text-success'
 }
 
-const entityOptions = computed<DropdownItem[]>(() => {
-  if (form.entityType === 'vehicule') {
-    return vehiculeStore.vehicules.map(v => ({
-      id: v.id, label: v.plaque,
-      sublabel: [v.marque, v.modele].filter(Boolean).join(' '),
-    }))
-  }
-  return profilsStore.profils.map(p => {
-    const emp = empStore.getById(p.employeId)
-    return { id: p.id, label: emp?.name ?? p.employeId, sublabel: p.id }
-  })
-})
-
-function onEntityTypeChange(et: 'vehicule' | 'conducteur') {
-  if (form.entityType === et) return
-  form.entityType = et
-  form.entityId = ''
-}
-
 const canSave = computed(() => !!form.entityId && !!form.type && !!form.dateEmission && !!form.entityType)
 
 function saveDoc() {
@@ -404,7 +369,7 @@ const STATUT_MAP: Record<string, { label: string; cls: string }> = {
   valide:  { label: 'Valide',   cls: 'bg-success-bg text-success' },
   depose:  { label: 'Déposé',   cls: 'bg-primary/10 text-primary' },
   refuse:  { label: 'Refusé',   cls: 'bg-danger-bg text-danger'   },
-  archive: { label: 'Archivé',  cls: 'bg-gray-100 text-gray-400'  },
+  archive: { label: 'Archivé',  cls: 'bg-muted text-muted-foreground'  },
 }
 const statutLabel = (s: string) => STATUT_MAP[s]?.label ?? s
 const statutClass = (s: string) => STATUT_MAP[s]?.cls ?? ''

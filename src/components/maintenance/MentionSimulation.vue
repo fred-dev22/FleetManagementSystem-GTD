@@ -1,6 +1,6 @@
 <template>
   <RouterLink v-if="simule" :to="{ name: 'maintenance-parametres' }"
-    class="inline-flex items-center gap-1 text-[11px] font-medium text-warning no-underline hover:underline"
+    class="inline-flex items-center gap-1 text-xs font-medium text-warning no-underline hover:underline"
     :title="justification">
     <FlaskConical class="w-3 h-3 shrink-0" />
     <span>{{ texte }}</span>

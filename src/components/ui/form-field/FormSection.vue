@@ -23,27 +23,51 @@ const open = ref(props.defaultOpen)
 </script>
 
 <template>
-  <div class="mb-3">
+  <section class="mb-6">
     <button
       type="button"
-      class="w-full flex items-center gap-2 pb-2 border-b-2 border-primary text-left cursor-pointer"
+      class="w-full flex items-center justify-between gap-4 mb-4 border-b-[3px] border-primary text-left cursor-pointer"
       :aria-expanded="open"
       @click="open = !open"
     >
-      <ChevronRight class="w-4 h-4 text-foreground transition-transform shrink-0" :class="{ 'rotate-90': open }" />
-      <h2 class="text-base font-bold text-foreground whitespace-nowrap">{{ title }}</h2>
-      <div v-if="!open" class="ml-auto flex items-center gap-1.5 flex-wrap justify-end min-w-0 overflow-hidden">
+      <span class="flex items-center gap-2 min-w-0">
+        <ChevronRight
+          class="w-4 h-4 transition-transform text-muted-foreground shrink-0"
+          :class="open ? 'rotate-90' : ''"
+        />
+        <h2 class="text-lg font-semibold text-card-foreground">{{ title }}</h2>
+      </span>
+      <span v-if="!open" class="flex items-center gap-2 flex-wrap justify-end text-sm shrink-0">
         <slot name="recap">
           <span
             v-for="(r, i) in recaps.filter(v => v !== '' && v != null)"
             :key="i"
-            class="bg-background border border-border rounded px-2.5 py-1 text-[12px] text-muted-foreground max-w-[220px] truncate"
+            class="bg-muted text-muted-foreground py-1.5 px-3 rounded max-w-[220px] truncate"
           >{{ r }}</span>
         </slot>
-      </div>
+      </span>
     </button>
-    <div v-show="open" class="pt-4 pb-3">
-      <slot />
-    </div>
-  </div>
+    <transition name="section-expand">
+      <div v-show="open">
+        <slot />
+      </div>
+    </transition>
+  </section>
 </template>
+
+<style scoped>
+.section-expand-enter-active,
+.section-expand-leave-active {
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+.section-expand-enter-from,
+.section-expand-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+.section-expand-enter-to,
+.section-expand-leave-from {
+  max-height: 1000px;
+}
+</style>

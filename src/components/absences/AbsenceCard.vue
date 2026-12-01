@@ -81,7 +81,7 @@ function save() {
 }
 
 const pageTitle = computed(() => (current.value ? `${leaveNo(current.value)} · ${current.value.employeeName}` : ''))
-const readBox = 'text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center'
+const readBox = 'text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center'
 </script>
 
 <template>
@@ -125,7 +125,7 @@ const readBox = 'text-[13px] text-foreground bg-background border border-border 
             <label :class="cls.fieldLabel">Employé</label>
             <div class="flex items-center gap-2 h-[38px]">
               <UserAvatar :name="current.employeeName" size="sm" />
-              <span class="text-[13px] font-medium text-foreground">{{ current.employeeName }}</span>
+              <span class="text-sm font-medium text-foreground">{{ current.employeeName }}</span>
             </div>
           </div>
 
@@ -174,7 +174,7 @@ const readBox = 'text-[13px] text-foreground bg-background border border-border 
           <!-- Motif de refus -->
           <div v-if="current.rejectionReason" :class="cls.field">
             <label :class="cls.fieldLabel">Motif du refus</label>
-            <div class="text-[13px] text-danger bg-danger-bg border border-danger/20 rounded-md px-2.5 py-2">{{ current.rejectionReason }}</div>
+            <div class="text-sm text-danger bg-danger-bg border border-danger/20 rounded px-2.5 py-2">{{ current.rejectionReason }}</div>
           </div>
         </div>
         </FormSection>

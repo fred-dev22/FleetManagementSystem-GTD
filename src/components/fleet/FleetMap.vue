@@ -1,13 +1,13 @@
 <template>
-  <div class="relative rounded-lg px-3.5 overflow-hidden border border-border" :style="{ height }">
+  <div class="relative rounded px-3.5 overflow-hidden border border-border" :style="{ height }">
     <div ref="mapEl" class="w-full h-full z-0" />
 
     <!-- Légende -->
     <div
       v-if="showLegend && legend.length"
-      class="absolute bottom-3 left-3 z-[500] bg-card/95 backdrop-blur border border-border rounded-md px-3 py-2 flex flex-col gap-1.5 shadow-sm"
+      class="absolute bottom-3 left-3 z-[500] bg-card/95 backdrop-blur border border-border rounded px-3 py-2 flex flex-col gap-1.5"
     >
-      <div v-for="l in legend" :key="l.label" class="flex items-center gap-2 text-[11px] text-foreground">
+      <div v-for="l in legend" :key="l.label" class="flex items-center gap-2 text-xs text-foreground">
         <span
           class="w-4 h-0.5 rounded-full shrink-0"
           :style="{ backgroundColor: l.color, borderTop: l.dashed ? `2px dashed ${l.color}` : undefined, height: l.dashed ? '0' : '2px' }"

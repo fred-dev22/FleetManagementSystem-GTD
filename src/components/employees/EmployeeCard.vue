@@ -84,7 +84,7 @@ function save() {
 }
 
 const pageTitle = computed(() => (current.value ? `${current.value.code} · ${current.value.name}` : ''))
-const readBox = 'text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center'
+const readBox = 'text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center'
 </script>
 
 <template>

@@ -72,16 +72,16 @@
 
     <!-- Cellules -->
     <template #cell-code="{ item }">
-      <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.code }}</span>
+      <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.code }}</span>
     </template>
     <template #cell-name="{ item }"><span class="font-medium">{{ item.name }}</span></template>
     <template #cell-type="{ item }">
-      <span class="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(item.type)">{{ typeLabel(item.type) }}</span>
+      <span class="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(item.type)">{{ typeLabel(item.type) }}</span>
     </template>
     <template #cell-parent="{ item }"><span class="text-muted-foreground text-xs">{{ parentName(item.parentId) }}</span></template>
     <template #cell-responsible="{ item }"><span class="text-muted-foreground text-xs">{{ item.responsibleName || '—' }}</span></template>
     <template #cell-headcount="{ item }">
-      <span class="text-[11px] text-muted-foreground inline-flex items-center gap-[3px]"><Users class="w-3 h-3" /> {{ item.headcount }}</span>
+      <span class="text-xs text-muted-foreground inline-flex items-center gap-[3px]"><Users class="w-3 h-3" /> {{ item.headcount }}</span>
     </template>
     <template #cell-status="{ item }"><StatusPill :status="item.status" /></template>
 
@@ -89,17 +89,17 @@
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3.5">
         <div>
-          <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.code }}</span>
+          <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.code }}</span>
           <div class="text-sm font-semibold text-foreground mt-1.5">{{ item.name }}</div>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="typeBadge(item.type)">{{ typeLabel(item.type) }}</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="typeBadge(item.type)">{{ typeLabel(item.type) }}</span>
           <StatusPill :status="item.status" />
         </div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Entité parente</div>{{ parentName(item.parentId) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Effectif</div>{{ item.headcount }}</div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Responsable</div>{{ item.responsibleName || '—' }}</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Entité parente</div>{{ parentName(item.parentId) }}</div>
+          <div><div class="text-muted-foreground text-xs">Effectif</div>{{ item.headcount }}</div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Responsable</div>{{ item.responsibleName || '—' }}</div>
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="router.push({ name: 'hr-entity-detail', params: { id: item.id } })">Ouvrir la fiche</button>
         <EntityWorkflowActions :entity="item" />
@@ -109,7 +109,7 @@
     <!-- État vide -->
     <template #empty>
       <Building class="w-8 h-8" />
-      <p class="text-[13px]">Aucune entité trouvée</p>
+      <p class="text-sm">Aucune entité trouvée</p>
     </template>
 
     <!-- Affichage hiérarchique / organigramme -->
@@ -118,7 +118,7 @@
         <div class="flex items-center gap-2 mb-3">
           <button :class="[L.btnOutline, '!px-3 !py-1.5 !text-xs']" @click="expandAll"><Maximize2 class="w-3.5 h-3.5" /> Tout déplier</button>
           <button :class="[L.btnOutline, '!px-3 !py-1.5 !text-xs']" @click="collapseAll"><Minimize2 class="w-3.5 h-3.5" /> Tout replier</button>
-          <span class="text-[11px] text-muted-foreground flex items-center gap-1 ml-auto"><Info class="w-3.5 h-3.5" /> Cliquez sur un nœud pour ouvrir la fiche</span>
+          <span class="text-xs text-muted-foreground flex items-center gap-1 ml-auto"><Info class="w-3.5 h-3.5" /> Cliquez sur un nœud pour ouvrir la fiche</span>
         </div>
         <div class="overflow-x-auto px-1 pt-1 pb-4 min-w-0">
           <OrgNode v-for="root in store.buildTree" :key="root.id" :entity="root" />
@@ -159,8 +159,8 @@ import type { Entity, EntityType } from '../../types'
 const store  = useEntityStore()
 const router = useRouter()
 
-const kpiItem = 'bg-card border border-border rounded-lg px-3.5 py-3 flex items-center gap-3'
-const kpiIcon = 'w-9 h-9 rounded-lg flex items-center justify-center shrink-0'
+const kpiItem = 'bg-card border border-border rounded px-3.5 py-3 flex items-center gap-3'
+const kpiIcon = 'w-9 h-9 rounded flex items-center justify-center shrink-0'
 const kpiVal = 'text-[22px] font-bold leading-none'
 const kpiLbl = 'text-xs text-muted-foreground mt-0.5'
 

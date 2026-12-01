@@ -31,7 +31,7 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- ═══════════════════════════════════════════════════
              1. IDENTIFICATION - d'où vient l'ordre de transport
@@ -41,14 +41,14 @@
           title="Identification"
           :recaps="[item.reference, item.numeroOT, item.clientNom]"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Référence du voyage</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.reference }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">N° d’ordre de transfert</label>
-              <span class="text-sm font-mono text-gray-600">{{ item.numeroOT ?? '-' }}</span>
+              <span class="text-sm font-mono text-muted-foreground">{{ item.numeroOT ?? '-' }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Client donneur d’ordre</label>
@@ -76,7 +76,7 @@
           title="Affectation"
           :recaps="[item.vehiculePlaque, item.chauffeurNom]"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Tracteur</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.vehiculePlaque ?? '-' }}</span>
@@ -147,7 +147,7 @@
           :recaps="[`${avancement.faits}/${avancement.total} desservis`, sitesManques ? `${sitesManques} manqué(s)` : 'complet']"
         >
           <div class="flex items-center gap-2 mb-3">
-            <div class="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div class="flex-1 h-2 rounded-full bg-muted overflow-hidden">
               <div class="h-full rounded-full"
                 :class="avancement.pct === 100 ? 'bg-success' : 'bg-primary'"
                 :style="{ width: avancement.pct + '%' }" />
@@ -158,12 +158,12 @@
           <table class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">#</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Site</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Rôle</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Arrivée</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Volume</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">État</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">#</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Site</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Rôle</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Arrivée</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Volume</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">État</th>
               </tr>
             </thead>
             <tbody>
@@ -171,10 +171,10 @@
                 <td class="py-2 text-xs font-mono">{{ e.ordre }}</td>
                 <td class="py-2">
                   <span class="text-xs font-medium text-foreground">{{ e.siteNom }}</span>
-                  <div v-if="e.observation" class="text-[11px] text-danger leading-snug">{{ e.observation }}</div>
+                  <div v-if="e.observation" class="text-xs text-danger leading-snug">{{ e.observation }}</div>
                 </td>
                 <td class="py-2">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="CLS_ROLE[e.role]">
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="CLS_ROLE[e.role]">
                     {{ LIB_ROLE_ETAPE[e.role] }}
                   </span>
                 </td>
@@ -182,11 +182,11 @@
                 <td class="py-2">
                   <span v-if="e.volume15L" class="text-xs font-semibold text-primary">{{ fmtL(e.volume15L) }}</span>
                   <span v-else-if="e.volumePrevuL" class="text-xs text-muted-foreground">{{ fmtL(e.volumePrevuL) }} prévu</span>
-                  <span v-else class="text-gray-300">-</span>
+                  <span v-else class="text-muted-foreground">-</span>
                 </td>
                 <td class="py-2">
-                  <span v-if="e.franchi" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Desservi</span>
-                  <span v-else class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">Manqué</span>
+                  <span v-if="e.franchi" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Desservi</span>
+                  <span v-else class="text-xs font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">Manqué</span>
                 </td>
               </tr>
             </tbody>
@@ -227,11 +227,11 @@
           <table class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Site livré</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Prévu</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Mesuré</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">À 15 °C</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Écart</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Site livré</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Prévu</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Mesuré</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">À 15 °C</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Écart</th>
               </tr>
             </thead>
             <tbody>
@@ -241,9 +241,9 @@
                 <td class="py-2 text-xs">
                   <template v-if="st.ambiantL">
                     {{ fmtL(st.ambiantL) }}
-                    <span class="text-[10px] text-muted-foreground">à {{ st.temperatureC }} °C</span>
+                    <span class="text-xs text-muted-foreground">à {{ st.temperatureC }} °C</span>
                   </template>
-                  <span v-else class="text-gray-300">-</span>
+                  <span v-else class="text-muted-foreground">-</span>
                 </td>
                 <td class="py-2 text-xs font-semibold text-primary">{{ st.volume15L ? fmtL(st.volume15L) : '-' }}</td>
                 <td class="py-2 text-xs">
@@ -251,7 +251,7 @@
                     :class="Math.abs(st.ecartSiteL) > 200 ? 'text-danger font-medium' : 'text-muted-foreground'">
                     {{ st.ecartSiteL > 0 ? '+' : '' }}{{ st.ecartSiteL }} L
                   </span>
-                  <span v-else class="text-gray-300">-</span>
+                  <span v-else class="text-muted-foreground">-</span>
                 </td>
               </tr>
             </tbody>
@@ -260,7 +260,7 @@
           <!-- Curseur de tolérance client -->
           <div v-if="coulage.ecartPourMille != null" class="mt-4">
             <div class="relative h-7">
-              <div class="absolute inset-x-0 top-3 h-1.5 rounded-full bg-gray-100 overflow-hidden flex">
+              <div class="absolute inset-x-0 top-3 h-1.5 rounded-full bg-muted overflow-hidden flex">
                 <div class="h-full bg-success" :style="{ width: pctBarre + '%' }" />
                 <div class="h-full bg-warning" :style="{ width: pctBarre + '%' }" />
                 <div class="h-full bg-danger flex-1" />
@@ -268,7 +268,7 @@
               <div class="absolute top-1 w-1 h-5 rounded-full bg-foreground shadow"
                 :style="{ left: `calc(${curseur}% - 2px)` }" />
             </div>
-            <div class="flex justify-between text-[10px] text-muted-foreground mt-0.5">
+            <div class="flex justify-between text-xs text-muted-foreground mt-0.5">
               <span>0 ‰</span>
               <span>{{ coulage.tolerance }} ‰ - tolérance {{ item.clientNom }}</span>
               <span>{{ (coulage.tolerance * 3).toFixed(1) }} ‰</span>
@@ -278,7 +278,7 @@
 
           <!-- Projet de note de protêt, pré-rempli dès dépassement -->
           <div v-if="coulage.verdict.startsWith('hors')" class="mt-4">
-            <div class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5 mb-2.5">
+            <div class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5 mb-2.5">
               <FileWarning class="w-4 h-4 shrink-0 mt-px" />
               <p class="text-xs leading-relaxed">
                 Écart consolidé de <strong>{{ coulage.ecartPourMille }} ‰</strong> pour une tolérance
@@ -286,8 +286,8 @@
                 est pré-rempli à partir du dossier de tournée.
               </p>
             </div>
-            <div class="bg-background rounded-md px-3.5 py-3 text-[11px] leading-relaxed font-mono whitespace-pre-line">{{ projetNoteProtet }}</div>
-            <button class="mt-2.5 py-1.5 px-3 rounded-lg text-[12px] font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors border-0 cursor-pointer">
+            <div class="bg-background rounded px-3.5 py-3 text-xs leading-relaxed font-mono whitespace-pre-line">{{ projetNoteProtet }}</div>
+            <button class="mt-2.5 py-1.5 px-3 rounded text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors border-0 cursor-pointer">
               Générer et transmettre
             </button>
           </div>
@@ -309,7 +309,7 @@
                 :class="temps.conduiteTotaleMin > params.tcjMaxMin ? 'text-danger' : 'text-foreground'">
                 {{ fmtDuree(temps.conduiteTotaleMin) }}
               </p>
-              <p class="text-[10px] text-muted-foreground">seuil {{ fmtDuree(params.tcjMaxMin) }}</p>
+              <p class="text-xs text-muted-foreground">seuil {{ fmtDuree(params.tcjMaxMin) }}</p>
             </div>
             <div>
               <label :class="F.fieldLabel">Conduite continue max</label>
@@ -317,12 +317,12 @@
                 :class="temps.conduiteContinueMaxMin > params.tccMaxMin ? 'text-danger' : 'text-foreground'">
                 {{ fmtDuree(temps.conduiteContinueMaxMin) }}
               </p>
-              <p class="text-[10px] text-muted-foreground">seuil {{ fmtDuree(params.tccMaxMin) }}</p>
+              <p class="text-xs text-muted-foreground">seuil {{ fmtDuree(params.tccMaxMin) }}</p>
             </div>
             <div>
               <label :class="F.fieldLabel">Pauses cumulées</label>
               <p class="text-lg font-bold text-foreground">{{ fmtDuree(temps.pausesTotalesMin) }}</p>
-              <p class="text-[10px] text-muted-foreground">2 × 30 min + 1 h attendus</p>
+              <p class="text-xs text-muted-foreground">2 × 30 min + 1 h attendus</p>
             </div>
             <div>
               <label :class="F.fieldLabel">Travail journalier</label>
@@ -330,7 +330,7 @@
                 :class="temps.travailTotalMin > params.ttjMaxMin ? 'text-danger' : 'text-foreground'">
                 {{ fmtDuree(temps.travailTotalMin) }}
               </p>
-              <p class="text-[10px] text-muted-foreground">seuil {{ fmtDuree(params.ttjMaxMin) }}</p>
+              <p class="text-xs text-muted-foreground">seuil {{ fmtDuree(params.ttjMaxMin) }}</p>
             </div>
           </div>
 
@@ -341,14 +341,14 @@
 
           <div v-else class="flex flex-col gap-1.5">
             <div v-for="(d, i) in temps.depassements" :key="i"
-              class="flex items-start gap-2.5 rounded-md px-3 py-2"
+              class="flex items-start gap-2.5 rounded px-3 py-2"
               :class="d.gravite === 'critique' ? 'bg-danger-bg' : 'bg-warning-bg'">
               <AlertTriangle class="w-3.5 h-3.5 shrink-0 mt-0.5"
                 :class="d.gravite === 'critique' ? 'text-danger' : 'text-warning'" />
               <div class="min-w-0 flex-1">
                 <p class="text-xs font-medium"
                   :class="d.gravite === 'critique' ? 'text-danger' : 'text-warning'">{{ d.libelle }}</p>
-                <p class="text-[11px] text-muted-foreground">
+                <p class="text-xs text-muted-foreground">
                   {{ fmtDuree(d.valeurMin) }} relevées pour un seuil de {{ fmtDuree(d.seuilMin) }} -
                   dépassement de {{ fmtDuree(d.depassementMin) }}<span v-if="d.siteNom"> · atteint à {{ d.siteNom }}</span>
                 </p>
@@ -370,35 +370,35 @@
           </div>
 
           <template v-if="ecarts.length">
-            <p class="text-[11px] font-semibold text-foreground mb-1.5">Écarts détectés</p>
+            <p class="text-xs font-semibold text-foreground mb-1.5">Écarts détectés</p>
             <div v-for="e in ecarts" :key="e.id"
-              class="flex items-start gap-2.5 rounded-md border border-border px-3 py-2 mb-1.5">
+              class="flex items-start gap-2.5 rounded border border-border px-3 py-2 mb-1.5">
               <AlertTriangle class="w-3.5 h-3.5 shrink-0 mt-0.5"
                 :class="e.gravite === 'critique' ? 'text-danger' : 'text-warning'" />
               <div class="flex-1 min-w-0">
                 <p class="text-xs font-medium text-foreground">{{ LIB_TYPE_ECART[e.type] }}</p>
-                <p class="text-[11px] text-muted-foreground">
+                <p class="text-xs text-muted-foreground">
                   {{ e.lieu ?? '' }} · {{ fmtDateTime(e.detecteLe) }} · {{ fmtDuree(e.dureeMin) }}
                 </p>
               </div>
-              <span :class="LIB_NATURE[e.nature].cls" class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0">
+              <span :class="LIB_NATURE[e.nature].cls" class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0">
                 {{ LIB_NATURE[e.nature].label }}
               </span>
             </div>
           </template>
 
           <template v-if="arrets.length">
-            <p class="text-[11px] font-semibold text-foreground mb-1.5 mt-3">Arrêts relevés</p>
+            <p class="text-xs font-semibold text-foreground mb-1.5 mt-3">Arrêts relevés</p>
             <div v-for="a in arrets" :key="a.id"
-              class="flex items-start gap-2.5 rounded-md border border-border px-3 py-2 mb-1.5">
+              class="flex items-start gap-2.5 rounded border border-border px-3 py-2 mb-1.5">
               <Octagon class="w-3.5 h-3.5 shrink-0 mt-0.5"
                 :class="a.dansSiteDeclare || a.justifie ? 'text-success' : 'text-danger'" />
               <div class="flex-1 min-w-0">
                 <p class="text-xs font-medium text-foreground">{{ a.lieu ?? 'Arrêt' }} - {{ fmtDuree(a.dureeMin) }}</p>
-                <p class="text-[11px] text-muted-foreground">{{ a.motif ?? 'Aucun motif renseigné' }}</p>
+                <p class="text-xs text-muted-foreground">{{ a.motif ?? 'Aucun motif renseigné' }}</p>
               </div>
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0"
-                :class="a.dansSiteDeclare ? 'bg-gray-100 text-gray-600'
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0"
+                :class="a.dansSiteDeclare ? 'bg-muted text-muted-foreground'
                       : a.justifie ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'">
                 {{ a.dansSiteDeclare ? 'Site déclaré' : a.justifie ? 'Justifié' : 'Non justifié' }}
               </span>
@@ -414,7 +414,7 @@
           :recaps="[`${dossier.presents}/${dossier.total} pièces`, dossier.complet ? 'complet' : 'incomplet']"
         >
           <div class="flex items-center gap-2 mb-3">
-            <div class="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div class="flex-1 h-2 rounded-full bg-muted overflow-hidden">
               <div class="h-full rounded-full" :class="dossier.complet ? 'bg-success' : 'bg-warning'"
                 :style="{ width: dossier.pct + '%' }" />
             </div>
@@ -424,10 +424,10 @@
           <table class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Pièce</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">N°</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Émetteur</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">État</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Pièce</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">N°</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Émetteur</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">État</th>
               </tr>
             </thead>
             <tbody>
@@ -436,14 +436,14 @@
                 <td class="py-2 text-xs font-mono">{{ d.numero ?? '-' }}</td>
                 <td class="py-2 text-xs text-muted-foreground">{{ d.emetteur ?? '-' }}</td>
                 <td class="py-2">
-                  <span v-if="d.present" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Présent</span>
-                  <span v-else class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">Manquant</span>
+                  <span v-if="d.present" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Présent</span>
+                  <span v-else class="text-xs font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">Manquant</span>
                 </td>
               </tr>
             </tbody>
           </table>
 
-          <p v-if="!dossier.complet" class="text-[11px] text-warning mt-2">
+          <p v-if="!dossier.complet" class="text-xs text-warning mt-2">
             Manquant : {{ dossier.manquants.map(m => LIB_DOC[m]).join(', ') }}. La clôture du voyage est bloquée.
           </p>
         </FormSection>
@@ -462,11 +462,11 @@
           <table v-else class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Lieu</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Bons</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Litres</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Contrôles</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Lieu</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Bons</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Litres</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Contrôles</th>
               </tr>
             </thead>
             <tbody>
@@ -476,8 +476,8 @@
                 <td class="py-2 text-xs font-semibold">{{ r.nombreBons ?? '-' }}</td>
                 <td class="py-2 text-xs">{{ fmtL(r.litres) }}</td>
                 <td class="py-2">
-                  <span v-if="r.statut === 'valide'" class="text-[10px] px-2 py-0.5 rounded-full bg-success-bg text-success">Conforme</span>
-                  <span v-else class="text-[10px] px-2 py-0.5 rounded-full bg-danger-bg text-danger">
+                  <span v-if="r.statut === 'valide'" class="text-xs px-2 py-0.5 rounded-full bg-success-bg text-success">Conforme</span>
+                  <span v-else class="text-xs px-2 py-0.5 rounded-full bg-danger-bg text-danger">
                     {{ r.controles.filter(c => !c.ok).length }} anomalie(s)
                   </span>
                 </td>
@@ -499,7 +499,7 @@
           :default-open="siphonnage.prioritaire"
         >
           <div v-if="siphonnage.prioritaire"
-            class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5 mb-3">
+            class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5 mb-3">
             <ShieldAlert class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               <strong>Alerte prioritaire.</strong> Les trois signaux sont réunis sur cette tournée.
@@ -508,7 +508,7 @@
 
           <ul class="flex flex-col gap-1.5">
             <li v-for="sig in siphonnage.signaux" :key="sig.code"
-              class="flex items-start gap-2.5 rounded-md px-3 py-2"
+              class="flex items-start gap-2.5 rounded px-3 py-2"
               :class="sig.present ? 'bg-danger-bg' : 'bg-background'">
               <component :is="sig.present ? XCircle : CheckCircle2" class="w-4 h-4 shrink-0 mt-px"
                 :class="sig.present ? 'text-danger' : 'text-success'" />
@@ -516,7 +516,7 @@
                 <p class="text-xs font-medium" :class="sig.present ? 'text-danger' : 'text-foreground'">
                   {{ sig.libelle }}
                 </p>
-                <p class="text-[11px] text-muted-foreground">{{ sig.detail }}</p>
+                <p class="text-xs text-muted-foreground">{{ sig.detail }}</p>
               </div>
             </li>
           </ul>
@@ -566,43 +566,43 @@
           </div>
 
           <!-- Les neuf infractions du formulaire papier -->
-          <p class="text-[11px] font-semibold text-foreground mb-1.5">Infractions relevées</p>
+          <p class="text-xs font-semibold text-foreground mb-1.5">Infractions relevées</p>
           <table class="w-full border-collapse mb-4">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Infraction</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Niveau</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Nombre</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Explication</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Infraction</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Niveau</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Nombre</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Explication</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="li in lignesInfractions" :key="li.code" class="border-b border-border/60">
                 <td class="py-2 text-xs font-medium">{{ LIB_INFRACTION_DEBRIEF[li.code] }}</td>
                 <td class="py-2">
-                  <span v-if="li.niveau" class="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                  <span v-if="li.niveau" class="text-xs font-medium px-2 py-0.5 rounded-full"
                     :class="CLS_NIVEAU[li.niveau]">{{ li.niveau }}</span>
-                  <span v-else class="text-gray-300">-</span>
+                  <span v-else class="text-muted-foreground">-</span>
                 </td>
-                <td class="py-2 text-xs" :class="li.nombre ? 'font-semibold text-danger' : 'text-gray-300'">
+                <td class="py-2 text-xs" :class="li.nombre ? 'font-semibold text-danger' : 'text-muted-foreground'">
                   {{ li.nombre || '-' }}
                 </td>
                 <td class="py-2 text-xs">{{ li.date ? fmtDate(li.date) : '-' }}</td>
-                <td class="py-2 text-[11px] text-muted-foreground">{{ li.explication ?? '-' }}</td>
+                <td class="py-2 text-xs text-muted-foreground">{{ li.explication ?? '-' }}</td>
               </tr>
             </tbody>
           </table>
 
           <!-- Respect du plan de trajet -->
-          <p class="text-[11px] font-semibold text-foreground mb-1.5">Respect du plan de trajet</p>
+          <p class="text-xs font-semibold text-foreground mb-1.5">Respect du plan de trajet</p>
           <div class="grid grid-cols-3 gap-2 mb-4 max-sm:grid-cols-1">
             <div v-for="rc in respects" :key="rc.label"
-              class="flex items-center gap-2 rounded-md px-3 py-2"
+              class="flex items-center gap-2 rounded px-3 py-2"
               :class="rc.ok ? 'bg-background' : 'bg-danger-bg'">
               <component :is="rc.ok ? CheckCircle2 : XCircle" class="w-3.5 h-3.5 shrink-0"
                 :class="rc.ok ? 'text-success' : 'text-danger'" />
-              <span class="text-[11px]" :class="rc.ok ? 'text-foreground' : 'text-danger font-medium'">
+              <span class="text-xs" :class="rc.ok ? 'text-foreground' : 'text-danger font-medium'">
                 {{ rc.label }}
               </span>
             </div>
@@ -615,15 +615,15 @@
           </div>
 
           <template v-if="debriefing?.actions.length">
-            <p class="text-[11px] font-semibold text-foreground mb-1.5">Plan d’action</p>
+            <p class="text-xs font-semibold text-foreground mb-1.5">Plan d’action</p>
             <ul class="flex flex-col gap-1.5 mb-3">
               <li v-for="a in debriefing.actions" :key="a.id"
-                class="flex items-start gap-2.5 rounded-md border border-border px-3 py-2">
+                class="flex items-start gap-2.5 rounded border border-border px-3 py-2">
                 <component :is="a.close ? CheckCircle2 : Octagon" class="w-3.5 h-3.5 shrink-0 mt-px"
                   :class="a.close ? 'text-success' : 'text-warning'" />
                 <div class="min-w-0 flex-1">
                   <p class="text-xs text-foreground">{{ a.libelle }}</p>
-                  <p class="text-[11px] text-muted-foreground">
+                  <p class="text-xs text-muted-foreground">
                     {{ a.responsable }}<span v-if="a.dateLimite"> · échéance {{ fmtDate(a.dateLimite) }}</span>
                   </p>
                 </div>
@@ -646,7 +646,7 @@
             </div>
           </div>
 
-          <p v-else class="text-[11px] text-warning mt-2">
+          <p v-else class="text-xs text-warning mt-2">
             Débriefing non encore réalisé pour ce voyage.
           </p>
         </FormSection>
@@ -699,26 +699,26 @@ const item = computed(() => store.getById(props.voyage.id) ?? props.voyage)
 
 /* ── Libellés ─────────────────────────────────────────────── */
 const STATUT: Record<StatutVoyage, { label: string; cls: string }> = {
-  planifie: { label: 'Planifié',  cls: 'bg-gray-100 text-gray-600'  },
+  planifie: { label: 'Planifié',  cls: 'bg-muted text-muted-foreground'  },
   affecte:  { label: 'Affecté',   cls: 'bg-primary/10 text-primary' },
   en_cours: { label: 'En cours',  cls: 'bg-info-bg text-info'       },
   livre:    { label: 'Livré',     cls: 'bg-success-bg text-success' },
-  cloture:  { label: 'Clôturé',   cls: 'bg-gray-100 text-gray-500'  },
+  cloture:  { label: 'Clôturé',   cls: 'bg-muted text-muted-foreground'  },
   litige:   { label: 'En litige', cls: 'bg-danger-bg text-danger'   },
-  annule:   { label: 'Annulé',    cls: 'bg-gray-100 text-gray-400'  },
+  annule:   { label: 'Annulé',    cls: 'bg-muted text-muted-foreground'  },
 }
 
 const CLS_ROLE: Record<RoleEtape, string> = {
-  depart:     'bg-gray-100 text-gray-600',
+  depart:     'bg-muted text-muted-foreground',
   chargement: 'bg-primary/10 text-primary',
   livraison:  'bg-success-bg text-success',
   controle:   'bg-info-bg text-info',
   repos:      'bg-warning-bg text-warning',
-  arrivee:    'bg-gray-100 text-gray-600',
+  arrivee:    'bg-muted text-muted-foreground',
 }
 
 const VERDICT: Record<VerdictCoulage, { text: string; label: string }> = {
-  incomplet:      { text: 'text-gray-400', label: 'Incomplet' },
+  incomplet:      { text: 'text-muted-foreground', label: 'Incomplet' },
   dans_tolerance: { text: 'text-success',  label: 'Dans la tolérance' },
   hors_mineur:    { text: 'text-warning',  label: 'Hors tolérance' },
   hors_majeur:    { text: 'text-danger',   label: 'Hors tolérance majeur' },
@@ -830,7 +830,7 @@ const siphonnage = computed(() => {
 const debriefing = computed(() => debriefingsStore.getByVoyage(item.value.id))
 
 const CLS_NIVEAU: Record<NiveauInfraction, string> = {
-  leger: 'bg-gray-100 text-gray-600',
+  leger: 'bg-muted text-muted-foreground',
   moyen: 'bg-warning-bg text-warning',
   grave: 'bg-danger-bg text-danger',
 }

@@ -19,13 +19,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -34,7 +34,7 @@
     <!-- ══════════ PRODUITS ══════════ -->
     <template #cell-produit="{ item }">
       <span class="font-medium text-foreground">{{ item.designation }}</span>
-      <div class="text-[11px] text-muted-foreground font-mono">{{ item.reference }}</div>
+      <div class="text-xs text-muted-foreground font-mono">{{ item.reference }}</div>
     </template>
     <template #cell-sousSysteme="{ item }">
       <span class="text-xs">{{ item.sousSysteme ?? '-' }}</span>
@@ -46,7 +46,7 @@
       <span class="text-xs font-semibold" :class="(item.stockActuel ?? 0) <= (item.seuilAlerte ?? 0) ? 'text-danger' : 'text-foreground'">
         {{ item.stockActuel }}
       </span>
-      <span class="text-[11px] text-muted-foreground"> / seuil {{ item.seuilAlerte }}</span>
+      <span class="text-xs text-muted-foreground"> / seuil {{ item.seuilAlerte }}</span>
     </template>
     <template #cell-prix="{ item }">
       <span class="text-xs">{{ fmtAr(item.prixUnitaireAr) }}</span>
@@ -55,11 +55,11 @@
     <!-- ══════════ FOURNISSEURS ══════════ -->
     <template #cell-nomFournisseur="{ item }">
       <span class="font-medium text-foreground">{{ item.nom }}</span>
-      <span v-if="!item.actif" class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500">Inactif</span>
+      <span v-if="!item.actif" class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">Inactif</span>
     </template>
     <template #cell-contact="{ item }">
       <span class="text-xs">{{ item.contact ?? '-' }}</span>
-      <div v-if="item.telephone" class="text-[11px] text-muted-foreground">{{ item.telephone }}</div>
+      <div v-if="item.telephone" class="text-xs text-muted-foreground">{{ item.telephone }}</div>
     </template>
     <template #cell-delai="{ item }">
       <span class="text-xs">{{ item.delaiLivraisonJoursMoyen != null ? item.delaiLivraisonJoursMoyen + ' j' : '-' }}</span>
@@ -85,11 +85,11 @@
       <span class="text-xs tabular-nums">{{ item.type === 'entree' ? '+' : '-' }}{{ item.quantite }}</span>
     </template>
     <template #cell-lien="{ item }">
-      <span v-if="item.ordreTravailId" class="text-[11px] font-mono text-muted-foreground">
+      <span v-if="item.ordreTravailId" class="text-xs font-mono text-muted-foreground">
         {{ item.ordreTravailId }}<span v-if="item.vehiculePlaque"> · {{ item.vehiculePlaque }}</span>
       </span>
-      <span v-else-if="item.numeroBonCommande" class="text-[11px] font-mono text-muted-foreground">{{ item.numeroBonCommande }}</span>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else-if="item.numeroBonCommande" class="text-xs font-mono text-muted-foreground">{{ item.numeroBonCommande }}</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #details-panel="{ item }">
@@ -100,19 +100,19 @@
           <div class="text-xs text-muted-foreground font-mono">{{ item.reference }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Sous-système</div>{{ item.sousSysteme ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Prix unitaire</div>{{ fmtAr(item.prixUnitaireAr) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Stock actuel</div>{{ item.stockActuel }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Seuil d'alerte</div>{{ item.seuilAlerte }}</div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Fournisseur principal</div>
+          <div><div class="text-muted-foreground text-xs">Sous-système</div>{{ item.sousSysteme ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Prix unitaire</div>{{ fmtAr(item.prixUnitaireAr) }}</div>
+          <div><div class="text-muted-foreground text-xs">Stock actuel</div>{{ item.stockActuel }}</div>
+          <div><div class="text-muted-foreground text-xs">Seuil d'alerte</div>{{ item.seuilAlerte }}</div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Fournisseur principal</div>
             {{ achatsStore.getFournisseur(item.fournisseurPrincipalId ?? '')?.nom ?? '-' }}</div>
         </div>
-        <div v-if="(item.stockActuel ?? 0) <= (item.seuilAlerte ?? 0)" class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px]">
+        <div v-if="(item.stockActuel ?? 0) <= (item.seuilAlerte ?? 0)" class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs">
           Stock au ou sous le seuil - réapprovisionnement à prévoir.
         </div>
-        <div class="text-[11px] font-semibold text-muted-foreground mt-1">Derniers mouvements</div>
+        <div class="text-xs font-semibold text-muted-foreground mt-1">Derniers mouvements</div>
         <ul class="flex flex-col gap-1.5">
-          <li v-for="m in achatsStore.mouvementsDuProduit(item.id).slice(0, 5)" :key="m.id" class="text-[11px] flex justify-between">
+          <li v-for="m in achatsStore.mouvementsDuProduit(item.id).slice(0, 5)" :key="m.id" class="text-xs flex justify-between">
             <span>{{ fmtDate(m.date) }} · {{ m.motif }}</span>
             <span :class="m.type === 'entree' ? 'text-success' : 'text-info'">{{ m.type === 'entree' ? '+' : '-' }}{{ m.quantite }}</span>
           </li>
@@ -126,12 +126,12 @@
           <div class="text-xs text-muted-foreground">{{ item.contact }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Téléphone</div>{{ item.telephone ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Délai moyen</div>{{ item.delaiLivraisonJoursMoyen ?? '-' }} j</div>
+          <div><div class="text-muted-foreground text-xs">Téléphone</div>{{ item.telephone ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Délai moyen</div>{{ item.delaiLivraisonJoursMoyen ?? '-' }} j</div>
         </div>
-        <div class="text-[11px] font-semibold text-muted-foreground mt-1">Références fournies</div>
+        <div class="text-xs font-semibold text-muted-foreground mt-1">Références fournies</div>
         <ul class="flex flex-col gap-1">
-          <li v-for="p in achatsStore.produits.filter(p => p.fournisseurPrincipalId === item.id)" :key="p.id" class="text-[11px]">
+          <li v-for="p in achatsStore.produits.filter(p => p.fournisseurPrincipalId === item.id)" :key="p.id" class="text-xs">
             {{ p.designation }} <span class="text-muted-foreground font-mono">{{ p.reference }}</span>
           </li>
         </ul>
@@ -147,13 +147,13 @@
           <div class="font-medium text-foreground mt-1.5">{{ achatsStore.getProduit(item.produitId ?? '')?.designation }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Date</div>{{ fmtDate(item.date) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Quantité</div>{{ item.type === 'entree' ? '+' : '-' }}{{ item.quantite }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Stock après</div>{{ item.stockApres }}</div>
-          <div v-if="item.ordreTravailId"><div class="text-muted-foreground text-[11px]">Ordre de travail</div>{{ item.ordreTravailId }}</div>
-          <div v-if="item.vehiculePlaque"><div class="text-muted-foreground text-[11px]">Véhicule</div>{{ item.vehiculePlaque }}</div>
-          <div v-if="item.kilometrage"><div class="text-muted-foreground text-[11px]">Kilométrage</div>{{ item.kilometrage.toLocaleString('fr-FR') }} km</div>
-          <div v-if="item.numeroBonCommande"><div class="text-muted-foreground text-[11px]">Bon de commande</div>{{ item.numeroBonCommande }}</div>
+          <div><div class="text-muted-foreground text-xs">Date</div>{{ fmtDate(item.date) }}</div>
+          <div><div class="text-muted-foreground text-xs">Quantité</div>{{ item.type === 'entree' ? '+' : '-' }}{{ item.quantite }}</div>
+          <div><div class="text-muted-foreground text-xs">Stock après</div>{{ item.stockApres }}</div>
+          <div v-if="item.ordreTravailId"><div class="text-muted-foreground text-xs">Ordre de travail</div>{{ item.ordreTravailId }}</div>
+          <div v-if="item.vehiculePlaque"><div class="text-muted-foreground text-xs">Véhicule</div>{{ item.vehiculePlaque }}</div>
+          <div v-if="item.kilometrage"><div class="text-muted-foreground text-xs">Kilométrage</div>{{ item.kilometrage.toLocaleString('fr-FR') }} km</div>
+          <div v-if="item.numeroBonCommande"><div class="text-muted-foreground text-xs">Bon de commande</div>{{ item.numeroBonCommande }}</div>
         </div>
         <div class="text-xs">{{ item.motif }}</div>
       </div>

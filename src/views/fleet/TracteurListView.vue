@@ -49,7 +49,7 @@
     </template>
 
     <template #cell-id="{ item }">
-      <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
+      <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
     </template>
     <template #cell-plaque="{ item }">
       <button class="font-mono font-semibold text-foreground hover:text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer" @click="openCard(item.id)">
@@ -67,37 +67,37 @@
       <span class="font-mono text-xs text-muted-foreground">{{ item.remorquePlaque ?? '-' }}</span>
     </template>
     <template #cell-statutAdmin="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap', statutAdminClass(item.statutAdmin)]">{{ statutAdminLabel(item.statutAdmin) }}</span>
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap', statutAdminClass(item.statutAdmin)]">{{ statutAdminLabel(item.statutAdmin) }}</span>
     </template>
     <template #cell-statutOp="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap', statutOpClass(item.statutOp)]">{{ statutOpLabel(item.statutOp) }}</span>
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap', statutOpClass(item.statutOp)]">{{ statutOpLabel(item.statutOp) }}</span>
     </template>
     <template #cell-carburant="{ item }">
       <div class="flex items-center gap-2">
         <div class="w-14 h-1.5 rounded-full bg-border overflow-hidden">
           <div class="h-full rounded-full" :style="{ width: (item.niveauCarburant ?? 0) + '%', background: (item.niveauCarburant ?? 0) > 25 ? '#16a34a' : '#dc2626' }"></div>
         </div>
-        <span class="text-[11px] text-muted-foreground">{{ item.niveauCarburant ?? 0 }}%</span>
+        <span class="text-xs text-muted-foreground">{{ item.niveauCarburant ?? 0 }}%</span>
       </div>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
+          <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.plaque }}</div>
           <div class="text-xs text-muted-foreground">{{ item.marque }} {{ item.modele }}</div>
         </div>
         <div class="flex gap-2 flex-wrap">
-          <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', statutAdminClass(item.statutAdmin)]">{{ statutAdminLabel(item.statutAdmin) }}</span>
-          <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', statutOpClass(item.statutOp)]">{{ statutOpLabel(item.statutOp) }}</span>
+          <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', statutAdminClass(item.statutAdmin)]">{{ statutAdminLabel(item.statutAdmin) }}</span>
+          <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', statutOpClass(item.statutOp)]">{{ statutOpLabel(item.statutOp) }}</span>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Remorque</div><span class="font-mono">{{ item.remorquePlaque ?? '-' }}</span></div>
-          <div><div class="text-muted-foreground text-[11px]">Kilométrage</div>{{ (item.kilometrage ?? 0).toLocaleString('fr-FR') }} km</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Remorque</div><span class="font-mono">{{ item.remorquePlaque ?? '-' }}</span></div>
+          <div><div class="text-muted-foreground text-xs">Kilométrage</div>{{ (item.kilometrage ?? 0).toLocaleString('fr-FR') }} km</div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Carburant</div>
+            <div class="text-muted-foreground text-xs">Carburant</div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <div class="w-12 h-1.5 rounded-full bg-border overflow-hidden">
                 <div class="h-full rounded-full" :style="{ width: (item.niveauCarburant ?? 0) + '%', background: (item.niveauCarburant ?? 0) > 25 ? '#16a34a' : '#dc2626' }"></div>
@@ -113,7 +113,7 @@
 
     <template #empty>
       <Truck class="w-8 h-8" />
-      <p class="text-[13px]">Aucun tracteur trouvé</p>
+      <p class="text-sm">Aucun tracteur trouvé</p>
     </template>
 
     <TracteurCard v-if="openCardId !== null" :tracteurs="store.tracteurs" :tracteur-id="openCardId" @close="openCardId = null" />
@@ -136,8 +136,8 @@ import type { Tracteur } from '../../types'
 
 const store = useTracteurStore()
 
-const kpiItem = 'bg-card border border-border rounded-lg px-3.5 py-3 flex items-center gap-3'
-const kpiIcon = 'w-9 h-9 rounded-lg flex items-center justify-center shrink-0'
+const kpiItem = 'bg-card border border-border rounded px-3.5 py-3 flex items-center gap-3'
+const kpiIcon = 'w-9 h-9 rounded flex items-center justify-center shrink-0'
 const kpiVal  = 'text-[22px] font-bold leading-none'
 const kpiLbl  = 'text-xs text-muted-foreground mt-0.5'
 

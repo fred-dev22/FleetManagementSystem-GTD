@@ -26,7 +26,7 @@
         <div :class="kpiCard"><div :class="kpiIcon" class="bg-warning-bg"><RefreshCw class="w-[18px] h-[18px] text-warning" /></div><div><div :class="kpiVal">{{ totals['Récupération']?.remaining ?? 0 }}j</div><div :class="kpiLabel">Récupérations restantes</div></div></div>
         <div :class="kpiCard"><div :class="kpiIcon" class="bg-info-bg"><Home class="w-[18px] h-[18px] text-info" /></div><div><div :class="kpiVal">{{ totals['Télétravail']?.remaining ?? 0 }}j</div><div :class="kpiLabel">Télétravail restants</div></div></div>
       </div>
-      <div class="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-4">
+      <div class="flex items-center gap-1.5 text-xs text-muted-foreground mb-4">
         <Clock class="w-3 h-3" />
         Les soldes sont mis à jour automatiquement le 1er de chaque mois
       </div>
@@ -58,8 +58,8 @@
       <div class="flex items-center gap-2">
         <UserAvatar :name="item.employeeName" size="sm" />
         <div>
-          <div class="text-[13px] font-medium text-foreground whitespace-nowrap">{{ item.employeeName }}</div>
-          <div class="text-[11px] text-muted-foreground whitespace-nowrap">{{ item.entityName }}</div>
+          <div class="text-sm font-medium text-foreground whitespace-nowrap">{{ item.employeeName }}</div>
+          <div class="text-xs text-muted-foreground whitespace-nowrap">{{ item.entityName }}</div>
         </div>
       </div>
     </template>
@@ -69,9 +69,9 @@
       <template v-if="item.balances[c.type] && item.balances[c.type].total > 0">
         <div class="text-sm font-semibold text-foreground mb-1">{{ item.balances[c.type].remaining }}j</div>
         <div class="h-1 bg-border rounded-sm overflow-hidden mb-[3px]"><div class="h-full rounded-sm" :style="barStyle(item.balances[c.type])"></div></div>
-        <div class="text-[10px] text-muted-foreground">{{ item.balances[c.type].used }}j / {{ item.balances[c.type].total }}j</div>
+        <div class="text-xs text-muted-foreground">{{ item.balances[c.type].used }}j / {{ item.balances[c.type].total }}j</div>
       </template>
-      <span v-else class="text-[13px] text-muted-foreground">—</span>
+      <span v-else class="text-sm text-muted-foreground">—</span>
     </template>
 
     <!-- Aperçu rapide -->
@@ -81,10 +81,10 @@
           <UserAvatar :name="item.employeeName" size="md" />
           <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground truncate">{{ item.employeeName }}</div>
-            <div class="text-[11px] text-muted-foreground">{{ item.entityName }}</div>
+            <div class="text-xs text-muted-foreground">{{ item.entityName }}</div>
           </div>
         </div>
-        <div v-for="c in TYPE_COLS" :key="c.key" class="text-[12px]">
+        <div v-for="c in TYPE_COLS" :key="c.key" class="text-xs">
           <div class="flex items-center justify-between">
             <span class="text-muted-foreground">{{ c.label }}</span>
             <span class="font-semibold text-foreground">{{ item.balances[c.type]?.remaining ?? 0 }}j / {{ item.balances[c.type]?.total ?? 0 }}j</span>
@@ -96,7 +96,7 @@
 
     <template #empty>
       <Users class="w-8 h-8" />
-      <p class="text-[13px]">Aucun résultat</p>
+      <p class="text-sm">Aucun résultat</p>
     </template>
   </ListPageLayout>
 </template>
@@ -121,7 +121,7 @@ const entityStore  = useEntityStore()
 const kpiCard = 'bg-card border border-border rounded-[10px] p-3.5 flex items-center gap-3'
 const kpiIcon = 'w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0'
 const kpiVal = 'text-[22px] font-bold text-foreground leading-none'
-const kpiLabel = 'text-[11px] text-muted-foreground mt-0.5'
+const kpiLabel = 'text-xs text-muted-foreground mt-0.5'
 
 const TYPE_COLS = [
   { key: 'annual',     type: 'Congé annuel',              label: 'Annuel' },

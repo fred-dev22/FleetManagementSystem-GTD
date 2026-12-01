@@ -1,5 +1,5 @@
 <template>
-  <div class="px-7 py-6 max-w-[1100px] mx-auto max-md:p-4">
+  <div class="px-2 py-4 max-w-[1100px] mx-auto max-md:p-4">
 
           <!-- ── En-tête ── -->
           <div class="flex items-center justify-between gap-4 mb-5 flex-wrap max-md:flex-col max-md:items-start">
@@ -12,7 +12,7 @@
               <button :class="navBtn" @click="prevWeek" title="Semaine précédente">
                 <ChevronLeft class="w-4 h-4" />
               </button>
-              <span class="text-[13px] font-medium text-foreground whitespace-nowrap">{{ weekRangeLabel }}</span>
+              <span class="text-sm font-medium text-foreground whitespace-nowrap">{{ weekRangeLabel }}</span>
               <button :class="navBtn" @click="nextWeek" title="Semaine suivante">
                 <ChevronRight class="w-4 h-4" />
               </button>
@@ -31,9 +31,9 @@
               >
                 <!-- En-tête du jour -->
                 <div class="flex items-center justify-between px-2.5 py-2 border-b border-border">
-                  <span class="text-[11px] font-bold uppercase tracking-[0.06em]" :class="day.date === today ? 'text-primary' : 'text-muted-foreground'">{{ dayAbbr(day.date) }}</span>
+                  <span class="text-xs font-bold uppercase tracking-[0.06em]" :class="day.date === today ? 'text-primary' : 'text-muted-foreground'">{{ dayAbbr(day.date) }}</span>
                   <span class="text-lg font-bold" :class="day.date === today ? 'text-primary' : 'text-foreground'">{{ dayNum(day.date) }}</span>
-                  <span v-if="day.date === today" class="ml-auto bg-primary text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full tracking-[0.03em]">Aujourd'hui</span>
+                  <span v-if="day.date === today" class="ml-auto bg-primary text-white text-xs font-bold px-1.5 py-0.5 rounded-full tracking-[0.03em]">Aujourd'hui</span>
                 </div>
 
                 <!-- Jour ouvrable normal -->
@@ -47,14 +47,14 @@
                       <Coffee class="w-3.5 h-3.5 shrink-0" />
                       <span>Pause {{ day.hours?.breakStart }} → {{ day.hours?.breakEnd }}</span>
                     </div>
-                    <div class="text-[11px] font-semibold text-primary mt-1">{{ effectiveHoursLabel(day.hours) }} effectives</div>
+                    <div class="text-xs font-semibold text-primary mt-1">{{ effectiveHoursLabel(day.hours) }} effectives</div>
                   </div>
                 </template>
 
                 <!-- Jour absent (congé approuvé) -->
                 <template v-else-if="day.isAbsence && day.absenceStatus === 'approved'">
                   <div :class="bodyCentered">
-                    <span class="inline-block text-[11px] font-semibold text-primary bg-primary/10 rounded-md px-2 py-[3px] text-center break-words">{{ day.absenceType }}</span>
+                    <span class="inline-block text-xs font-semibold text-primary bg-primary/10 rounded px-2 py-[3px] text-center break-words">{{ day.absenceType }}</span>
                     <span :class="[statusPill, 'bg-success-bg text-success']">Approuvé</span>
                   </div>
                 </template>
@@ -62,7 +62,7 @@
                 <!-- Jour absent (congé en attente) -->
                 <template v-else-if="day.isAbsence && day.absenceStatus === 'pending'">
                   <div :class="bodyCentered">
-                    <span class="inline-block text-[11px] font-semibold text-warning bg-warning-bg rounded-md px-2 py-[3px] text-center break-words">{{ day.absenceType }}</span>
+                    <span class="inline-block text-xs font-semibold text-warning bg-warning-bg rounded px-2 py-[3px] text-center break-words">{{ day.absenceType }}</span>
                     <span :class="[statusPill, 'bg-warning-bg text-warning']">En attente de validation</span>
                   </div>
                 </template>
@@ -95,21 +95,21 @@
                 <Briefcase class="w-5 h-5 text-primary shrink-0" />
                 <div class="flex flex-col gap-0.5">
                   <span class="text-lg font-bold text-foreground">{{ workedDays }}/{{ workableMax }}</span>
-                  <span class="text-[11px] text-muted-foreground">Jours travaillés</span>
+                  <span class="text-xs text-muted-foreground">Jours travaillés</span>
                 </div>
               </div>
               <div :class="summaryItem">
                 <CalendarOff class="w-5 h-5 text-primary shrink-0" />
                 <div class="flex flex-col gap-0.5">
                   <span class="text-lg font-bold text-foreground">{{ absenceDays }}</span>
-                  <span class="text-[11px] text-muted-foreground">Jour(s) d'absence</span>
+                  <span class="text-xs text-muted-foreground">Jour(s) d'absence</span>
                 </div>
               </div>
               <div :class="summaryItem">
                 <Clock class="w-5 h-5 text-primary shrink-0" />
                 <div class="flex flex-col gap-0.5">
                   <span class="text-lg font-bold text-foreground">{{ effectiveHoursTotal }}</span>
-                  <span class="text-[11px] text-muted-foreground">Heures effectives prévues</span>
+                  <span class="text-xs text-muted-foreground">Heures effectives prévues</span>
                 </div>
               </div>
             </div>
@@ -143,11 +143,11 @@ const calendarStore = useCalendarStore()
 const absenceStore  = useAbsenceStore()
 
 // ── Classes du design system ─────────────────────────────────
-const navBtn = 'w-8 h-8 flex items-center justify-center border border-border rounded-md bg-card text-foreground cursor-pointer transition-colors hover:bg-background'
-const infoRow = 'flex items-center gap-1.5 text-[11px] text-muted-foreground'
+const navBtn = 'w-8 h-8 flex items-center justify-center border border-border rounded bg-card text-foreground cursor-pointer transition-colors hover:bg-accent'
+const infoRow = 'flex items-center gap-1.5 text-xs text-muted-foreground'
 const bodyCentered = 'p-2.5 flex flex-col gap-1.5 flex-1 items-center justify-center text-center'
-const statusPill = 'inline-flex items-center text-[10px] font-bold rounded-full px-2 py-0.5 uppercase tracking-[0.05em]'
-const summaryItem = 'flex items-center gap-3 p-3 bg-background rounded-lg'
+const statusPill = 'inline-flex items-center text-xs font-bold rounded-full px-2 py-0.5 uppercase tracking-[0.05em]'
+const summaryItem = 'flex items-center gap-3 p-3 bg-background rounded'
 
 const today = new Date().toISOString().split('T')[0] ?? ''
 

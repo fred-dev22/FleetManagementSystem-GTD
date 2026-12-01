@@ -44,7 +44,7 @@
                 <Paperclip class="w-3 h-3" /> Justificatif : {{ currentRule.requiresDocument ? 'Requis' : 'Non requis' }}
               </span>
             </div>
-            <div v-if="currentLeaveType?.daysPerMonth" class="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-1.5">
+            <div v-if="currentLeaveType?.daysPerMonth" class="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
               <Info class="w-3 h-3" /> Acquisition : +{{ currentLeaveType.daysPerMonth }}j/mois — prochain crédit le 1er {{ nextMonthLabel }}
             </div>
           </div>
@@ -79,7 +79,7 @@
           <div :class="cls.field">
             <label :class="cls.fieldLabel">Date de fin</label>
             <input type="date" v-model="form.endDate" :class="cls.fieldInput" @change="onEndDateChange" />
-            <span v-if="form.endDate && form.workingDaysCount" class="inline-flex items-center text-[11px] font-semibold rounded-md px-2 py-0.5 mt-1.5 w-fit"
+            <span v-if="form.endDate && form.workingDaysCount" class="inline-flex items-center text-xs font-semibold rounded px-2 py-0.5 mt-1.5 w-fit"
               :class="isBalanceInsufficient ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'">
               {{ form.workingDaysCount }} j ouvrables
             </span>
@@ -111,7 +111,7 @@
         </FormSection>
 
         <!-- Infos calculées -->
-        <div v-if="resumeDate" class="flex items-center gap-2 text-[13px] text-muted-foreground bg-primary/10 rounded-md px-3 py-2 mt-4">
+        <div v-if="resumeDate" class="flex items-center gap-2 text-sm text-muted-foreground bg-primary/10 rounded px-3 py-2 mt-4">
           <CalendarCheck class="w-[15px] h-[15px] text-primary" /> Reprise prévue le <strong class="text-primary">{{ formatDateFR(resumeDate) }}</strong>
         </div>
         <div v-if="isBalanceInsufficient" :class="cls.fieldErrorBlock + ' mt-3'">

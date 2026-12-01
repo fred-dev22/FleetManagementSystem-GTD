@@ -1,136 +1,164 @@
 <template>
-  <!-- ── BARRE 1 : TopBar (sombre, GTD navy) ── -->
-  <div class="bg-header text-header-foreground h-11 px-5 flex items-center justify-between shrink-0 relative z-60">
-    <div class="flex items-center">
-      <span class="text-[15px] font-semibold">{{ t('nav.app_name') }}</span>
-    </div>
-    <div class="flex items-center gap-2.5" v-if="!searchOpen">
-      <button
-        :class="[iconBtnClass, 'w-auto px-2 mr-1.5 gap-2 group']"
-        @click="openSearch"
-        :title="t('topbar.search_placeholder')"
-      >
-        <Search class="w-4 h-4" />
-        <span class="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium text-gray-400 bg-white/10 rounded border border-white/20 group-hover:border-white/30">
-          Ctrl+K
-        </span>
-      </button>
-      <div :class="iconBtnClass" :title="t('topbar.notifications')" @click.stop="toggleDropdown('notif')">
-        <Bell class="w-4 h-4" />
-        <span
-          v-if="notifStore.unreadCount > 0"
-          class="absolute -top-1 -right-1 bg-destructive text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold"
-        >{{ notifStore.unreadCount }}</span>
-        <div
-          v-if="activeDropdown === 'notif'"
-          :class="[dropdownClass, 'min-w-[300px] max-w-[340px] p-0']"
-          @click.stop
+  <!-- ── BARRE 1 : TopBar (sombre) ── -->
+  <div class="bg-header text-header-foreground shrink-0 relative z-60">
+    <div class="flex items-center justify-between px-4 py-2">
+      <h1 class="text-base font-semibold">{{ t('nav.app_name') }}</h1>
+
+      <div v-if="!searchOpen" class="flex items-center gap-2">
+        <button
+          type="button"
+          class="p-2 hover:bg-white/10 rounded flex items-center gap-2 group"
+          :title="t('topbar.search_placeholder')"
+          @click="openSearch"
         >
-          <div class="flex items-center justify-between px-3.5 pt-2.5 pb-2 border-b border-border">
-            <span class="text-xs font-bold text-foreground">Notifications</span>
-            <button
+          <Search class="w-4 h-4" />
+          <span class="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium text-gray-300 bg-white/10 rounded border border-white/20 group-hover:border-white/30">
+            Ctrl+K
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="hidden md:block p-2 hover:bg-white/10 rounded"
+          :title="navMode === 'topbar' ? 'Afficher la barre latérale' : 'Afficher le menu en haut'"
+          @click="toggleNavMode"
+        >
+          <PanelLeft v-if="navMode === 'topbar'" class="w-4 h-4" />
+          <PanelTop v-else class="w-4 h-4" />
+        </button>
+
+        <div class="relative">
+          <button
+            type="button"
+            class="p-2 hover:bg-white/10 rounded relative"
+            :title="t('topbar.notifications')"
+            @click.stop="toggleDropdown('notif')"
+          >
+            <Bell class="w-4 h-4" />
+            <span
               v-if="notifStore.unreadCount > 0"
-              class="text-[11px] text-primary cursor-pointer"
-              @click="notifStore.markAllAsRead()"
-            >
-              Tout marquer lu
-            </button>
-          </div>
-          <div class="max-h-80 overflow-y-auto">
-            <div
-              v-for="n in notifStore.notifications"
-              :key="n.id"
-              class="flex gap-2.5 px-3.5 py-2.5 border-b border-border last:border-b-0 cursor-pointer transition-colors hover:bg-background"
-              :class="{ 'bg-primary/10': !n.read }"
-              @click="notifStore.markAsRead(n.id)"
-            >
-              <span class="w-2 h-2 rounded-full shrink-0 mt-1" :class="NOTIF_DOT[n.type] ?? NOTIF_DOT.system"></span>
-              <div class="flex-1 min-w-0">
-                <div class="text-xs font-semibold text-foreground">{{ n.title }}</div>
-                <div class="text-[11px] text-muted-foreground mt-0.5 truncate">{{ n.message }}</div>
-                <div class="text-[10px] text-muted-foreground mt-[3px]">{{ n.date }}</div>
+              class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-destructive text-white text-[10px] font-semibold leading-4 text-center"
+            >{{ notifStore.unreadCount }}</span>
+          </button>
+          <div
+            v-if="activeDropdown === 'notif'"
+            class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-1rem)] bg-white text-gray-900 rounded-lg shadow-lg z-50 overflow-hidden"
+            @click.stop
+          >
+            <div class="flex items-center justify-between px-3 py-2 border-b border-gray-200">
+              <span class="text-xs font-semibold uppercase text-gray-500">Notifications</span>
+              <button
+                v-if="notifStore.unreadCount > 0"
+                type="button"
+                class="text-xs text-primary hover:underline cursor-pointer"
+                @click="notifStore.markAllAsRead()"
+              >
+                Tout marquer lu
+              </button>
+            </div>
+            <div class="max-h-80 overflow-y-auto divide-y divide-gray-200 text-sm">
+              <div
+                v-for="n in notifStore.notifications"
+                :key="n.id"
+                class="flex gap-2.5 px-3 py-2 cursor-pointer hover:bg-gray-100"
+                :class="{ 'bg-primary/10': !n.read }"
+                @click="notifStore.markAsRead(n.id)"
+              >
+                <span class="w-2 h-2 rounded-full shrink-0 mt-1.5" :class="NOTIF_DOT[n.type] ?? NOTIF_DOT.system"></span>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium truncate">{{ n.title }}</div>
+                  <div class="text-xs text-gray-600 truncate">{{ n.message }}</div>
+                  <div class="text-[11px] text-gray-500">{{ n.date }}</div>
+                </div>
+              </div>
+              <div v-if="notifStore.notifications.length === 0" class="p-4 text-center text-gray-500">
+                Aucune notification
               </div>
             </div>
-            <div v-if="notifStore.notifications.length === 0" class="p-5 text-center text-xs text-muted-foreground">
-              Aucune notification
-            </div>
           </div>
         </div>
-      </div>
-      <button :class="iconBtnClass" :title="t('topbar.settings')">
-        <Settings class="w-4 h-4" />
-      </button>
-      <button :class="iconBtnClass" :title="t('topbar.help')">
-        <HelpCircle class="w-4 h-4" />
-      </button>
-      <!-- Avatar + menu utilisateur -->
-      <div :class="[iconBtnClass, 'w-auto px-1.5 gap-1']" @click.stop="toggleDropdown('user')">
-        <UserAvatar :name="user?.name ?? '?'" size="md" />
-        <div v-if="activeDropdown === 'user'" :class="[dropdownClass, 'min-w-60 p-0']" @click.stop>
 
-          <!-- En-tête -->
-          <div class="flex items-center gap-2.5 px-4 py-3 bg-background border-b border-border">
-            <UserAvatar :name="user?.name ?? '?'" size="lg" />
-            <div class="min-w-0">
-              <div class="text-[13px] font-bold text-foreground truncate">{{ user?.name }}</div>
-              <div class="text-[11px] text-muted-foreground mt-0.5 truncate">{{ roleLabel }} · {{ user?.entityName }}</div>
-            </div>
-          </div>
+        <button type="button" class="p-2 hover:bg-white/10 rounded" :title="t('topbar.settings')">
+          <Settings class="w-4 h-4" />
+        </button>
 
-          <!-- Items principaux -->
-          <div :class="dropdownItemClass" @click.stop="goToProfile">
-            <CircleUser class="w-4 h-4" /><span>Mon profil</span>
-          </div>
-
-          <!-- Langue avec sous-menu -->
-          <div :class="[dropdownItemClass, 'justify-between']" @click.stop="langOpen = !langOpen">
-            <div class="flex items-center gap-2">
-              <Globe class="w-4 h-4" /><span>{{ t('topbar.language') }}</span>
-            </div>
-            <span class="text-[11px] font-bold text-muted-foreground bg-background border border-border rounded px-1.5 py-px">
-              {{ locale === 'fr' ? 'FR' : 'EN' }}
-            </span>
-          </div>
-          <div v-if="langOpen" class="bg-background border-y border-border">
-            <div
-              :class="[submenuItemClass, locale === 'fr' && 'text-primary font-semibold']"
-              @click.stop="switchLanguage('fr')"
-            >
-              <span>🇫🇷 Français</span><Check v-if="locale === 'fr'" class="w-3.5 h-3.5 text-primary" />
-            </div>
-            <div
-              :class="[submenuItemClass, locale === 'en' && 'text-primary font-semibold']"
-              @click.stop="switchLanguage('en')"
-            >
-              <span>🇬🇧 English</span><Check v-if="locale === 'en'" class="w-3.5 h-3.5 text-primary" />
-            </div>
-          </div>
-
-          <div class="h-px bg-border my-1"></div>
-
-          <!-- Déconnexion -->
-          <div
-            class="flex items-center gap-2 px-4 py-[9px] text-[13px] cursor-pointer text-foreground transition-colors hover:bg-danger-bg hover:text-danger"
-            @click.stop="handleLogout"
+        <div class="relative">
+          <button
+            type="button"
+            class="p-2 hover:bg-white/10 rounded flex items-center gap-1 text-sm"
+            :title="t('topbar.language')"
+            @click.stop="toggleDropdown('lang')"
           >
-            <LogOut class="w-4 h-4" /><span>{{ t('topbar.logout') }}</span>
+            <Globe class="w-4 h-4" />
+            <span class="uppercase text-xs font-medium">{{ locale }}</span>
+          </button>
+          <div
+            v-if="activeDropdown === 'lang'"
+            class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+            @click.stop
+          >
+            <button
+              v-for="l in LANGS"
+              :key="l.code"
+              type="button"
+              class="w-full px-4 py-2 text-left text-sm transition-colors flex items-center justify-between cursor-pointer"
+              :class="locale === l.code ? 'bg-primary/10 text-primary font-medium' : 'text-gray-700 hover:bg-gray-100'"
+              @click="switchLanguage(l.code)"
+            >
+              {{ l.label }}
+              <span v-if="locale === l.code" class="text-primary">✓</span>
+            </button>
           </div>
+        </div>
 
+        <div class="relative">
+          <button
+            type="button"
+            class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm ml-1 hover:opacity-80 transition-opacity cursor-pointer"
+            :title="user?.name"
+            @click.stop="toggleDropdown('user')"
+          >
+            {{ userInitial }}
+          </button>
+          <div
+            v-if="activeDropdown === 'user'"
+            class="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+            @click.stop
+          >
+            <div class="px-4 py-3 border-b border-gray-200">
+              <p class="text-sm font-semibold text-gray-900 truncate">{{ user?.name }}</p>
+              <p class="text-xs text-gray-500 truncate">{{ roleLabel }}<template v-if="user?.entityName"> · {{ user?.entityName }}</template></p>
+            </div>
+            <button
+              type="button"
+              class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2 cursor-pointer"
+              @click="goToProfile"
+            >
+              <CircleUser class="w-4 h-4" /> Mon profil
+            </button>
+            <button
+              type="button"
+              class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2 cursor-pointer"
+              @click="handleLogout"
+            >
+              <LogOut class="w-4 h-4" /> {{ t('topbar.logout') }}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Search -->
-    <div v-if="searchOpen" class="flex items-center gap-2 flex-1 justify-end">
-      <input
-        ref="searchInput"
-        class="w-60 bg-white/10 text-white rounded-md px-3 py-1.5 text-[13px] outline-none placeholder:text-gray-500"
-        type="text"
-        :placeholder="t('topbar.search_placeholder')"
-        v-model="searchQuery"
-        @keydown.escape="closeSearch"
-      />
-      <button :class="iconBtnClass" @click="closeSearch"><X class="w-4 h-4" /></button>
+      <!-- Recherche -->
+      <div v-else class="flex items-center gap-2 flex-1 justify-end">
+        <input
+          ref="searchInput"
+          class="w-60 bg-white/10 text-white rounded px-3 py-1.5 text-sm outline-none placeholder:text-gray-400"
+          type="text"
+          :placeholder="t('topbar.search_placeholder')"
+          v-model="searchQuery"
+          @keydown.escape="closeSearch"
+        />
+        <button type="button" class="p-2 hover:bg-white/10 rounded" @click="closeSearch"><X class="w-4 h-4" /></button>
+      </div>
     </div>
   </div>
 </template>
@@ -139,27 +167,18 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Search, Bell, Settings, HelpCircle, CircleUser, Globe, Check, LogOut, X } from 'lucide-vue-next'
-import UserAvatar from './ui/UserAvatar.vue'
+import { Search, Bell, Settings, CircleUser, Globe, LogOut, X, PanelLeft, PanelTop } from 'lucide-vue-next'
+import { useNavLayout } from '../composables/useNavLayout'
 import { useAuthStore } from '../stores/auth'
 import { useNotificationStore } from '../stores/notifications'
 import type { AuthUser } from '../types'
 
-defineProps<{ user: AuthUser | null }>()
+const props = defineProps<{ user: AuthUser | null }>()
 
 const router       = useRouter()
 const auth         = useAuthStore()
 const notifStore   = useNotificationStore()
 const { t, locale } = useI18n()
-
-const iconBtnClass =
-  'w-8 h-8 rounded-md flex items-center justify-center cursor-pointer relative shrink-0 text-white transition-colors hover:bg-white/10 select-none'
-const dropdownClass =
-  'absolute top-[calc(100%+8px)] right-0 bg-popover text-popover-foreground rounded-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.16)] border border-border min-w-[150px] z-[200] p-1 overflow-hidden cursor-default text-left'
-const dropdownItemClass =
-  'flex items-center gap-2 px-4 py-[9px] text-[13px] cursor-pointer text-foreground transition-colors hover:bg-primary/10 hover:text-primary'
-const submenuItemClass =
-  'flex items-center justify-between px-6 py-[7px] text-xs cursor-pointer text-foreground transition-colors hover:bg-primary/10 hover:text-primary'
 
 const NOTIF_DOT: Record<string, string> = {
   leave:   'bg-primary',
@@ -178,21 +197,22 @@ const roleLabel = computed(() => {
   return map[auth.role ?? ''] ?? ''
 })
 
-const activeDropdown = ref<'user' | 'notif' | null>(null)
-const langOpen       = ref(false)
+const activeDropdown = ref<'user' | 'notif' | 'lang' | null>(null)
+const { mode: navMode, toggleMode: toggleNavMode } = useNavLayout()
+const LANGS = [{ code: 'fr' as const, label: 'Français' }, { code: 'en' as const, label: 'English' }]
+const userInitial = computed(() => (props.user?.name ?? '?').charAt(0).toUpperCase())
 const searchOpen     = ref(false)
 const searchQuery    = ref('')
 const searchInput    = ref<HTMLInputElement | null>(null)
 
-function toggleDropdown(name: 'user' | 'notif') {
+function toggleDropdown(name: 'user' | 'notif' | 'lang') {
   activeDropdown.value = activeDropdown.value === name ? null : name
-  langOpen.value = false
 }
 
 function switchLanguage(lang: 'fr' | 'en') {
   locale.value = lang
   localStorage.setItem('gtd-locale', lang)
-  langOpen.value = false
+  activeDropdown.value = null
 }
 
 function goToProfile() {
@@ -211,7 +231,7 @@ function handleLogout() {
   activeDropdown.value = null; auth.logout(); router.push({ name: 'login' })
 }
 
-function onDocClick()              { activeDropdown.value = null; langOpen.value = false }
+function onDocClick()              { activeDropdown.value = null }
 function onKeydown(e: KeyboardEvent) {
   if (e.ctrlKey && e.key === 'k') { e.preventDefault(); openSearch() }
   if (e.key === 'Escape')         { closeSearch(); activeDropdown.value = null }

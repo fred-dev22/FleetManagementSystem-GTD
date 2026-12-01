@@ -1,6 +1,6 @@
 <template>
   <div class="fixed inset-0 z-[1000] flex items-start justify-center bg-black/40 overflow-y-auto py-8" @click.self="emit('close')">
-    <div class="bg-card rounded-xl shadow-xl w-full max-w-[1180px] mx-4 flex flex-col">
+    <div class="bg-card rounded shadow-xl w-full max-w-[1180px] mx-4 flex flex-col">
 
       <!-- En-tête -->
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-border">
@@ -23,7 +23,7 @@
             />
             <!-- Un véhicule absent de la liste doit s'expliquer, sinon
                  l'exploitant croit à un bug plutôt qu'à une règle. -->
-            <p v-if="vehiculesEcartes.length" class="text-[11px] text-warning mt-1 leading-relaxed">
+            <p v-if="vehiculesEcartes.length" class="text-xs text-warning mt-1 leading-relaxed">
               {{ vehiculesEcartes.length }} véhicule(s) écarté(s) pour pièce réglementaire expirée :
               <span v-for="(v, i) in vehiculesEcartes" :key="v.plaque">
                 {{ i ? ' · ' : '' }}{{ v.plaque }} ({{ v.codes }})
@@ -37,7 +37,7 @@
               Chauffeur <span :class="F.fieldOptional">- déduit de l’affectation</span>
             </label>
             <div
-              class="h-[38px] px-2.5 rounded-md border flex items-center text-[13px]"
+              class="h-[38px] px-2.5 rounded border flex items-center text-sm"
               :class="chauffeur
                 ? 'bg-primary/5 border-primary/20 text-primary font-medium'
                 : 'bg-background border-border text-muted-foreground'"
@@ -78,7 +78,7 @@
           </div>
           <div :class="F.field" class="md:col-span-2">
             <label :class="F.fieldLabel">Citerne attelée <span :class="F.fieldOptional">- déduite de l’attelage</span></label>
-            <div class="h-[38px] px-2.5 rounded-md bg-background border border-border flex items-center text-[13px] text-muted-foreground">
+            <div class="h-[38px] px-2.5 rounded bg-background border border-border flex items-center text-sm text-muted-foreground">
               {{ citerne ?? 'Aucun attelage en cours' }}
             </div>
           </div>
@@ -88,7 +88,7 @@
         <div v-if="blocages.length" class="flex flex-col gap-1.5">
           <div
             v-for="b in blocages" :key="b"
-            class="flex items-center gap-2 rounded-lg px-3 py-2 bg-danger-bg text-danger"
+            class="flex items-center gap-2 rounded px-3 py-2 bg-danger-bg text-danger"
           >
             <ShieldAlert class="w-4 h-4 shrink-0" />
             <p class="text-xs flex-1">{{ b }}</p>
@@ -97,7 +97,7 @@
 
         <!-- ── Trajet ── -->
         <div>
-          <h3 class="text-[13px] font-semibold text-foreground mb-2">
+          <h3 class="text-sm font-semibold text-foreground mb-2">
             Trajet - sélection des sites et de leur ordre
           </h3>
           <SelecteurTrajet v-model="etapes" @trajet-ref="id => (form.trajetId = id)" />
@@ -109,7 +109,7 @@
         <p v-if="erreur" :class="F.fieldErrorBlock">
           <AlertCircle class="w-3.5 h-3.5" /> {{ erreur }}
         </p>
-        <span v-else class="text-[11px] text-muted-foreground">
+        <span v-else class="text-xs text-muted-foreground">
           {{ etapes.length }} site(s) dans la séquence
         </span>
         <div class="flex items-center gap-2 shrink-0">

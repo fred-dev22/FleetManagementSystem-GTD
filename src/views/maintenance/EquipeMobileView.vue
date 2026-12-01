@@ -20,27 +20,27 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          class="bg-card rounded border border-border px-4 py-3">
           <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
-          <p v-if="k.cible" class="text-[11px] text-muted-foreground mt-0.5">{{ k.cible }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+          <p v-if="k.cible" class="text-xs text-muted-foreground mt-0.5">{{ k.cible }}</p>
         </div>
       </div>
     </template>
 
     <template #cell-reference="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.reference }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ LIB_MISSION_MOBILE[item.type] }}</div>
+      <div class="text-xs text-muted-foreground">{{ LIB_MISSION_MOBILE[item.type] }}</div>
     </template>
 
     <template #cell-cible="{ item }">
       <span v-if="item.vehiculePlaque" class="font-mono text-xs">{{ item.vehiculePlaque }}</span>
       <span v-else class="text-xs text-muted-foreground">Contrôle général</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.lieu }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.lieu }}</div>
     </template>
 
     <template #cell-equipe="{ item }">
-      <div class="text-[11px] text-muted-foreground leading-snug">
+      <div class="text-xs text-muted-foreground leading-snug">
         <div v-for="m in item.equipe" :key="m">{{ m }}</div>
       </div>
     </template>
@@ -50,28 +50,28 @@
         :class="(delaiIntervention(item) ?? 0) > 120 ? 'text-danger' : 'text-success'">
         {{ fmtDuree(delaiIntervention(item) ?? 0) }}
       </span>
-      <span v-else class="text-gray-300">-</span>
-      <div class="text-[11px] text-muted-foreground">cible &lt; 2 h</div>
+      <span v-else class="text-muted-foreground">-</span>
+      <div class="text-xs text-muted-foreground">cible &lt; 2 h</div>
     </template>
 
     <template #cell-tests="{ item }">
       <template v-if="item.testsRealises != null">
         <span class="text-xs font-semibold">{{ item.testsRealises }} test(s)</span>
-        <div class="text-[11px]" :class="item.testsPositifs ? 'text-danger font-medium' : 'text-success'">
+        <div class="text-xs" :class="item.testsPositifs ? 'text-danger font-medium' : 'text-success'">
           {{ item.testsPositifs }} positif(s)
         </div>
       </template>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-resultat="{ item }">
-      <span v-if="!item.clotureLe" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-warning-bg text-warning">
+      <span v-if="!item.clotureLe" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-warning-bg text-warning">
         En cours
       </span>
-      <span v-else-if="item.resolu" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">
+      <span v-else-if="item.resolu" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-success-bg text-success">
         Résolue
       </span>
-      <span v-else class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">
+      <span v-else class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-danger-bg text-danger">
         Non résolue
       </span>
     </template>
@@ -89,29 +89,29 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Lieu</div>{{ item.lieu }}
+            <div class="text-muted-foreground text-xs">Lieu</div>{{ item.lieu }}
           </div>
           <div v-if="item.vehiculePlaque">
-            <div class="text-muted-foreground text-[11px]">Véhicule</div>
+            <div class="text-muted-foreground text-xs">Véhicule</div>
             <span class="font-mono">{{ item.vehiculePlaque }}</span>
           </div>
           <div v-if="delaiIntervention(item) != null">
-            <div class="text-muted-foreground text-[11px]">Délai d'arrivée</div>
+            <div class="text-muted-foreground text-xs">Délai d'arrivée</div>
             {{ fmtDuree(delaiIntervention(item) ?? 0) }}
           </div>
         </div>
 
         <div>
-          <div class="text-muted-foreground text-[11px] mb-1">Composition de l'équipe</div>
-          <div v-for="m in item.equipe" :key="m" class="text-[11px] text-foreground">· {{ m }}</div>
+          <div class="text-muted-foreground text-xs mb-1">Composition de l'équipe</div>
+          <div v-for="m in item.equipe" :key="m" class="text-xs text-foreground">· {{ m }}</div>
         </div>
 
-        <p v-if="item.observation" class="text-[11px] text-muted-foreground leading-snug">
+        <p v-if="item.observation" class="text-xs text-muted-foreground leading-snug">
           {{ item.observation }}
         </p>
 
         <div v-if="item.ordreTravailId"
-          class="bg-info-bg text-info rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-info-bg text-info rounded px-2.5 py-2 text-xs leading-snug">
           Un ordre de travail a été ouvert : <strong class="font-mono">{{ item.ordreTravailId }}</strong>
         </div>
       </div>

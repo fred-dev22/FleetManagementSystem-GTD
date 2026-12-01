@@ -28,13 +28,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div>
             <p class="text-2xl font-bold leading-none">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -77,7 +77,7 @@
         @click="ouvrirFiche(item.id)">
         {{ item.reference }}
       </button>
-      <div v-if="item.numeroOT" class="text-[11px] text-muted-foreground">OT {{ item.numeroOT }}</div>
+      <div v-if="item.numeroOT" class="text-xs text-muted-foreground">OT {{ item.numeroOT }}</div>
     </template>
 
     <template #cell-statut="{ item }">
@@ -89,19 +89,19 @@
 
     <template #cell-trajet="{ item }">
       <span class="text-xs text-foreground">{{ item.origine }} → {{ item.destination }}</span>
-      <div class="text-[11px] text-muted-foreground truncate">{{ item.trajetLibelle ?? 'Trajet ponctuel' }}</div>
+      <div class="text-xs text-muted-foreground truncate">{{ item.trajetLibelle ?? 'Trajet ponctuel' }}</div>
     </template>
 
     <template #cell-sites="{ item }">
       <div class="flex items-center gap-1.5">
-        <div class="w-16 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+        <div class="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
           <div class="h-full rounded-full"
             :class="avancement(item).pct === 100 ? 'bg-success' : 'bg-primary'"
             :style="{ width: avancement(item).pct + '%' }" />
         </div>
-        <span class="text-[11px] font-medium">{{ avancement(item).faits }}/{{ avancement(item).total }}</span>
+        <span class="text-xs font-medium">{{ avancement(item).faits }}/{{ avancement(item).total }}</span>
       </div>
-      <div class="text-[11px] text-muted-foreground">
+      <div class="text-xs text-muted-foreground">
         {{ nbLivraisons(item) }} livraison(s)
         <span v-if="nbNonDesservis(item)" class="text-danger font-medium">
           · {{ nbNonDesservis(item) }} manqué(s)
@@ -112,17 +112,17 @@
     <template #cell-volumes="{ item }">
       <template v-if="coulageDe(item).chargeL">
         <span class="text-xs">{{ fmtL(coulageDe(item).chargeL!) }}</span>
-        <div class="text-[11px] text-muted-foreground">
+        <div class="text-xs text-muted-foreground">
           livré {{ coulageDe(item).livreL ? fmtL(coulageDe(item).livreL!) : '-' }}
         </div>
       </template>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-vehicule="{ item }">
       <span v-if="item.vehiculePlaque" class="font-mono text-xs">{{ item.vehiculePlaque }}</span>
-      <span v-else class="text-gray-300">-</span>
-      <div v-if="item.chauffeurNom" class="text-[11px] text-muted-foreground">{{ item.chauffeurNom }}</div>
+      <span v-else class="text-muted-foreground">-</span>
+      <div v-if="item.chauffeurNom" class="text-xs text-muted-foreground">{{ item.chauffeurNom }}</div>
     </template>
 
     <template #cell-coulage="{ item }">
@@ -130,34 +130,34 @@
         <span class="text-xs font-medium" :class="VERDICT[coulageDe(item).verdict].text">
           {{ coulageDe(item).ecartPourMille }} ‰
         </span>
-        <div class="text-[11px] text-muted-foreground">seuil {{ item.toleranceCoulagePourMille }} ‰</div>
+        <div class="text-xs text-muted-foreground">seuil {{ item.toleranceCoulagePourMille }} ‰</div>
       </template>
-      <span v-else class="text-gray-300">-</span>
+      <span v-else class="text-muted-foreground">-</span>
     </template>
 
     <template #cell-conformite="{ item }">
       <div class="flex items-center gap-1.5">
         <span v-if="item.nbEcarts > 0"
-          class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-danger-bg text-danger">
+          class="text-xs font-medium px-1.5 py-0.5 rounded bg-danger-bg text-danger">
           {{ item.nbEcarts }} écart{{ item.nbEcarts > 1 ? 's' : '' }}
         </span>
         <span v-if="item.nbArretsNonJustifies > 0"
-          class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-warning-bg text-warning">
+          class="text-xs font-medium px-1.5 py-0.5 rounded bg-warning-bg text-warning">
           {{ item.nbArretsNonJustifies }} arrêt{{ item.nbArretsNonJustifies > 1 ? 's' : '' }}
         </span>
         <span v-if="item.nbEcarts === 0 && item.nbArretsNonJustifies === 0"
-          class="text-[11px] text-success">Conforme</span>
+          class="text-xs text-success">Conforme</span>
       </div>
     </template>
 
     <template #cell-dossier="{ item }">
       <div class="flex items-center gap-1.5">
-        <div class="w-14 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+        <div class="w-14 h-1.5 rounded-full bg-muted overflow-hidden">
           <div class="h-full rounded-full"
             :class="store.completudeDossier(item.id).complet ? 'bg-success' : 'bg-warning'"
             :style="{ width: store.completudeDossier(item.id).pct + '%' }" />
         </div>
-        <span class="text-[11px] text-muted-foreground">
+        <span class="text-xs text-muted-foreground">
           {{ store.completudeDossier(item.id).presents }}/{{ store.completudeDossier(item.id).total }}
         </span>
       </div>
@@ -173,13 +173,13 @@
           <div class="text-xs text-muted-foreground">{{ item.origine }} → {{ item.destination }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Client</div>{{ item.clientNom }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Produit</div>{{ item.volumes.produit }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Véhicule</div>
+          <div><div class="text-muted-foreground text-xs">Client</div>{{ item.clientNom }}</div>
+          <div><div class="text-muted-foreground text-xs">Produit</div>{{ item.volumes.produit }}</div>
+          <div><div class="text-muted-foreground text-xs">Véhicule</div>
             <span class="font-mono">{{ item.vehiculePlaque ?? '-' }}</span></div>
-          <div><div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Km référence</div>{{ item.kmReference }} km</div>
-          <div><div class="text-muted-foreground text-[11px]">Départ</div>{{ fmtDate(item.datePlanifiee) }}</div>
+          <div><div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Km référence</div>{{ item.kmReference }} km</div>
+          <div><div class="text-muted-foreground text-xs">Départ</div>{{ fmtDate(item.datePlanifiee) }}</div>
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="ouvrirFiche(item.id)">
           Ouvrir le dossier de voyage
@@ -242,17 +242,17 @@ const page           = ref(1)
 const pageSize       = ref(15)
 
 const STATUT: Record<StatutVoyage, { label: string; cls: string }> = {
-  planifie: { label: 'Planifié',  cls: 'bg-gray-100 text-gray-600'  },
+  planifie: { label: 'Planifié',  cls: 'bg-muted text-muted-foreground'  },
   affecte:  { label: 'Affecté',   cls: 'bg-primary/10 text-primary' },
   en_cours: { label: 'En cours',  cls: 'bg-info-bg text-info'       },
   livre:    { label: 'Livré',     cls: 'bg-success-bg text-success' },
-  cloture:  { label: 'Clôturé',   cls: 'bg-gray-100 text-gray-500'  },
+  cloture:  { label: 'Clôturé',   cls: 'bg-muted text-muted-foreground'  },
   litige:   { label: 'En litige', cls: 'bg-danger-bg text-danger'   },
-  annule:   { label: 'Annulé',    cls: 'bg-gray-100 text-gray-400'  },
+  annule:   { label: 'Annulé',    cls: 'bg-muted text-muted-foreground'  },
 }
 
 const VERDICT: Record<VerdictCoulage, { text: string; label?: string }> = {
-  incomplet:      { text: 'text-gray-400' },
+  incomplet:      { text: 'text-muted-foreground' },
   dans_tolerance: { text: 'text-success'  },
   hors_mineur:    { text: 'text-warning'  },
   hors_majeur:    { text: 'text-danger'   },

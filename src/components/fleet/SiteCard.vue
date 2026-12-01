@@ -23,41 +23,41 @@
       <div class="flex-1 overflow-y-auto px-8 py-6 max-w-2xl mx-auto">
 
         <FormSection title="Informations du site" :recaps="[current.code, current.nom, current.ville]">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Code</label>
-              <span class="text-[13px] font-mono font-bold text-foreground">{{ current.code }}</span>
+              <span class="text-sm font-mono font-bold text-foreground">{{ current.code }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Type</label>
               <template v-if="isEditMode">
                 <SearchableDropdown v-model="form.type" :items="optform_type" />
               </template>
-              <span v-else class="text-[13px]">
-                <span :class="['text-[11px] font-semibold px-2 py-0.5 rounded-full', typeBadge(current.type)]">{{ current.type }}</span>
+              <span v-else class="text-sm">
+                <span :class="['text-xs font-semibold px-2 py-0.5 rounded-full', typeBadge(current.type)]">{{ current.type }}</span>
               </span>
             </div>
             <div class="col-span-2 flex flex-col gap-1">
               <label :class="cls.fieldLabel">Nom complet</label>
               <input v-if="isEditMode" v-model="form.nom" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] font-medium text-foreground">{{ current.nom }}</span>
+              <span v-else class="text-sm font-medium text-foreground">{{ current.nom }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Ville</label>
               <input v-if="isEditMode" v-model="form.ville" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] text-foreground">{{ current.ville }}</span>
+              <span v-else class="text-sm text-foreground">{{ current.ville }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Région</label>
               <input v-if="isEditMode" v-model="form.region" :class="cls.fieldInput" />
-              <span v-else class="text-[13px] text-foreground">{{ current.region ?? '-' }}</span>
+              <span v-else class="text-sm text-foreground">{{ current.region ?? '-' }}</span>
             </div>
             <div class="col-span-2 flex items-center gap-3 pt-1">
               <input v-if="isEditMode" id="actifCard" v-model="form.actif" type="checkbox" class="w-4 h-4 rounded" />
-              <span v-else :class="['text-[11px] font-semibold px-2 py-0.5 rounded-full', current.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground']">
+              <span v-else :class="['text-xs font-semibold px-2 py-0.5 rounded-full', current.actif ? 'bg-success-bg text-success' : 'bg-background text-muted-foreground']">
                 {{ current.actif ? 'Actif' : 'Inactif' }}
               </span>
-              <label v-if="isEditMode" for="actifCard" class="text-[13px] font-medium text-foreground cursor-pointer">Site actif</label>
+              <label v-if="isEditMode" for="actifCard" class="text-sm font-medium text-foreground cursor-pointer">Site actif</label>
             </div>
           </div>
         </FormSection>

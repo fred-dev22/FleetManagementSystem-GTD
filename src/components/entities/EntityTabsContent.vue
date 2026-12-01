@@ -7,7 +7,7 @@
       @click="changeTab(tab.key)"
     >
       <component :is="tab.icon" class="w-4 h-4" /> {{ tab.label }}
-      <span v-if="tab.key === 'pending' && store.pendingEntities.length > 0" class="bg-danger text-white text-[9px] font-bold px-[5px] py-px rounded-full">
+      <span v-if="tab.key === 'pending' && store.pendingEntities.length > 0" class="bg-danger text-white text-xs font-bold px-[5px] py-px rounded-full">
         {{ store.pendingEntities.length }}
       </span>
     </div>
@@ -102,15 +102,15 @@
           </thead>
           <tbody>
             <tr v-for="e in listPageItems" :key="e.id" :class="L.rowHover">
-              <td :class="L.td"><span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ e.code }}</span></td>
+              <td :class="L.td"><span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ e.code }}</span></td>
               <td :class="[L.td, 'font-medium']">{{ e.name }}</td>
               <td :class="L.td">
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(e.type)">{{ typeLabel(e.type) }}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(e.type)">{{ typeLabel(e.type) }}</span>
               </td>
               <td :class="[L.td, 'text-muted-foreground text-xs']">{{ parentName(e.parentId) }}</td>
               <td :class="[L.td, 'text-muted-foreground text-xs']">{{ e.responsibleName || '—' }}</td>
               <td :class="[L.td, 'text-center']">
-                <span class="text-[11px] text-muted-foreground inline-flex items-center gap-[3px]"><Users class="w-3 h-3" /> {{ e.headcount }}</span>
+                <span class="text-xs text-muted-foreground inline-flex items-center gap-[3px]"><Users class="w-3 h-3" /> {{ e.headcount }}</span>
               </td>
               <td :class="L.td"><StatusPill :status="e.status" /></td>
               <td :class="L.td">
@@ -123,7 +123,7 @@
               </td>
             </tr>
             <tr v-if="listPageItems.length === 0">
-              <td colspan="8" class="text-center text-muted-foreground p-8 text-[13px]">Aucune entité trouvée</td>
+              <td colspan="8" class="text-center text-muted-foreground p-8 text-sm">Aucune entité trouvée</td>
             </tr>
           </tbody>
         </table>
@@ -142,7 +142,7 @@
 
   <!-- ════════════ ONGLET : EN ATTENTE ════════════ -->
   <template v-if="navStore.activeEntityTab === 'pending'">
-    <div v-if="store.pendingEntities.length === 0" class="flex flex-col items-center p-[60px] gap-2.5 text-muted-foreground bg-card border border-border rounded-lg">
+    <div v-if="store.pendingEntities.length === 0" class="flex flex-col items-center p-[60px] gap-2.5 text-muted-foreground bg-card border border-border rounded">
       <CircleCheck class="w-10 h-10 text-success" />
       <p class="text-sm">Aucune entité en attente d'approbation</p>
     </div>
@@ -161,10 +161,10 @@
           </thead>
           <tbody>
             <tr v-for="e in store.pendingEntities" :key="e.id" :class="L.rowHover">
-              <td :class="L.td"><span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ e.code }}</span></td>
+              <td :class="L.td"><span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ e.code }}</span></td>
               <td :class="[L.td, 'font-medium']">{{ e.name }}</td>
               <td :class="L.td">
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(e.type)">{{ typeLabel(e.type) }}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="typeBadge(e.type)">{{ typeLabel(e.type) }}</span>
               </td>
               <td :class="[L.td, 'text-muted-foreground text-xs']">{{ e.responsibleName || '—' }}</td>
               <td :class="[L.td, 'text-muted-foreground text-xs']">{{ e.submittedAt || '—' }}</td>
@@ -210,13 +210,13 @@ const store    = useEntityStore()
 const navStore = useNavigationStore()
 
 // ── Classes du design system ─────────────────────────────────
-const tabClass = 'px-[18px] py-2.5 text-[13px] text-muted-foreground cursor-pointer border-b-2 border-transparent flex items-center gap-1.5 transition-colors hover:text-foreground'
+const tabClass = 'px-[18px] py-2.5 text-sm text-muted-foreground cursor-pointer border-b-2 border-transparent flex items-center gap-1.5 transition-colors hover:text-foreground'
 const tabActive = '!text-primary !border-primary font-medium'
-const hint = 'text-[11px] text-muted-foreground flex items-center gap-1 ml-auto'
-const switcherBtn = 'px-2 py-1.5 rounded-md border-0 cursor-pointer flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary'
+const hint = 'text-xs text-muted-foreground flex items-center gap-1 ml-auto'
+const switcherBtn = 'px-2 py-1.5 rounded border-0 cursor-pointer flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary'
 const switcherActive = '!bg-primary/10 !text-primary'
-const filterSel = 'h-[30px] px-2 border border-border rounded-md text-xs text-foreground bg-card outline-none focus:border-primary'
-const thUpper = 'px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground bg-background uppercase tracking-[0.04em] border-b border-border whitespace-nowrap'
+const filterSel = 'h-[30px] px-2 border border-border rounded text-xs text-foreground bg-card outline-none focus:border-primary'
+const thUpper = 'px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground bg-background uppercase tracking-[0.04em] border-b border-border whitespace-nowrap'
 const actWarning = L.actBtn + ' bg-warning-bg text-warning'
 
 function typeBadge(type: string): string {

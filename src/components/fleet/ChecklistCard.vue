@@ -20,16 +20,16 @@
         :class="anomalies.length ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'">
         {{ anomalies.length ? `${anomalies.length} anomalie(s)` : 'Conforme' }}
       </span>
-      <span v-if="item.signeParChauffeur" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+      <span v-if="item.signeParChauffeur" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">
         Signée
       </span>
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <FormSection title="Identification" :recaps="[item.tracteurPlaque, item.chauffeurNom]">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Référence</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.reference }}</span>
@@ -57,23 +57,23 @@
               </span>
             </div>
           </div>
-          <p v-if="item.synchroniseLe" class="text-[11px] text-muted-foreground mt-3">
+          <p v-if="item.synchroniseLe" class="text-xs text-muted-foreground mt-3">
             Saisie hors connexion, synchronisée le {{ fmtDateTime(item.synchroniseLe) }}.
           </p>
         </FormSection>
 
         <FormSection v-if="anomalies.length" title="Anomalies relevées" :recaps="[`${anomalies.length}`]">
           <div v-for="(a, i) in anomalies" :key="i"
-            class="flex items-start gap-2.5 rounded-md bg-danger-bg px-3 py-2 mb-1.5">
+            class="flex items-start gap-2.5 rounded bg-danger-bg px-3 py-2 mb-1.5">
             <AlertTriangle class="w-3.5 h-3.5 shrink-0 mt-0.5 text-danger" />
             <div class="min-w-0">
               <p class="text-xs font-medium text-danger">{{ a.libelle }}</p>
-              <p class="text-[11px] text-muted-foreground">
+              <p class="text-xs text-muted-foreground">
                 Pause {{ a.pause }}<span v-if="a.commentaire"> · {{ a.commentaire }}</span>
               </p>
             </div>
           </div>
-          <p class="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-2 leading-relaxed">
             Toute anomalie alerte immédiatement le responsable maintenance et le Control Room.
             Un ordre de travail peut être ouvert directement depuis ce relevé.
           </p>
@@ -87,26 +87,26 @@
             <table class="w-full border-collapse">
               <thead>
                 <tr class="border-b border-border">
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground sticky left-0 bg-card">Point de contrôle</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground sticky left-0 bg-card">Point de contrôle</th>
                   <th v-for="r in item.releves" :key="r.pause"
-                    class="py-1.5 text-[11px] font-semibold text-muted-foreground text-center px-1.5">
+                    class="py-1.5 text-xs font-semibold text-muted-foreground text-center px-1.5">
                     P{{ r.pause }}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="p in POINTS_CHECKLIST_ROUTE" :key="p.code" class="border-b border-border/60">
-                  <td class="py-1.5 text-[11px] text-foreground sticky left-0 bg-card pr-3">{{ p.libelle }}</td>
+                  <td class="py-1.5 text-xs text-foreground sticky left-0 bg-card pr-3">{{ p.libelle }}</td>
                   <td v-for="r in item.releves" :key="r.pause" class="py-1.5 text-center">
                     <span v-if="r.resultats[p.code] === 'conforme'" class="text-success text-xs">✓</span>
                     <span v-else-if="r.resultats[p.code] === 'anomalie'" class="text-danger text-xs font-bold">0</span>
-                    <span v-else class="text-gray-300 text-xs">-</span>
+                    <span v-else class="text-muted-foreground text-xs">-</span>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Notation reprise du formulaire papier : une coche si le point est conforme, un zéro
             s’il est absent ou défectueux. Seize points, jusqu’à onze pauses par voyage.
           </p>
@@ -116,9 +116,9 @@
           <div v-for="r in item.releves" :key="r.pause" class="border-b border-border/60 py-2.5">
             <div class="flex items-baseline justify-between">
               <span class="text-xs font-medium text-foreground">Pause {{ r.pause }} - {{ r.lieu ?? 'lieu non renseigné' }}</span>
-              <span class="text-[11px] text-muted-foreground">{{ fmtDateTime(r.horodatage) }}</span>
+              <span class="text-xs text-muted-foreground">{{ fmtDateTime(r.horodatage) }}</span>
             </div>
-            <p v-if="r.commentaire" class="text-[11px] text-muted-foreground mt-1">{{ r.commentaire }}</p>
+            <p v-if="r.commentaire" class="text-xs text-muted-foreground mt-1">{{ r.commentaire }}</p>
           </div>
         </FormSection>
 

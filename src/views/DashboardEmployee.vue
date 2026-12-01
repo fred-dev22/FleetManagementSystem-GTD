@@ -1,10 +1,10 @@
 <template>
-  <div class="px-7 py-6 max-md:p-4">
+  <div class="px-2 py-4 max-md:p-4">
 
         <div class="flex items-center justify-between mb-3.5">
           <div>
             <div class="text-lg font-semibold">{{ t('dashboard.welcome_employee') }}</div>
-            <div class="text-[13px] text-muted-foreground">{{ auth.user?.name }}</div>
+            <div class="text-sm text-muted-foreground">{{ auth.user?.name }}</div>
           </div>
           <button :class="btnPrimary" @click="openModal()">
             <Plus class="w-4 h-4" /> {{ t('absence.new') }}
@@ -16,7 +16,7 @@
             <div :class="kpiLabel">{{ t('balances.annual') }}</div>
             <div :class="kpiValue" class="text-primary">12</div>
             <div :class="kpiSub">{{ t('balances.on', { total: 24 }) }}</div>
-            <div v-if="annualLeaveType?.daysPerMonth" class="text-[10px] text-muted-foreground mt-[3px]">+{{ annualLeaveType.daysPerMonth }}j/mois</div>
+            <div v-if="annualLeaveType?.daysPerMonth" class="text-xs text-muted-foreground mt-[3px]">+{{ annualLeaveType.daysPerMonth }}j/mois</div>
           </div>
           <div :class="kpiCard" class="border-t-[3px] border-t-success">
             <div :class="kpiLabel">{{ t('balances.recovery') }}</div>
@@ -53,19 +53,19 @@
               <span class="text-xs font-medium px-2.5 py-[3px] rounded-full whitespace-nowrap" :class="pillClass(r.status)">
                 {{ statusLabel(r.status) }}
               </span>
-              <button v-if="r.status === 'pending'" class="px-2.5 py-[5px] rounded text-[10px] font-medium cursor-pointer bg-warning-bg text-warning">
+              <button v-if="r.status === 'pending'" class="px-2.5 py-[5px] rounded text-xs font-medium cursor-pointer bg-warning-bg text-warning">
                 {{ t('absence.actions.cancel') }}
               </button>
               <button v-else class="px-2.5 py-[5px] rounded text-xs font-medium cursor-pointer bg-background text-muted-foreground">{{ t('absence.actions.view') }}</button>
             </div>
             <div class="flex gap-2 flex-wrap mt-3 pt-2.5 border-t border-border">
-              <button :class="[btnOutline, 'text-[11px]']" @click="openModal('Télétravail')">
+              <button :class="[btnOutline, 'text-xs']" @click="openModal('Télétravail')">
                 <Building class="w-4 h-4" /> {{ t('absence.types.remote') }}
               </button>
-              <button :class="[btnOutline, 'text-[11px]']" @click="openModal('Récupération')">
+              <button :class="[btnOutline, 'text-xs']" @click="openModal('Récupération')">
                 <Clock class="w-4 h-4" /> {{ t('absence.types.recovery') }}
               </button>
-              <button :class="[btnOutline, 'text-[11px]']" @click="router.push({ name: 'employee-missions' })">
+              <button :class="[btnOutline, 'text-xs']" @click="router.push({ name: 'employee-missions' })">
                 <Plane class="w-4 h-4" /> {{ t('nav.my_missions') }}
               </button>
             </div>
@@ -79,7 +79,7 @@
             </div>
             <div class="grid grid-cols-7 gap-0.5">
               <div v-for="(d, i) in weekDays" :key="i" class="text-xs text-muted-foreground text-center py-[3px] font-medium">{{ d }}</div>
-              <div v-for="(day, i) in calDays" :key="i" class="text-xs text-center py-[5px] px-0.5 rounded cursor-pointer text-foreground hover:bg-background" :class="dayClass(day)">
+              <div v-for="(day, i) in calDays" :key="i" class="text-xs text-center py-[5px] px-0.5 rounded cursor-pointer text-foreground hover:bg-accent" :class="dayClass(day)">
                 {{ day.n ?? '' }}
               </div>
             </div>
@@ -100,7 +100,7 @@
   />
 
   <!-- Toast -->
-  <div v-if="toastMsg" class="fixed bottom-6 right-6 bg-success-bg text-success px-[18px] py-3 rounded-lg text-[13px] font-medium flex items-center gap-2 shadow-[0_4px_12px_rgba(0,0,0,0.12)] z-[2000]">
+  <div v-if="toastMsg" class="fixed bottom-6 right-6 bg-success-bg text-success px-[18px] py-3 rounded text-sm font-medium flex items-center gap-2 shadow-[0_4px_12px_rgba(0,0,0,0.12)] z-[2000]">
     <Check class="w-4 h-4" /> {{ toastMsg }}
   </div>
 </template>
@@ -125,16 +125,16 @@ const router       = useRouter()
 const annualLeaveType = computed(() => leaveTypes.activeTypes.find(lt => lt.name === 'Congé annuel'))
 
 // ── Classes du design system ─────────────────────────────────
-const btnPrimary = 'px-4 py-[7px] rounded-md text-[13px] font-medium cursor-pointer flex items-center gap-1.5 bg-primary text-primary-foreground transition-colors hover:bg-primary/90'
-const btnOutline = 'px-4 py-[7px] rounded-md text-[13px] font-medium cursor-pointer flex items-center gap-1.5 bg-card text-foreground border border-border transition-colors hover:bg-background'
-const kpiCard = 'bg-card border border-border rounded-lg px-3.5 py-3'
-const kpiLabel = 'text-[13px] text-muted-foreground mb-1'
+const btnPrimary = 'px-4 py-[7px] rounded text-sm font-medium cursor-pointer flex items-center gap-1.5 bg-primary text-primary-foreground transition-colors hover:bg-primary/90'
+const btnOutline = 'px-4 py-[7px] rounded text-sm font-medium cursor-pointer flex items-center gap-1.5 bg-card text-foreground border border-border transition-colors hover:bg-accent'
+const kpiCard = 'bg-card border border-border rounded px-3.5 py-3'
+const kpiLabel = 'text-sm text-muted-foreground mb-1'
 const kpiValue = 'text-[28px] font-semibold leading-none'
 const kpiSub = 'text-xs text-muted-foreground mt-[3px]'
-const card = 'bg-card border border-border rounded-lg p-3.5'
+const card = 'bg-card border border-border rounded p-3.5'
 const cardHeader = 'flex items-center justify-between mb-3'
 const cardTitle = 'flex items-center gap-1.5 text-sm font-semibold'
-const legClass = 'flex items-center gap-1.5 text-[11px] text-muted-foreground'
+const legClass = 'flex items-center gap-1.5 text-xs text-muted-foreground'
 
 const myRequests = computed(() => leaves.myLeaves.slice(0, 5))
 

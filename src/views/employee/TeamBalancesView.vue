@@ -1,16 +1,16 @@
 <template>
-  <div class="px-7 py-6 max-md:p-4">
+  <div class="px-2 py-4 max-md:p-4">
 
     <!-- En-tête -->
     <div class="flex items-start justify-between gap-4 mb-5 flex-wrap">
       <div>
         <h1 class="text-xl font-bold text-foreground">Soldes de mon équipe</h1>
-        <p class="text-[13px] text-muted-foreground mt-0.5">{{ entityName }} — {{ teamRows.length }} membre(s)</p>
+        <p class="text-sm text-muted-foreground mt-0.5">{{ entityName }} — {{ teamRows.length }} membre(s)</p>
       </div>
     </div>
 
     <!-- Alerte soldes critiques -->
-    <div v-if="criticalCount > 0" class="flex items-start gap-2.5 mb-4 px-4 py-3 rounded-md border-l-4 border-warning bg-warning-bg text-[13px] text-foreground leading-relaxed">
+    <div v-if="criticalCount > 0" class="flex items-start gap-2.5 mb-4 px-4 py-3 rounded border-l-4 border-warning bg-warning-bg text-sm text-foreground leading-relaxed">
       <AlertTriangle class="w-4 h-4 text-warning shrink-0 mt-px" />
       <span>{{ criticalCount }} membre(s) ont un solde de congé annuel critique (&lt; 20&nbsp;% restant). Pensez à planifier leurs congés dès maintenant.</span>
     </div>
@@ -36,14 +36,14 @@
     </div>
 
     <!-- Note mise à jour mensuelle -->
-    <div class="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-3">
+    <div class="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
       <Clock class="w-3 h-3" />
       Les soldes sont mis à jour automatiquement le 1er de chaque mois
     </div>
 
     <!-- Tableau -->
     <div class="bg-card border border-border rounded-[10px] overflow-hidden">
-      <table class="w-full border-collapse text-[13px]">
+      <table class="w-full border-collapse text-sm">
         <thead>
           <tr>
             <th :class="th">Employé</th>
@@ -52,13 +52,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in teamRows" :key="row.employeeId" class="hover:bg-background">
+          <tr v-for="row in teamRows" :key="row.employeeId" class="hover:bg-accent">
             <td :class="td">
               <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" :style="{ background: row.avatarBg, color: row.avatarText }">{{ row.initials }}</div>
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" :style="{ background: row.avatarBg, color: row.avatarText }">{{ row.initials }}</div>
                 <div>
-                  <div class="text-[13px] font-medium text-foreground">{{ row.employeeName }}</div>
-                  <div class="text-[11px] text-muted-foreground">{{ row.jobTitle }}</div>
+                  <div class="text-sm font-medium text-foreground">{{ row.employeeName }}</div>
+                  <div class="text-xs text-muted-foreground">{{ row.jobTitle }}</div>
                 </div>
               </div>
             </td>
@@ -68,18 +68,18 @@
                 <div class="h-1 bg-border rounded-sm overflow-hidden mb-[3px] mx-auto w-20">
                   <div class="h-full rounded-sm" :style="barStyle(bal(row, col.type)!)"></div>
                 </div>
-                <div class="text-[10px] text-muted-foreground">{{ bal(row, col.type)!.used }}j / {{ bal(row, col.type)!.total }}j</div>
+                <div class="text-xs text-muted-foreground">{{ bal(row, col.type)!.used }}j / {{ bal(row, col.type)!.total }}j</div>
               </template>
               <span v-else class="text-muted-foreground">—</span>
             </td>
             <td :class="[td, 'text-center']">
-              <router-link :to="{ name: 'employee-to-validate' }" class="text-[11px] font-medium text-info no-underline hover:underline inline-flex items-center gap-0.5 whitespace-nowrap">
+              <router-link :to="{ name: 'employee-to-validate' }" class="text-xs font-medium text-info no-underline hover:underline inline-flex items-center gap-0.5 whitespace-nowrap">
                 Voir <ArrowRight class="w-3 h-3" />
               </router-link>
             </td>
           </tr>
           <tr v-if="teamRows.length === 0">
-            <td :colspan="TYPE_COLS.length + 2" class="text-center py-10 text-muted-foreground text-[13px]">
+            <td :colspan="TYPE_COLS.length + 2" class="text-center py-10 text-muted-foreground text-sm">
               <Users class="w-8 h-8 mx-auto mb-2 opacity-40" />
               Aucun membre dans votre équipe
             </td>
@@ -182,7 +182,7 @@ function barStyle(b: BalanceCell) {
 const kpiCard = 'bg-card border border-border rounded-[10px] p-3.5 flex items-center gap-3'
 const kpiIcon = 'w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0'
 const kpiVal  = 'text-[22px] font-bold text-foreground leading-none'
-const kpiLbl  = 'text-[11px] text-muted-foreground mt-0.5'
-const th = 'text-left px-3 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.06em] bg-background border-b border-border'
+const kpiLbl  = 'text-xs text-muted-foreground mt-0.5'
+const th = 'text-left px-3 py-2 text-xs font-bold text-muted-foreground uppercase tracking-[0.06em] bg-background border-b border-border'
 const td = 'px-3 py-2.5 border-b border-border text-foreground'
 </script>

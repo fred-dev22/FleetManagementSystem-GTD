@@ -97,7 +97,7 @@ function create() {
           <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
             <div :class="cls.field">
               <label :class="cls.fieldLabel">Matricule</label>
-              <div class="text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center text-muted-foreground">{{ nextCode }}</div>
+              <div class="text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center text-muted-foreground">{{ nextCode }}</div>
             </div>
             <div></div>
             <div :class="cls.field">

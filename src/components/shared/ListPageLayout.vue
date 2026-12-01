@@ -14,12 +14,11 @@
  *
  * La VUE fournit `items` (page déjà filtrée/triée/paginée) + le contenu via slots.
  */
-import { computed, ref, watch, nextTick, useSlots, onMounted, onBeforeUnmount, type Component } from 'vue'
+import { computed, ref, watch, nextTick, useSlots, onMounted, onBeforeUnmount, getCurrentInstance, type Component } from 'vue'
 import {
-  Search, Filter, Columns3, Info, X, GripVertical, Pin, PinOff, ChevronDown,
-  ChevronLeft, ChevronRight, ArrowUp, ArrowDown, ArrowUpDown, Inbox,
+  Search, Funnel, LayoutList, Info, X, GripVertical, Pin, PinOff, ChevronDown,
+  ChevronLeft, ChevronRight, ArrowUp, ArrowDown, ArrowUpDown, Inbox, Eye, Ellipsis,
 } from 'lucide-vue-next'
-import * as L from '../../lib/listClasses'
 
 export interface ListColumn {
   key: string
@@ -57,7 +56,7 @@ const props = withDefaults(
   {
     rowKey: 'id',
     total: 0,
-    pageSizeOptions: () => [10, 25, 50],
+    pageSizeOptions: () => [10, 15, 20, 25, 30, 50, 100],
     showSearch: true,
     searchPlaceholder: 'Rechercher…',
     loading: false,
@@ -100,7 +99,7 @@ const hasDetailsPanel = computed(() => !!slots['details-panel'])
 const showFilters = ref(false)
 const showColumns = ref(false)
 const showScope = ref(false)
-const showDetailsPanel = ref(false)
+const showDetailsPanel = ref(true)
 const searchExpanded = ref(false)
 const colsBtnRef = ref<HTMLElement | null>(null)
 const colsDropRef = ref<HTMLElement | null>(null)
@@ -272,7 +271,58 @@ watch(() => props.items, (items) => {
 /* ── Pagination ─────────────────────────────────────────────── */
 const totalPages = computed(() => Math.max(1, Math.ceil((props.total || 0) / pageSize.value)))
 const totalText = computed(() => props.totalText ?? `${props.total} élément(s)`)
+const sizeOptions = computed(() =>
+  [...new Set([...props.pageSizeOptions, pageSize.value])].sort((a, b) => a - b))
 function goToPage(p: number) { page.value = Math.min(Math.max(1, p), totalPages.value) }
+
+/** Fenêtre de pages avec points de suspension, identique à la barre de pagination d'UCODIS. */
+const pageSlots = computed<(number | 'ellipsis')[]>(() => {
+  const total = totalPages.value
+  const current = page.value
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const out: (number | 'ellipsis')[] = [1]
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  if (start > 2) out.push('ellipsis')
+  for (let p = start; p <= end; p++) out.push(p)
+  if (end < total - 1) out.push('ellipsis')
+  out.push(total)
+  return out
+})
+
+/* ── Bouton « Afficher » (visible si la vue écoute `open-card`) ─ */
+const inst = getCurrentInstance()
+const hasOpenCardListener = computed(() => !!inst?.vnode.props?.onOpenCard)
+
+/* ── Largeur du panneau de filtres (redimensionnable, mémorisée) ─ */
+const FP_KEY = 'filter-panel.width'
+function readFpWidth(): number {
+  try {
+    const n = Number(localStorage.getItem(FP_KEY))
+    return n ? Math.min(720, Math.max(240, n)) : 288
+  } catch { return 288 }
+}
+const fpWidth = ref(readFpWidth())
+let fpStartX = 0
+let fpStartW = 0
+function fpMove(e: MouseEvent) { fpWidth.value = Math.min(720, Math.max(240, fpStartW + e.clientX - fpStartX)) }
+function fpEnd() {
+  document.removeEventListener('mousemove', fpMove)
+  document.removeEventListener('mouseup', fpEnd)
+  document.body.style.userSelect = ''
+  document.body.style.cursor = ''
+  try { localStorage.setItem(FP_KEY, String(fpWidth.value)) } catch { /* largeur non mémorisée */ }
+}
+function fpStart(e: MouseEvent) {
+  e.preventDefault()
+  fpStartX = e.clientX
+  fpStartW = fpWidth.value
+  document.addEventListener('mousemove', fpMove)
+  document.addEventListener('mouseup', fpEnd)
+  document.body.style.userSelect = 'none'
+  document.body.style.cursor = 'col-resize'
+}
+onBeforeUnmount(fpEnd)
 
 /* ── Ombre sticky au défilement horizontal ──────────────────── */
 const scrolledX = ref(false)
@@ -283,247 +333,323 @@ function stickyStyle(index: number): Record<string, string> | undefined {
   return { position: 'sticky', left: `${stickyLeftOffsets.value[index] ?? 0}px`, zIndex: '3' }
 }
 
-const sep = 'w-px h-5 bg-border shrink-0'
 </script>
 
 <template>
-  <div class="px-7 py-6">
+  <div class="h-full flex flex-col bg-white">
 
-    <!-- En-tête de page -->
-    <div :class="L.pageHeader">
-      <div>
-        <div :class="L.pageTitle">{{ title }}</div>
-        <div v-if="subtitle" :class="L.pageSub">{{ subtitle }}</div>
-      </div>
-      <slot name="header-actions" />
-    </div>
+    <!-- Barre d'outils (même structure que le ListPageToolbar d'UCODIS) -->
+    <div class="bg-card border-b border-border px-2 py-1 shrink-0">
+      <div class="flex flex-wrap items-center min-w-0 gap-y-1">
 
-    <!-- Contenu optionnel au-dessus de la table (ex. bandeau de KPIs) -->
-    <slot name="above-table" />
+        <!-- Titre + sous-liste -->
+        <div class="flex shrink-0 items-center gap-1">
+          <h1 class="text-sm font-medium text-card-foreground">
+            {{ title }}<template v-if="hasScopeDropdown">:</template>
+          </h1>
+          <div v-if="hasScopeDropdown" ref="scopeWrapRef" class="relative">
+            <button
+              type="button"
+              class="px-3 text-sm font-medium text-card-foreground transition hover:bg-primary/5 rounded flex items-center gap-0.5"
+              :aria-expanded="showScope"
+              aria-haspopup="listbox"
+              :title="scopeLabel"
+              @click="showScope = !showScope"
+            >
+              <span class="text-sm font-medium text-primary">{{ currentScopeLabel }}</span>
+              <ChevronDown class="w-4 h-4 text-primary" />
+            </button>
+            <div
+              v-show="showScope"
+              class="absolute left-0 top-full z-50 mt-0.5 min-w-[180px] rounded border border-border bg-card py-1 shadow-lg"
+              role="listbox"
+            >
+              <p v-if="scopeLabel" class="px-3 pt-1 pb-1 text-xs text-muted-foreground">{{ scopeLabel.replace(/\s*:\s*$/, '') }}</p>
+              <button
+                v-for="opt in scopeOptions" :key="opt.value" type="button" role="option"
+                :aria-selected="scope === opt.value"
+                class="w-full px-3 py-2 text-left text-sm transition hover:bg-accent"
+                :class="scope === opt.value ? 'bg-primary/10 text-primary font-medium' : 'text-card-foreground'"
+                @click="selectScope(opt.value)"
+              >{{ opt.label }}</button>
+            </div>
+          </div>
+          <slot v-else name="scope" />
+          <span v-if="subtitle" class="hidden 2xl:inline ml-2 text-xs text-muted-foreground truncate max-w-[24rem]">{{ subtitle }}</span>
+        </div>
 
-    <!-- Carte tableau -->
-    <div :class="L.tableCard">
-
-      <!-- Toolbar -->
-      <div :class="L.toolbar">
-        <!-- Gauche : sous-liste | recherche | actions contextuelles -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Portée -->
-          <div v-if="scopeLabel || hasScopeDropdown" class="text-[13px] font-medium text-foreground flex items-center gap-1 whitespace-nowrap">
-            <span v-if="scopeLabel">{{ scopeLabel }}</span>
-            <div v-if="hasScopeDropdown" ref="scopeWrapRef" class="relative">
-              <button type="button" class="bg-transparent border-0 cursor-pointer text-[13px] font-semibold text-primary inline-flex items-center gap-[3px] p-0" :aria-expanded="showScope" @click="showScope = !showScope">
-                {{ currentScopeLabel }} <ChevronDown class="w-3.5 h-3.5" />
-              </button>
-              <div v-show="showScope" class="absolute left-0 top-[calc(100%+4px)] z-[200] min-w-[180px] w-max bg-card border border-border rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.12)] py-1 flex flex-col" role="listbox">
+        <!-- Recherche (icône + champ déployable) -->
+        <template v-if="showSearch">
+          <div class="border-l border-border h-6 mx-2 shrink-0" aria-hidden="true" />
+          <div class="flex shrink-0 items-center">
+            <button
+              type="button"
+              class="w-7.5 h-7.5 flex items-center justify-center text-muted-foreground hover:bg-accent rounded transition shrink-0"
+              :class="{ 'bg-primary/50 text-primary-foreground': searchExpanded || !!searchQuery }"
+              title="Rechercher" aria-label="Rechercher"
+              @click="toggleSearch"
+            >
+              <Search class="w-4 h-4" />
+            </button>
+            <div
+              class="overflow-hidden transition-[max-width] duration-200 ease-out flex items-center py-1"
+              :class="searchExpanded || searchQuery ? 'max-w-[22rem] min-w-0' : 'max-w-0 min-w-0'"
+            >
+              <div class="relative w-72 pl-2 pr-2">
+                <input
+                  ref="searchInputRef" v-model="searchQuery" type="text" :placeholder="searchPlaceholder"
+                  class="w-full px-4 py-1 pr-10 border border-border rounded-lg focus:outline-none focus:ring focus:ring-ring focus:border-primary text-sm bg-card"
+                />
                 <button
-                  v-for="opt in scopeOptions" :key="opt.value" type="button" role="option" :aria-selected="scope === opt.value"
-                  class="w-full text-left px-3 py-2 text-[13px] transition-colors hover:bg-background"
-                  :class="scope === opt.value ? 'bg-primary/10 text-primary font-medium' : 'text-foreground'"
-                  @click="selectScope(opt.value)"
-                >{{ opt.label }}</button>
+                  v-if="searchQuery" type="button" title="Effacer la recherche"
+                  class="absolute right-5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-card-foreground"
+                  @click="searchQuery = ''"
+                ><X class="w-4 h-4" /></button>
               </div>
             </div>
-            <slot v-else name="scope" />
+          </div>
+        </template>
+
+        <!-- Actions sur la ligne sélectionnée -->
+        <template v-if="hasOpenCardListener || hasRowActions">
+          <div class="border-l border-border h-6 mx-2 shrink-0" aria-hidden="true" />
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button
+              v-if="hasOpenCardListener" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-card-foreground bg-card border border-border rounded hover:bg-accent transition shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              :disabled="!selectedItem" title="Afficher" aria-label="Afficher"
+              @click="selectedItem && openCard(selectedItem)"
+            >
+              <Eye class="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
+              Afficher
+            </button>
+            <slot v-if="selectedItem" name="row-actions" :item="selectedItem" />
+          </div>
+        </template>
+
+        <div class="flex-1 min-w-0" />
+
+        <!-- Icônes de droite -->
+        <div class="flex shrink-0 flex-wrap items-center justify-end gap-2 ml-auto pl-2">
+          <div v-if="hasViewModes" class="flex items-center gap-0.5" role="group">
+            <button
+              v-for="m in viewModes" :key="m.value" type="button" :title="m.label" :aria-label="m.label"
+              :aria-pressed="viewMode === m.value"
+              :class="['p-2 rounded transition', viewMode === m.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent']"
+              @click="viewMode = m.value"
+            ><component :is="m.icon" class="w-4 h-4" /></button>
           </div>
 
-          <div v-if="(scopeLabel || hasScopeDropdown) && showSearch" :class="sep" aria-hidden="true" />
+          <slot name="toolbar-actions" />
 
-          <!-- Recherche collapsible -->
-          <div v-if="showSearch" class="flex items-center">
-            <button :class="[L.tbIconBtn, searchExpanded && L.tbIconBtnActive]" title="Rechercher" @click="toggleSearch">
-              <Search class="w-3.5 h-3.5" />
-            </button>
-            <div class="overflow-hidden transition-[max-width] duration-200 ease-out" :class="searchExpanded ? 'max-w-[260px]' : 'max-w-0'">
-              <div class="pl-2">
-                <div :class="L.searchBox">
-                  <input ref="searchInputRef" v-model="searchQuery" type="text" :placeholder="searchPlaceholder" :class="L.searchInput" />
-                  <button v-if="searchQuery" class="text-muted-foreground hover:text-foreground" @click="searchQuery = ''"><X class="w-3.5 h-3.5" /></button>
+          <button
+            v-if="hasFilters" type="button"
+            :class="['relative p-2 rounded transition', showFilters ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent']"
+            :title="showFilters ? 'Masquer le volet de filtres' : 'Afficher le volet de filtres'"
+            @click="showFilters = !showFilters"
+          ><Funnel class="w-4 h-4" /></button>
+
+          <button
+            v-if="hasDetailsPanel && isListMode" type="button"
+            :class="['p-2 rounded transition', showDetailsPanel ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent']"
+            :title="showDetailsPanel ? 'Masquer les détails' : 'Afficher les détails'"
+            @click="showDetailsPanel = !showDetailsPanel"
+          ><Info class="w-4 h-4" /></button>
+
+          <div v-if="isListMode" class="relative shrink-0">
+            <button
+              ref="colsBtnRef" type="button"
+              :class="['p-2 rounded transition', showColumns ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent']"
+              title="Colonnes" aria-label="Colonnes" :aria-expanded="showColumns"
+              @click="showColumns = !showColumns"
+            ><LayoutList class="w-4 h-4" /></button>
+
+            <!-- Sélecteur de colonnes -->
+            <div v-show="showColumns" ref="colsDropRef" class="absolute right-0 top-full z-50 mt-0.5" @click.stop>
+              <div class="min-w-[260px] max-h-[70vh] overflow-y-auto rounded-md border border-border bg-card py-1 shadow-lg" role="menu" aria-label="Colonnes">
+                <div class="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Colonnes</div>
+                <div class="space-y-0.5 px-1">
+                  <div
+                    v-for="col in orderedColumns" :key="col.key"
+                    class="flex items-center gap-2 px-2 py-1.5 rounded text-sm text-card-foreground hover:bg-accent group"
+                    :class="{ 'ring-1 ring-primary ring-inset bg-accent/50': dragOverKey === col.key && dragKey }"
+                    @dragover="onDragOver($event, col.key)" @drop="onDrop(col.key)"
+                  >
+                    <span draggable="true" class="shrink-0 cursor-grab active:cursor-grabbing text-muted-foreground touch-none" :class="{ 'opacity-50': dragKey === col.key }" @dragstart="onDragStart(col.key)" @dragend="onDragEnd">
+                      <GripVertical class="w-4 h-4" />
+                    </span>
+                    <label class="flex flex-1 min-w-0 cursor-pointer items-center gap-2" @click.stop>
+                      <input type="checkbox" class="rounded border-border shrink-0" :checked="!hidden.has(col.key)" :disabled="!isHideable(col)" @change="toggleColumn(col.key)" />
+                      <span class="flex-1 min-w-0 truncate">{{ col.label }}</span>
+                    </label>
+                    <button
+                      v-if="!hidden.has(col.key) && isPinnable(col)" type="button"
+                      class="shrink-0 flex items-center gap-1 px-2 py-1 rounded border transition text-xs"
+                      :class="pinned.has(col.key) ? 'border-primary bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary' : 'border-border text-muted-foreground hover:bg-muted hover:text-card-foreground'"
+                      :title="pinned.has(col.key) ? 'Défiger' : 'Figer la colonne'" @click.stop="togglePin(col.key)"
+                    >
+                      <PinOff v-if="pinned.has(col.key)" class="w-3.5 h-3.5" /><Pin v-else class="w-3.5 h-3.5" />
+                      <span class="hidden sm:inline">{{ pinned.has(col.key) ? 'Défiger' : 'Épingler' }}</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="border-t border-border mt-1 pt-1 px-1">
+                  <button type="button" class="w-full px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-accent hover:text-card-foreground rounded transition" @click="resetColumns">
+                    Réinitialiser les colonnes
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Actions contextuelles (ligne sélectionnée) -->
-          <template v-if="hasRowActions && selectedItem">
-            <div :class="sep" aria-hidden="true" />
-            <div class="flex items-center gap-1.5">
-              <slot name="row-actions" :item="selectedItem" />
-            </div>
+          <slot name="header-actions-inline" />
+
+          <template v-if="$slots['header-actions']">
+            <div class="border-l border-border h-6 mx-1"></div>
+            <div class="lpl-create flex items-center gap-2"><slot name="header-actions" /></div>
           </template>
         </div>
-
-        <!-- Droite : modes d'affichage | filtre | aperçu | colonnes | actions d'en-tête -->
-        <div class="flex items-center gap-1.5">
-          <!-- Bascule de mode d'affichage -->
-          <div v-if="hasViewModes" class="flex items-center gap-0.5 border border-border rounded-md p-0.5">
-            <button
-              v-for="m in viewModes" :key="m.value" type="button" :title="m.label"
-              class="px-2 py-1 rounded inline-flex items-center gap-1 text-xs cursor-pointer transition-colors"
-              :class="viewMode === m.value ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-foreground'"
-              @click="viewMode = m.value"
-            >
-              <component :is="m.icon" class="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div v-if="hasViewModes" :class="sep" aria-hidden="true" />
-
-          <slot name="toolbar-actions" />
-          <button v-if="hasFilters" :class="[L.tbIconBtn, showFilters && L.tbIconBtnActive]" title="Filtres" @click="showFilters = !showFilters">
-            <Filter class="w-3.5 h-3.5" />
-          </button>
-          <button v-if="hasDetailsPanel && isListMode" :class="[L.tbIconBtn, showDetailsPanel && L.tbIconBtnActive]" title="Aperçu rapide" @click="showDetailsPanel = !showDetailsPanel">
-            <Info class="w-3.5 h-3.5" />
-          </button>
-          <button v-if="isListMode" ref="colsBtnRef" :class="[L.tbIconBtn, showColumns && L.tbIconBtnActive]" title="Colonnes" @click="showColumns = !showColumns">
-            <Columns3 class="w-3.5 h-3.5" />
-          </button>
-          <slot name="header-actions-inline" />
-        </div>
       </div>
+    </div>
 
-      <!-- Corps : panneau filtres + table + aperçu -->
-      <div class="flex relative">
+    <!-- Contenu optionnel au-dessus de la table (ex. bandeau de KPIs) -->
+    <div v-if="$slots['above-table']" class="px-2 pt-3 shrink-0"><slot name="above-table" /></div>
 
-        <!-- Panneau de filtres -->
-        <div v-if="hasFilters && showFilters" :class="L.filterPanel">
-          <div class="flex items-center justify-between">
-            <span class="text-[13px] font-semibold">Filtres</span>
-            <button class="bg-transparent border-0 cursor-pointer text-muted-foreground leading-none" @click="showFilters = false">
-              <X class="w-3.5 h-3.5" />
+    <!-- Corps : filtres | tableau | aperçu -->
+    <div class="flex flex-1 min-h-0 overflow-hidden gap-4 px-2 py-3">
+
+      <!-- Panneau de filtres -->
+      <transition name="filter-slide">
+        <div
+          v-if="hasFilters && showFilters"
+          class="relative bg-card rounded border border-border flex flex-col shrink-0 overflow-visible"
+          :style="{ width: fpWidth + 'px' }"
+        >
+          <div class="flex items-center justify-between px-4 py-3 border-b border-border">
+            <h3 class="text-sm font-semibold text-card-foreground">Filtres</h3>
+            <button type="button" class="text-muted-foreground hover:text-card-foreground transition" title="Fermer" @click="showFilters = false">
+              <X class="w-4 h-4" />
             </button>
           </div>
-          <slot name="filters" :close="() => (showFilters = false)" :reset="() => emit('reset-filters')" />
+          <div class="lpl-filters px-4 py-3 flex-1 min-h-0 overflow-y-auto overflow-x-visible flex flex-col gap-3">
+            <slot name="filters" :close="() => (showFilters = false)" :reset="() => emit('reset-filters')" />
+          </div>
+          <div class="px-4 py-2 border-t border-border">
+            <button type="button" class="text-sm text-muted-foreground hover:text-primary hover:underline block" @click="emit('reset-filters')">
+              Réinitialiser les filtres
+            </button>
+          </div>
+          <div class="absolute top-0 right-0 h-full w-1.5 cursor-col-resize select-none lpl-resize" title="Redimensionner" @mousedown="fpStart" />
         </div>
+      </transition>
 
-        <!-- Sélecteur de colonnes -->
-        <div v-if="showColumns" ref="colsDropRef" class="absolute top-0 right-0 z-[200] w-[280px] bg-card border border-border rounded-lg shadow-[0_4px_16px_rgba(0,0,0,0.12)] py-2">
-          <div class="text-[11px] font-semibold text-muted-foreground px-3.5 pt-1 pb-2 tracking-[0.05em]">COLONNES</div>
-          <div class="px-1 max-h-[60vh] overflow-y-auto">
-            <div
-              v-for="col in orderedColumns" :key="col.key"
-              class="flex items-center gap-2 px-2.5 py-[5px] rounded group hover:bg-background"
-              :class="{ 'ring-1 ring-primary ring-inset bg-primary/5': dragOverKey === col.key && dragKey }"
-              @dragover="onDragOver($event, col.key)" @drop="onDrop(col.key)"
-            >
-              <span draggable="true" class="shrink-0 cursor-grab active:cursor-grabbing text-muted-foreground" :class="{ 'opacity-40': dragKey === col.key }" @dragstart="onDragStart(col.key)" @dragend="onDragEnd">
-                <GripVertical class="w-3.5 h-3.5" />
-              </span>
-              <label class="flex-1 min-w-0 text-[13px] flex items-center gap-1.5 cursor-pointer" @click.stop>
-                <input type="checkbox" class="accent-primary" :checked="!hidden.has(col.key)" :disabled="!isHideable(col)" @change="toggleColumn(col.key)" />
-                <span class="truncate">{{ col.label }}</span>
-              </label>
-              <button
-                v-if="!hidden.has(col.key) && isPinnable(col)" type="button"
-                class="shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] transition-colors"
-                :class="pinned.has(col.key) ? 'border-primary/30 bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:bg-background hover:text-foreground'"
-                :title="pinned.has(col.key) ? 'Libérer' : 'Figer'" @click.stop="togglePin(col.key)"
-              >
-                <PinOff v-if="pinned.has(col.key)" class="w-3 h-3" /><Pin v-else class="w-3 h-3" />
-                {{ pinned.has(col.key) ? 'Figé' : 'Figer' }}
-              </button>
+      <!-- Carte du tableau -->
+      <div class="flex-1 min-w-0 bg-card rounded border border-border overflow-hidden flex flex-col">
+        <template v-if="isListMode">
+          <div class="overflow-auto flex-1 flex flex-col table-scroll-container" :class="{ 'lpl-scrolled': scrolledX }" @scroll="onTableScroll">
+            <table v-if="loading || items.length > 0" class="w-full text-sm table-fixed">
+              <colgroup>
+                <col v-for="col in renderColumns" :key="col.key" :style="{ width: colWidth(col) + 'px', minWidth: colWidth(col) + 'px' }" />
+              </colgroup>
+              <thead class="lpl-thead border-b border-border sticky top-0 z-10 bg-muted">
+                <tr>
+                  <th
+                    v-for="(col, ci) in renderColumns" :key="col.key"
+                    :class="[
+                      'group px-2 py-2 text-xs font-semibold whitespace-nowrap min-w-0 select-none transition relative overflow-hidden text-muted-foreground',
+                      col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
+                      col.sortable ? 'cursor-pointer hover:bg-primary/20' : 'cursor-default',
+                      ci < stickyCount && 'lpl-sticky-th', ci === stickyCount - 1 && 'lpl-sticky-last',
+                      dragOverKey === col.key && dragKey && 'ring-1 ring-primary ring-inset bg-primary/10',
+                      dragKey === col.key && 'opacity-50',
+                    ]"
+                    :style="stickyStyle(ci)" :title="col.label"
+                    @click="toggleSort(col)" @dragover="onDragOver($event, col.key)" @drop="onDrop(col.key)"
+                  >
+                    <span class="inline-flex items-center gap-0.5 min-w-0 w-full">
+                      <span draggable="true" class="shrink-0 cursor-grab active:cursor-grabbing text-muted-foreground touch-none self-center" @click.stop @dragstart="onDragStart(col.key)" @dragend="onDragEnd">
+                        <GripVertical class="w-3.5 h-3.5" />
+                      </span>
+                      <span class="min-w-0 flex-1 truncate">{{ col.label }}</span>
+                      <ArrowUp v-if="col.sortable && sortKey === col.key && sortDir === 'asc'" class="w-3 h-3 shrink-0" />
+                      <ArrowDown v-else-if="col.sortable && sortKey === col.key && sortDir === 'desc'" class="w-3 h-3 shrink-0" />
+                      <ArrowUpDown v-else-if="col.sortable" class="hidden group-hover:block w-3 h-3 shrink-0 opacity-60" />
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr v-if="loading">
+                  <td :colspan="renderColumns.length" class="px-4 py-8 text-center text-muted-foreground text-sm">Chargement…</td>
+                </tr>
+                <tr
+                  v-else
+                  v-for="item in items" :key="rowId(item)"
+                  class="cursor-pointer transition-colors"
+                  :class="isSelected(item) ? 'bg-accent' : 'hover:bg-accent'"
+                  @click="selectRow(item)"
+                  @dblclick="openCard(item)"
+                >
+                  <td
+                    v-for="(col, ci) in renderColumns" :key="col.key"
+                    class="px-2 py-1 whitespace-nowrap text-card-foreground overflow-hidden text-ellipsis min-w-0 text-xs lg:text-sm"
+                    :class="[cellAlign(col) && cellAlign(col) + ' tabular-nums', ci < stickyCount && 'lpl-sticky', ci === stickyCount - 1 && 'lpl-sticky-last']"
+                    :style="stickyStyle(ci)"
+                  >
+                    <slot v-if="hasCellSlot(col.key)" :name="`cell-${col.key}`" :item="item" :value="item[col.key]" />
+                    <span v-else class="block min-w-0 truncate">{{ item[col.key] }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div v-else class="flex items-center justify-center flex-1 text-muted-foreground">
+              <slot name="empty">
+                <div class="flex flex-col items-center gap-2 p-10"><Inbox class="w-8 h-8" /><p class="text-sm">Aucun résultat</p></div>
+              </slot>
             </div>
           </div>
-          <div class="border-t border-border mt-1 pt-1 px-1">
-            <button type="button" class="w-full text-left px-2.5 py-1.5 text-[13px] text-muted-foreground rounded hover:bg-background hover:text-foreground" @click="resetColumns">
-              Réinitialiser les colonnes
-            </button>
-          </div>
-        </div>
-
-        <!-- Table (mode liste) -->
-        <div v-if="isListMode" class="flex-1 min-w-0 overflow-x-auto" :class="{ 'lpl-scrolled': scrolledX }" @scroll="onTableScroll">
-          <table v-if="loading || items.length > 0" :class="L.table" class="table-fixed">
-            <colgroup>
-              <col v-for="col in renderColumns" :key="col.key" :style="{ width: colWidth(col) + 'px' }" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th
-                  v-for="(col, ci) in renderColumns" :key="col.key"
-                  :class="[L.th, cellAlign(col), !col.sortable && 'cursor-default hover:bg-primary/10', ci < stickyCount && 'lpl-sticky-th', ci === stickyCount - 1 && 'lpl-sticky-last']"
-                  :style="stickyStyle(ci)"
-                  @click="toggleSort(col)" @dragover="onDragOver($event, col.key)" @drop="onDrop(col.key)"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <span draggable="true" class="shrink-0 cursor-grab active:cursor-grabbing text-foreground/30 hover:text-foreground/60" :class="{ 'opacity-40': dragKey === col.key }" title="Déplacer la colonne" @click.stop @dragstart="onDragStart(col.key)" @dragend="onDragEnd">
-                      <GripVertical class="w-3 h-3" />
-                    </span>
-                    <span class="truncate">{{ col.label }}</span>
-                    <span v-if="col.sortable" class="ml-auto shrink-0">
-                      <component :is="sortIcon(col.key)" class="w-3 h-3" :class="sortKey === col.key ? 'text-primary' : 'text-foreground/30'" />
-                    </span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="loading">
-                <td :colspan="renderColumns.length" class="px-3 py-10 text-center text-muted-foreground text-[13px]">Chargement…</td>
-              </tr>
-              <tr
-                v-else
-                v-for="item in items" :key="rowId(item)"
-                class="cursor-pointer transition-colors"
-                :class="isSelected(item) ? 'bg-primary/10' : 'hover:bg-primary/5'"
-                @click="selectRow(item)"
-                @dblclick="openCard(item)"
-              >
-                <td
-                  v-for="(col, ci) in renderColumns" :key="col.key"
-                  :class="[L.td, cellAlign(col), 'overflow-hidden', ci < stickyCount && 'lpl-sticky', ci === stickyCount - 1 && 'lpl-sticky-last', isSelected(item) && 'lpl-sticky-selected']"
-                  :style="stickyStyle(ci)"
-                >
-                  <slot v-if="hasCellSlot(col.key)" :name="`cell-${col.key}`" :item="item" :value="item[col.key]" />
-                  <span v-else class="block truncate">{{ item[col.key] }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div v-else :class="L.emptyState">
-            <slot name="empty">
-              <Inbox class="w-8 h-8" />
-              <p class="text-[13px]">Aucun résultat</p>
-            </slot>
-          </div>
-        </div>
+        </template>
 
         <!-- Affichage alternatif (hiérarchique / organigramme…) -->
-        <div v-else class="flex-1 min-w-0 overflow-auto">
-          <slot name="custom-view" />
-        </div>
+        <div v-else class="flex-1 min-w-0 overflow-auto"><slot name="custom-view" /></div>
 
-        <!-- Panneau d'aperçu rapide -->
-        <div v-if="hasDetailsPanel && showDetailsPanel" class="w-[320px] min-w-[320px] border-l border-border bg-card overflow-y-auto">
-          <div class="flex items-center justify-between px-3.5 py-2 border-b border-border">
-            <span class="text-[13px] font-semibold text-foreground">Aperçu</span>
-            <button class="bg-transparent border-0 cursor-pointer text-muted-foreground leading-none" @click="showDetailsPanel = false"><X class="w-3.5 h-3.5" /></button>
+        <!-- Pagination (même barre qu'UCODIS) -->
+        <div v-if="!hidePagination && isListMode" class="border-t border-border px-4 py-3 bg-background flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <span class="text-xs text-muted-foreground">{{ totalText }}</span>
+            <label class="flex items-center gap-2 text-xs text-muted-foreground">
+              <span>Par page</span>
+              <select v-model.number="pageSize" class="h-8 min-w-16 rounded border border-border bg-background px-2 py-1 text-sm text-card-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+                <option v-for="opt in sizeOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </label>
           </div>
-          <div v-if="selectedItem" class="p-3.5">
+          <div class="flex items-center gap-1">
+            <button type="button" aria-label="Page précédente" :disabled="page <= 1"
+              class="inline-flex h-8 w-8 items-center justify-center rounded border border-border text-sm hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
+              @click="goToPage(page - 1)"><ChevronLeft class="w-4 h-4" /></button>
+            <template v-for="(sl, i) in pageSlots" :key="i">
+              <button v-if="sl === 'ellipsis'" type="button" class="h-8 min-w-8 px-1.5 rounded text-sm text-muted-foreground cursor-default" disabled><Ellipsis class="w-4 h-4" /></button>
+              <button v-else type="button"
+                :class="['h-8 min-w-8 rounded text-sm font-medium transition hover:bg-accent cursor-pointer', page === sl ? 'text-primary font-semibold' : 'text-muted-foreground']"
+                @click="goToPage(sl)">{{ sl }}</button>
+            </template>
+            <button type="button" aria-label="Page suivante" :disabled="page >= totalPages"
+              class="inline-flex h-8 w-8 items-center justify-center rounded border border-border text-sm hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
+              @click="goToPage(page + 1)"><ChevronRight class="w-4 h-4" /></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panneau d'aperçu -->
+      <transition name="filter-slide">
+        <div v-if="hasDetailsPanel && showDetailsPanel && isListMode && selectedItem" class="w-96 bg-card rounded border border-border overflow-y-auto flex flex-col shrink-0">
+          <div class="px-4 py-4 flex-1 overflow-y-auto text-sm">
             <slot name="details-panel" :item="selectedItem" />
           </div>
-          <div v-else class="p-6 text-center text-[13px] text-muted-foreground">
-            Sélectionnez une ligne pour voir l'aperçu
-          </div>
         </div>
-      </div>
-
-      <!-- Pagination -->
-      <div v-if="!hidePagination && isListMode" :class="L.pagination">
-        <span class="flex-1 whitespace-nowrap">{{ totalText }}</span>
-        <div class="flex items-center gap-1.5 whitespace-nowrap">
-          Par page
-          <select v-model.number="pageSize" :class="L.pagSizeSelect">
-            <option v-for="opt in pageSizeOptions" :key="opt" :value="opt">{{ opt }}</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-[3px]">
-          <button :class="L.pagBtn" :disabled="page <= 1" @click="goToPage(page - 1)"><ChevronLeft class="w-3.5 h-3.5" /></button>
-          <button v-for="p in totalPages" :key="p" :class="[L.pagBtn, p === page && L.pagBtnActive]" @click="goToPage(p)">{{ p }}</button>
-          <button :class="L.pagBtn" :disabled="page >= totalPages" @click="goToPage(page + 1)"><ChevronRight class="w-3.5 h-3.5" /></button>
-        </div>
-      </div>
+      </transition>
     </div>
 
     <!-- Slot par défaut : modales / overlays propres à la vue -->
@@ -532,10 +658,23 @@ const sep = 'w-px h-5 bg-border shrink-0'
 </template>
 
 <style scoped>
-/* Fond des cellules épinglées (sticky) synchronisé avec l'état de la ligne */
-.lpl-sticky { background: var(--color-card); }
-tr:hover .lpl-sticky { background: var(--galana-green-light); }
-.lpl-sticky-selected { background: var(--galana-green-light); }
-.lpl-sticky-th { background: var(--galana-green-light); }
+.filter-slide-enter-active,
+.filter-slide-leave-active { transition: all 0.25s ease; overflow: hidden; }
+.filter-slide-enter-from,
+.filter-slide-leave-to { opacity: 0; width: 0; min-width: 0; padding-left: 0; padding-right: 0; margin-right: -1rem; }
+
+.lpl-thead { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06); }
+.lpl-sticky { background: var(--color-card); transition: none; }
+tr:hover .lpl-sticky { background: var(--color-accent); }
+tr.bg-accent .lpl-sticky { background: var(--color-accent); }
+.lpl-sticky-th { background: var(--color-muted); }
 .lpl-scrolled .lpl-sticky-last { box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08); }
+
+.lpl-resize { background-color: transparent; transition: background-color 0.15s ease; }
+.lpl-resize:hover { background-color: var(--color-primary); opacity: 0.4; }
+
+/* Les vues fournissent leur propre bouton « Réinitialiser » : le pied du panneau s'en charge. */
+.lpl-filters :deep(button.mt-auto) { display: none; }
+/* Bouton de création : même rendu que « + Nouveau » d'UCODIS. */
+.lpl-create :deep(button > svg:first-child) { display: none; }
 </style>

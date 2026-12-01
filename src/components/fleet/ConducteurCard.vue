@@ -12,11 +12,11 @@
     @close="emit('close')"
   >
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- Identité -->
         <FormSection title="Identité" :recaps="[employe?.matricule ?? '', employe?.departement ?? '']">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.label">Nom</label>
               <span class="text-sm font-semibold text-foreground">{{ employe?.nom ?? '-' }}</span>
@@ -56,7 +56,7 @@
                   :stroke-dasharray="`${profil.scoreConduite} ${100 - profil.scoreConduite}`"
                   stroke-linecap="round" />
               </svg>
-              <span class="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
+              <span class="absolute inset-0 flex items-center justify-center text-xl font-bold text-card-foreground">
                 {{ profil.scoreConduite }}
               </span>
             </div>
@@ -64,10 +64,10 @@
               <p class="text-sm font-semibold" :class="profil.scoreConduite >= 80 ? 'text-success' : profil.scoreConduite >= 60 ? 'text-warning' : 'text-danger'">
                 {{ profil.scoreConduite >= 80 ? 'Bon conducteur' : profil.scoreConduite >= 60 ? 'Conducteur moyen' : 'Conducteur à risque' }}
               </p>
-              <p class="text-xs text-gray-500 mt-1">{{ profil.infractions?.length ?? 0 }} infraction(s) enregistrée(s)</p>
+              <p class="text-xs text-muted-foreground mt-1">{{ profil.infractions?.length ?? 0 }} infraction(s) enregistrée(s)</p>
             </div>
           </div>
-          <p v-else class="text-sm text-gray-400">Aucun profil conducteur.</p>
+          <p v-else class="text-sm text-muted-foreground">Aucun profil conducteur.</p>
         </FormSection>
 
         <!-- Permis & Visite médicale -->
@@ -108,7 +108,7 @@
           :recaps="[aptitude.apte ? 'Apte' : 'Inapte']"
         >
           <div v-if="!aptitude.apte"
-            class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5 mb-3">
+            class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5 mb-3">
             <ShieldAlert class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               <strong>{{ aptitude.motif }}</strong> - l’affectation de ce conducteur à un voyage est bloquée.
@@ -118,10 +118,10 @@
           <table v-if="examens.length" class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Examen</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Résultat</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Valable jusqu’au</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Examen</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Résultat</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Valable jusqu’au</th>
               </tr>
             </thead>
             <tbody>
@@ -130,10 +130,10 @@
                 <td class="py-2 text-xs">{{ fmtDate(e.date) }}</td>
                 <td class="py-2">
                   <span v-if="e.aptitude" :class="LIB_APTITUDE[e.aptitude].cls"
-                    class="text-[10px] font-medium px-2 py-0.5 rounded-full">{{ LIB_APTITUDE[e.aptitude].label }}</span>
-                  <span v-else-if="e.positif === false" class="text-[10px] px-2 py-0.5 rounded-full bg-success-bg text-success">Négatif</span>
-                  <span v-else-if="e.positif === true" class="text-[10px] px-2 py-0.5 rounded-full bg-danger-bg text-danger">Positif</span>
-                  <span v-else class="text-gray-300">-</span>
+                    class="text-xs font-medium px-2 py-0.5 rounded-full">{{ LIB_APTITUDE[e.aptitude].label }}</span>
+                  <span v-else-if="e.positif === false" class="text-xs px-2 py-0.5 rounded-full bg-success-bg text-success">Négatif</span>
+                  <span v-else-if="e.positif === true" class="text-xs px-2 py-0.5 rounded-full bg-danger-bg text-danger">Positif</span>
+                  <span v-else class="text-muted-foreground">-</span>
                 </td>
                 <td class="py-2 text-xs"
                   :class="e.valableJusquau && +new Date(e.valableJusquau) < Date.now() ? 'text-danger font-medium' : ''">
@@ -148,7 +148,7 @@
         <!-- ═══ Prime ═══ -->
 
                 <FormSection title="Permis & Réglementaire">
-          <div v-if="profil" class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div v-if="profil" class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.label">N° Permis</label>
               <span class="text-sm font-mono text-foreground">{{ profil.numeroPermis ?? '-' }}</span>
@@ -170,46 +170,46 @@
               </span>
             </div>
           </div>
-          <p v-else class="text-sm text-gray-400">Aucune donnée.</p>
+          <p v-else class="text-sm text-muted-foreground">Aucune donnée.</p>
         </FormSection>
 
         <!-- Formations -->
         <FormSection title="Formations">
           <div v-if="profil?.formations?.length" class="space-y-2">
             <div v-for="f in profil.formations" :key="f.id"
-              class="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-100">
+              class="flex items-center justify-between p-3 rounded bg-muted border border-border">
               <div>
-                <p class="text-sm font-medium text-gray-800">{{ f.titre }}</p>
-                <p class="text-xs text-gray-500">{{ fmtDate(f.date) }}</p>
+                <p class="text-sm font-medium text-card-foreground">{{ f.titre }}</p>
+                <p class="text-xs text-muted-foreground">{{ fmtDate(f.date) }}</p>
               </div>
               <span v-if="f.dateExpiration" :class="dateClass(f.dateExpiration)" class="px-2 py-0.5 rounded text-xs font-medium">
                 Exp. {{ fmtDate(f.dateExpiration) }}
               </span>
             </div>
           </div>
-          <p v-else class="text-sm text-gray-400">Aucune formation.</p>
+          <p v-else class="text-sm text-muted-foreground">Aucune formation.</p>
         </FormSection>
 
         <!-- Infractions -->
         <FormSection title="Infractions">
           <div v-if="profil?.infractions?.length" class="space-y-3">
             <div v-for="inf in profil.infractions" :key="inf.id"
-              class="p-3 rounded-lg border-l-4 bg-gray-50"
-              :class="inf.gravite === 'grave' ? 'border-danger' : inf.gravite === 'moyen' ? 'border-warning' : 'border-gray-300'">
+              class="p-3 rounded border-l-4 bg-muted"
+              :class="inf.gravite === 'grave' ? 'border-danger' : inf.gravite === 'moyen' ? 'border-warning' : 'border-border'">
               <div class="flex items-start justify-between">
                 <div>
-                  <p class="text-sm font-medium text-gray-800">{{ inf.type }}</p>
-                  <p class="text-xs text-gray-500 mt-0.5">{{ inf.description }}</p>
+                  <p class="text-sm font-medium text-card-foreground">{{ inf.type }}</p>
+                  <p class="text-xs text-muted-foreground mt-0.5">{{ inf.description }}</p>
                 </div>
                 <div class="flex flex-col items-end gap-1">
-                  <span :class="inf.gravite === 'grave' ? 'bg-danger-bg text-danger' : inf.gravite === 'moyen' ? 'bg-warning-bg text-warning' : 'bg-gray-100 text-gray-500'"
+                  <span :class="inf.gravite === 'grave' ? 'bg-danger-bg text-danger' : inf.gravite === 'moyen' ? 'bg-warning-bg text-warning' : 'bg-muted text-muted-foreground'"
                     class="px-1.5 py-0.5 rounded text-xs font-medium capitalize">{{ inf.gravite }}</span>
-                  <span class="text-xs text-gray-400">{{ fmtDate(inf.date) }}</span>
+                  <span class="text-xs text-muted-foreground">{{ fmtDate(inf.date) }}</span>
                 </div>
               </div>
             </div>
           </div>
-          <p v-else class="text-sm text-gray-400 text-center py-4">Aucune infraction.</p>
+          <p v-else class="text-sm text-muted-foreground text-center py-4">Aucune infraction.</p>
         </FormSection>
 
       </div>
@@ -255,7 +255,7 @@ function couleurScore(n: number) {
 }
 
 const cls = {
-  label: 'text-xs font-semibold text-muted-foreground uppercase tracking-wide',
+  label: 'text-sm text-muted-foreground',
 }
 
 function fmtDate(d?: string) {
@@ -263,7 +263,7 @@ function fmtDate(d?: string) {
 }
 
 function dateClass(date?: string) {
-  if (!date) return 'bg-gray-100 text-gray-400'
+  if (!date) return 'bg-muted text-muted-foreground'
   const exp = new Date(date)
   const now = new Date()
   const in30 = new Date(); in30.setDate(now.getDate() + 30)

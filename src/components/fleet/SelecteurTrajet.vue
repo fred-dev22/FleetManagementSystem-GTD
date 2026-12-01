@@ -21,7 +21,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h3 :class="L.cardTitle"><ListOrdered class="w-4 h-4 text-primary" /> Séquence</h3>
-          <span class="text-[11px] text-muted-foreground">
+          <span class="text-xs text-muted-foreground">
           {{ nbAller }} aller · {{ nbRetour }} retour
         </span>
         </div>
@@ -35,15 +35,15 @@
             v-for="(e, i) in etapes"
             :key="e.id"
             draggable="true"
-            class="flex items-start gap-2 rounded-md border px-2 py-1.5 bg-card cursor-grab transition-colors"
-            :class="dragIndex === i ? 'border-primary bg-primary/5 opacity-60' : 'border-border hover:bg-background'"
+            class="flex items-start gap-2 rounded border px-2 py-1.5 bg-card cursor-grab transition-colors"
+            :class="dragIndex === i ? 'border-primary bg-primary/5 opacity-60' : 'border-border hover:bg-accent'"
             @dragstart="dragIndex = i"
             @dragover.prevent="survol(i)"
             @dragend="dragIndex = null"
           >
             <GripVertical class="w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5" />
             <span
-              class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 text-white"
+              class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-white"
               :style="{ backgroundColor: COULEUR_ROLE[e.role] }"
             >{{ i + 1 }}</span>
 
@@ -52,7 +52,7 @@
               <div class="flex items-center gap-1.5 mt-0.5">
                 <select
                   v-model="e.role"
-                  class="text-[10px] border border-border rounded px-1 py-0.5 bg-card text-muted-foreground"
+                  class="text-xs border border-border rounded px-1 py-0.5 bg-card text-muted-foreground"
                   @change="emettre"
                 >
                   <option v-for="(lib, k) in LIB_ROLE_ETAPE" :key="k" :value="k">{{ lib }}</option>
@@ -60,7 +60,7 @@
                 <!-- US 2.4.2 - deux volets distincts : aller et retour -->
                 <select
                   v-model="e.volet"
-                  class="text-[10px] border border-border rounded px-1 py-0.5 bg-card"
+                  class="text-xs border border-border rounded px-1 py-0.5 bg-card"
                   :class="e.volet === 'retour' ? 'text-info' : 'text-muted-foreground'"
                   title="Volet du plan de trajet"
                   @change="emettre"
@@ -72,27 +72,27 @@
               <!-- Deux durées, chacune avec son libellé -->
               <div class="flex items-center gap-3 mt-1">
                 <label class="flex items-center gap-1">
-                  <span class="text-[10px] text-muted-foreground whitespace-nowrap">Trajet max</span>
+                  <span class="text-xs text-muted-foreground whitespace-nowrap">Trajet max</span>
                   <input
                     v-model.number="e.intervalleMin"
                     type="number" min="0" placeholder="-"
-                    class="w-12 text-[10px] border border-border rounded px-1 py-0.5 bg-card"
+                    class="w-12 text-xs border border-border rounded px-1 py-0.5 bg-card"
                     title="Temps maximal pour se rendre depuis l’étape précédente jusqu’à ce site"
                     @change="emettre"
                   />
-                  <span class="text-[10px] text-muted-foreground">min</span>
+                  <span class="text-xs text-muted-foreground">min</span>
                 </label>
 
                 <label v-if="e.role === 'repos' || e.role === 'controle'" class="flex items-center gap-1">
-                  <span class="text-[10px] text-muted-foreground whitespace-nowrap">Arrêt max</span>
+                  <span class="text-xs text-muted-foreground whitespace-nowrap">Arrêt max</span>
                   <input
                     v-model.number="e.pausePrevueMin"
                     type="number" min="0" placeholder="-"
-                    class="w-12 text-[10px] border border-border rounded px-1 py-0.5 bg-card"
+                    class="w-12 text-xs border border-border rounded px-1 py-0.5 bg-card"
                     title="Durée maximale d’arrêt autorisée sur ce site"
                     @change="emettre"
                   />
-                  <span class="text-[10px] text-muted-foreground">min</span>
+                  <span class="text-xs text-muted-foreground">min</span>
                 </label>
               </div>
             </div>
@@ -105,7 +105,7 @@
           </li>
         </ul>
 
-        <div v-if="etapes.length" class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-border text-[11px]">
+        <div v-if="etapes.length" class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-border text-xs">
           <span class="text-muted-foreground">Distance simulée</span>
           <span class="font-semibold text-foreground">{{ distance }} km · {{ fmtDuree(duree) }}</span>
         </div>
@@ -123,13 +123,13 @@
         <ul class="flex flex-col gap-1 max-h-[240px] overflow-y-auto">
           <li v-for="s in sitesFiltres" :key="s.id">
             <button
-              class="w-full text-left flex items-center gap-2 rounded-md px-2 py-1.5 bg-transparent border-0 cursor-pointer hover:bg-background transition-colors"
+              class="w-full text-left flex items-center gap-2 rounded px-2 py-1.5 bg-transparent border-0 cursor-pointer hover:bg-accent transition-colors"
               @click="ajouter(s)"
             >
               <Plus class="w-3.5 h-3.5 text-primary shrink-0" />
               <span class="flex-1 min-w-0">
                 <span class="text-xs text-foreground block truncate">{{ s.nom }}</span>
-                <span class="text-[10px] text-muted-foreground">{{ s.code }} · {{ s.ville }}</span>
+                <span class="text-xs text-muted-foreground">{{ s.code }} · {{ s.ville }}</span>
               </span>
             </button>
           </li>
@@ -144,7 +144,7 @@
     <div :class="L.card">
       <div :class="L.cardHeader">
         <h3 :class="L.cardTitle"><Route class="w-4 h-4 text-primary" /> Itinéraire proposé</h3>
-        <span class="text-[11px] text-muted-foreground">Simulation - non enregistrée</span>
+        <span class="text-xs text-muted-foreground">Simulation - non enregistrée</span>
       </div>
 
       <FleetMap

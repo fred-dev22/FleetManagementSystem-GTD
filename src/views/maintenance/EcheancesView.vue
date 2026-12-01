@@ -22,7 +22,7 @@
       <!-- Un plan provisoire produit de vraies alertes : le dire, sinon
            l'exploitant prend une estimation pour une donnée constructeur. -->
       <div v-if="modelesProvisoires.length"
-        class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3.5">
+        class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3.5">
         <FileQuestion class="w-4 h-4 shrink-0 mt-px" />
         <p class="text-xs leading-relaxed">
           {{ modelesProvisoires.length }} plan(s) d’entretien sont provisoires :
@@ -35,9 +35,9 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          class="bg-card rounded border border-border px-4 py-3">
           <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
         </div>
       </div>
     </template>
@@ -48,18 +48,18 @@
 
     <template #cell-operation="{ item }">
       <span class="text-xs font-medium">{{ item.operationLibelle }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ LIB_SOUS_SYSTEME[item.sousSysteme] }}</div>
+      <div class="text-xs text-muted-foreground">{{ LIB_SOUS_SYSTEME[item.sousSysteme] }}</div>
     </template>
 
     <template #cell-nature="{ item }">
-      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+      <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">
         {{ LIB_NATURE_OPERATION[item.nature] }}
       </span>
     </template>
 
     <template #cell-echeance="{ item }">
       <span v-if="item.kmProchain" class="text-xs">{{ item.kmProchain.toLocaleString('fr-FR') }} km</span>
-      <div v-if="item.kmRestants != null" class="text-[11px]"
+      <div v-if="item.kmRestants != null" class="text-xs"
         :class="item.kmRestants < 0 ? 'text-danger font-medium' : 'text-muted-foreground'">
         {{ item.kmRestants < 0
            ? `dépassée de ${Math.abs(item.kmRestants).toLocaleString('fr-FR')} km`
@@ -68,7 +68,7 @@
     </template>
 
     <template #cell-etat="{ item }">
-      <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="CLS_ETAT[item.statut]">
+      <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_ETAT[item.statut]">
         {{ LIB_ETAT[item.statut] }}
       </span>
     </template>
@@ -76,7 +76,7 @@
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="CLS_ETAT[item.statut]">
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_ETAT[item.statut]">
             {{ LIB_ETAT[item.statut] }}
           </span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.vehiculePlaque }}</div>
@@ -85,26 +85,26 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-muted-foreground text-[11px]">Sous-système</div>
+            <div class="text-muted-foreground text-xs">Sous-système</div>
             {{ LIB_SOUS_SYSTEME[item.sousSysteme] }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Nature</div>
+            <div class="text-muted-foreground text-xs">Nature</div>
             {{ LIB_NATURE_OPERATION[item.nature] }}
           </div>
           <div class="col-span-2">
-            <div class="text-muted-foreground text-[11px]">Prochaine échéance</div>
+            <div class="text-muted-foreground text-xs">Prochaine échéance</div>
             {{ item.kmProchain ? item.kmProchain.toLocaleString('fr-FR') + ' km' : '-' }}
           </div>
         </div>
 
         <div v-if="item.statut === 'depassee'"
-          class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           Échéance dépassée. Programmer l’intervention en priorité pour éviter une panne.
         </div>
 
         <div v-if="planProvisoire(item.vehiculeId)"
-          class="bg-warning-bg text-warning rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-warning-bg text-warning rounded px-2.5 py-2 text-xs leading-snug">
           Intervalle provisoire. {{ planProvisoire(item.vehiculeId)?.source }}
         </div>
       </div>
@@ -151,7 +151,7 @@ const LIB_ETAT: Record<EcheanceEntretien['statut'], string> = {
 }
 
 const CLS_ETAT: Record<EcheanceEntretien['statut'], string> = {
-  a_venir:  'bg-gray-100 text-gray-600',
+  a_venir:  'bg-muted text-muted-foreground',
   proche:   'bg-warning-bg text-warning',
   depassee: 'bg-danger-bg text-danger',
 }

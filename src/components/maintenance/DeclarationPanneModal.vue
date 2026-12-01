@@ -1,12 +1,12 @@
 <template>
   <div class="fixed inset-0 z-[1000] flex items-start justify-center bg-black/40 overflow-y-auto py-8"
     @click.self="emit('close')">
-    <div class="bg-card rounded-xl shadow-xl w-full max-w-[820px] mx-4 flex flex-col">
+    <div class="bg-card rounded shadow-xl w-full max-w-[820px] mx-4 flex flex-col">
 
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-border">
         <div>
           <h2 class="text-base font-semibold text-foreground">Déclarer une panne</h2>
-          <p class="text-[11px] text-muted-foreground">
+          <p class="text-xs text-muted-foreground">
             L’ouverture de l’ordre de travail immobilise automatiquement le véhicule.
           </p>
         </div>
@@ -83,7 +83,7 @@
           <label :class="F.fieldLabel">Symptôme constaté <span class="text-danger">*</span></label>
           <textarea v-model="form.symptome" rows="3" :class="F.fieldTextarea"
             placeholder="Ce qui a été observé : bruit, fuite, voyant, comportement anormal…" />
-          <p class="text-[11px] text-muted-foreground mt-1">
+          <p class="text-xs text-muted-foreground mt-1">
             Décrire le constat, pas la cause. Le diagnostic codifié se fait ensuite dans la fiche.
           </p>
         </div>
@@ -108,7 +108,7 @@
         </div>
 
         <!-- Conséquence annoncée avant enregistrement -->
-        <div v-if="form.vehiculeId" class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5">
+        <div v-if="form.vehiculeId" class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5">
           <AlertCircle class="w-4 h-4 shrink-0 mt-px" />
           <p class="text-xs leading-relaxed">
             À l’enregistrement, <strong>{{ plaqueChoisie }}</strong> passera en immobilisation avec le code
@@ -119,7 +119,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-t border-border">
-        <span class="text-[11px] text-muted-foreground">
+        <span class="text-xs text-muted-foreground">
           {{ manquants.length ? `${manquants.length} champ(s) obligatoire(s) à renseigner` : 'Prêt à enregistrer' }}
         </span>
         <div class="flex items-center gap-2 shrink-0">

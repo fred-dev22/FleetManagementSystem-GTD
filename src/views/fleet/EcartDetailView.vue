@@ -35,7 +35,7 @@
 
       <!-- ── Bandeau : le système mesure, il ne présume pas ────── -->
       <!-- <div v-if="ecart.nature === 'a_qualifier'"
-        class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3.5">
+        class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3.5">
         <Info class="w-4 h-4 shrink-0 mt-px" />
         <p class="text-xs leading-relaxed">
           Statut <strong>« à qualifier »</strong>. Seule une qualification en <strong>déviation non justifiée</strong> alimente le score du conducteur.
@@ -51,7 +51,7 @@
           <div :class="L.card">
             <div :class="L.cardHeader">
               <h2 :class="L.cardTitle"><MapIcon class="w-4 h-4 text-primary" /> Itinéraire prévu / trajet réel</h2>
-              <span class="text-[11px] text-muted-foreground">{{ ecart.trajetLibelle ?? "Trajet ponctuel" }}</span>
+              <span class="text-xs text-muted-foreground">{{ ecart.trajetLibelle ?? "Trajet ponctuel" }}</span>
             </div>
             <FleetMap
               :trace-prevu="ecart.tracePrevu"
@@ -66,9 +66,9 @@
           <!-- Mesures -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div v-for="m in mesures" :key="m.label"
-              class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+              class="bg-card rounded border border-border px-4 py-3">
               <p class="text-xl font-bold leading-none" :class="m.cls">{{ m.value }}</p>
-              <p class="text-[11px] text-gray-500 mt-1">{{ m.label }}</p>
+              <p class="text-xs text-muted-foreground mt-1">{{ m.label }}</p>
             </div>
           </div>
 
@@ -82,7 +82,7 @@
                 <span class="absolute -left-[26px] top-0.5 w-3 h-3 rounded-full border-2 border-card"
                   :class="e.cls" />
                 <div class="text-xs font-medium text-foreground">{{ e.titre }}</div>
-                <div class="text-[11px] text-muted-foreground">{{ e.heure }}<span v-if="e.detail"> · {{ e.detail }}</span></div>
+                <div class="text-xs text-muted-foreground">{{ e.heure }}<span v-if="e.detail"> · {{ e.detail }}</span></div>
               </li>
             </ol>
           </div>
@@ -95,19 +95,19 @@
           <div :class="L.card">
             <div :class="L.cardHeader"><h2 :class="L.cardTitle">Contexte</h2></div>
             <dl class="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
-              <div><dt class="text-muted-foreground text-[11px]">Véhicule</dt>
+              <div><dt class="text-muted-foreground text-xs">Véhicule</dt>
                 <dd class="font-mono">{{ ecart.vehiculePlaque }}</dd></div>
-              <div><dt class="text-muted-foreground text-[11px]">Chauffeur</dt>
+              <div><dt class="text-muted-foreground text-xs">Chauffeur</dt>
                 <dd>
                   <button class="text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
                     @click="ecart.chauffeurId && router.push({ name: 'fleet-conducteur-detail', params: { id: ecart.chauffeurId } })">
                     {{ ecart.chauffeurNom }}
                   </button>
                 </dd></div>
-              <div class="col-span-2"><dt class="text-muted-foreground text-[11px]">Lieu</dt>
+              <div class="col-span-2"><dt class="text-muted-foreground text-xs">Lieu</dt>
                 <dd>{{ ecart.lieu ?? '-' }}</dd></div>
-              <div class="col-span-2"><dt class="text-muted-foreground text-[11px]">Coordonnées</dt>
-                <dd class="font-mono text-[11px]">{{ ecart.lat.toFixed(4) }}, {{ ecart.lng.toFixed(4) }}</dd></div>
+              <div class="col-span-2"><dt class="text-muted-foreground text-xs">Coordonnées</dt>
+                <dd class="font-mono text-xs">{{ ecart.lat.toFixed(4) }}, {{ ecart.lng.toFixed(4) }}</dd></div>
             </dl>
           </div>
 
@@ -117,10 +117,10 @@
               <h2 :class="L.cardTitle"><MessageSquare class="w-4 h-4 text-primary" /> Justification</h2>
             </div>
             <template v-if="ecart.justificationChauffeur">
-              <p class="text-xs text-foreground leading-relaxed bg-background rounded-md px-2.5 py-2">
+              <p class="text-xs text-foreground leading-relaxed bg-background rounded px-2.5 py-2">
                 {{ ecart.justificationChauffeur }}
               </p>
-              <p class="text-[11px] text-muted-foreground mt-1.5">
+              <p class="text-xs text-muted-foreground mt-1.5">
                 Déposée le {{ fmtDateTime(ecart.justifieLe) }}
               </p>
             </template>
@@ -146,12 +146,12 @@
             <template v-if="ecart.nature === 'a_qualifier'">
               <div class="flex flex-col gap-1.5 mb-3">
                 <label v-for="opt in OPTIONS_NATURE" :key="opt.value"
-                  class="flex items-start gap-2 rounded-md border px-2.5 py-2 cursor-pointer transition-colors"
-                  :class="nature === opt.value ? 'border-primary bg-primary/5' : 'border-border hover:bg-background'">
+                  class="flex items-start gap-2 rounded border px-2.5 py-2 cursor-pointer transition-colors"
+                  :class="nature === opt.value ? 'border-primary bg-primary/5' : 'border-border hover:bg-accent'">
                   <input type="radio" :value="opt.value" v-model="nature" class="accent-primary mt-0.5" />
                   <span>
                     <span class="text-xs font-medium text-foreground block">{{ opt.label }}</span>
-                    <span class="text-[11px] text-muted-foreground">{{ opt.aide }}</span>
+                    <span class="text-xs text-muted-foreground">{{ opt.aide }}</span>
                   </span>
                 </label>
               </div>
@@ -182,14 +182,14 @@
 
             <template v-else>
               <dl class="flex flex-col gap-2 text-xs">
-                <div><dt class="text-muted-foreground text-[11px]">Nature retenue</dt>
+                <div><dt class="text-muted-foreground text-xs">Nature retenue</dt>
                   <dd><span :class="LIB_NATURE[ecart.nature].cls" class="text-xs font-medium px-2 py-0.5 rounded-full">
                     {{ LIB_NATURE[ecart.nature].label }}</span></dd></div>
-                <div><dt class="text-muted-foreground text-[11px]">Motif</dt>
+                <div><dt class="text-muted-foreground text-xs">Motif</dt>
                   <dd class="leading-relaxed">{{ ecart.motifQualification }}</dd></div>
-                <div><dt class="text-muted-foreground text-[11px]">Qualifié par</dt>
+                <div><dt class="text-muted-foreground text-xs">Qualifié par</dt>
                   <dd>{{ ecart.qualifiePar }} - {{ fmtDateTime(ecart.qualifieLe) }}</dd></div>
-                <div v-if="ecart.decision"><dt class="text-muted-foreground text-[11px]">Suite donnée</dt>
+                <div v-if="ecart.decision"><dt class="text-muted-foreground text-xs">Suite donnée</dt>
                   <dd>{{ LIB_DECISION[ecart.decision] }}<span v-if="ecart.refCodis" class="font-mono"> · {{ ecart.refCodis }}</span></dd></div>
               </dl>
             </template>

@@ -1,7 +1,7 @@
 <template>
   <div class="fixed inset-0 z-[1000] flex items-start justify-center bg-black/40 overflow-y-auto py-8"
     @click.self="emit('close')">
-    <div class="bg-card rounded-xl shadow-xl w-full max-w-[900px] mx-4 flex flex-col">
+    <div class="bg-card rounded shadow-xl w-full max-w-[900px] mx-4 flex flex-col">
 
       <!-- En-tête -->
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-border">
@@ -15,9 +15,9 @@
 
         <!-- ── Étape 1 : le fichier ── -->
         <div>
-          <p class="text-[13px] font-semibold text-foreground mb-2">1. Choisir le fichier</p>
+          <p class="text-sm font-semibold text-foreground mb-2">1. Choisir le fichier</p>
           <label
-            class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg py-7 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors"
+            class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded py-7 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors"
           >
             <Upload class="w-6 h-6 text-muted-foreground" />
             <span class="text-xs text-muted-foreground">
@@ -33,7 +33,7 @@
         <!-- ── Étape 2 : correspondance des colonnes ── -->
         <template v-if="entetes.length">
           <div>
-            <p class="text-[13px] font-semibold text-foreground mb-1">2. Faire correspondre les colonnes</p>
+            <p class="text-sm font-semibold text-foreground mb-1">2. Faire correspondre les colonnes</p>
 
             <div class="grid grid-cols-2 gap-x-5 gap-y-3 max-sm:grid-cols-1">
               <div v-for="ch in CHAMPS" :key="ch.cle" :class="F.field">
@@ -53,14 +53,14 @@
 
           <!-- ── Étape 3 : aperçu ── -->
           <div>
-            <p class="text-[13px] font-semibold text-foreground mb-2">
+            <p class="text-sm font-semibold text-foreground mb-2">
               3. Vérifier l’aperçu
               <span class="font-normal text-muted-foreground">
                 - {{ lignesValides.length }} ligne(s) exploitable(s) sur {{ lignes.length }}
               </span>
             </p>
 
-            <div class="border border-border rounded-lg overflow-hidden">
+            <div class="border border-border rounded overflow-hidden">
               <table :class="L.table">
                 <thead><tr>
                   <th :class="L.th" class="cursor-default">Date</th>
@@ -80,15 +80,15 @@
                     <td :class="L.td"><span class="text-xs">{{ l.montant || '-' }}</span></td>
                     <td :class="L.td"><span class="text-xs">{{ l.odometre || '-' }}</span></td>
                     <td :class="L.td">
-                      <span v-if="l.valide" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Exploitable</span>
-                      <span v-else class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">{{ l.motif }}</span>
+                      <span v-if="l.valide" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Exploitable</span>
+                      <span v-else class="text-xs font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">{{ l.motif }}</span>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+            <p class="text-xs text-muted-foreground mt-2 leading-relaxed">
               À l’import, chaque ligne passe les six contrôles de vraisemblance : capacité du réservoir,
               cohérence de l’index kilométrique, position du véhicule à l’horodatage déclaré, recharges
               rapprochées, chauffeur affecté, plage horaire.
@@ -102,7 +102,7 @@
         <p v-if="resultat" class="text-xs text-success flex items-center gap-1.5">
           <CheckCircle2 class="w-3.5 h-3.5" /> {{ resultat }}
         </p>
-        <span v-else class="text-[11px] text-muted-foreground">
+        <span v-else class="text-xs text-muted-foreground">
           {{ entetes.length ? 'Vérifiez la correspondance avant d’importer.' : 'Aucun fichier chargé.' }}
         </span>
         <div class="flex items-center gap-2 shrink-0">

@@ -24,7 +24,7 @@
               title="Conducteur précédent" @click="naviguer(-1)">
               <ChevronLeft class="w-4 h-4" />
             </button>
-            <span class="text-[11px] text-muted-foreground px-1">
+            <span class="text-xs text-muted-foreground px-1">
               {{ indexCourant + 1 }} / {{ scoresStore.scores.length }}
             </span>
             <button :class="L.tbIconBtn" :disabled="indexCourant >= scoresStore.scores.length - 1"
@@ -36,7 +36,7 @@
           <!-- Score global, décomposé sur l'onglet Score plutôt qu'affiché seul ici -->
           <div class="text-right">
             <p class="text-3xl font-bold leading-none" :class="couleurScore(score.score)">{{ score.score }}</p>
-            <p class="text-[11px] text-muted-foreground">
+            <p class="text-xs text-muted-foreground">
               sur 100
               <span :class="delta >= 0 ? 'text-success' : 'text-danger'">
                 ({{ delta >= 0 ? '+' : '' }}{{ delta }})
@@ -49,13 +49,13 @@
       <!-- Alertes d'échéance -->
       <div v-if="echeances.length" class="flex flex-col gap-1.5 mb-3.5">
         <div v-for="e in echeances" :key="e.type"
-          class="flex items-center gap-2.5 rounded-lg px-3.5 py-2"
+          class="flex items-center gap-2.5 rounded px-3.5 py-2"
           :class="e.expire ? 'bg-danger-bg text-danger' : 'bg-warning-bg text-warning'">
           <AlertTriangle class="w-4 h-4 shrink-0" />
           <p class="text-xs flex-1">
             <strong>{{ e.type }}</strong> - {{ e.expire ? 'expiré' : 'expire' }} le {{ fmtDate(e.date) }}.
           </p>
-          <span class="text-[11px] font-medium">
+          <span class="text-xs font-medium">
             {{ e.expire ? 'Affectation bloquée' : 'Régularisation requise' }}
           </span>
         </div>
@@ -64,37 +64,37 @@
       <!-- ── Onglets ──────────────────────────────────────────── -->
       <div class="flex gap-1 border-b border-border mb-3.5 overflow-x-auto">
         <button v-for="t in tabs" :key="t.key" @click="tab = t.key"
-          class="px-3.5 py-2 text-[13px] font-medium border-b-2 -mb-px transition-colors whitespace-nowrap cursor-pointer bg-transparent"
-          :class="tab === t.key ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'">
+          class="px-3 py-2 text-sm border-b-2 -mb-px transition whitespace-nowrap cursor-pointer bg-transparent"
+          :class="tab === t.key ? 'border-primary text-primary font-medium' : 'border-transparent text-muted-foreground hover:text-card-foreground'">
           {{ t.label }}
-          <span v-if="t.badge" class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-danger-bg text-danger">{{ t.badge }}</span>
+          <span v-if="t.badge" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-danger-bg text-danger">{{ t.badge }}</span>
         </button>
       </div>
 
       <!-- ══ SCORE & PRIME ══════════════════════════════════════ -->
       <div v-if="tab === 'score'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="couleurScore(score.score)">{{ score.score }} / 100</p>
-            <p class="text-[11px] text-gray-500 mt-1">
+            <p class="text-xs text-muted-foreground mt-1">
               Score global
               <span :class="delta >= 0 ? 'text-success' : 'text-danger'">({{ delta >= 0 ? '+' : '' }}{{ delta }} vs mois précédent)</span>
             </p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ scoresStore.percentile(chauffeurId) }} %</p>
-            <p class="text-[11px] text-gray-500 mt-1">Mieux classé que ce pourcentage des conducteurs</p>
+            <p class="text-xs text-muted-foreground mt-1">Mieux classé que ce pourcentage des conducteurs</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="score.primeEligible ? 'text-success' : 'text-muted-foreground'">
               {{ score.primeEligible ? fmtAr(score.primeMontant) : 'Non éligible' }}
             </p>
-            <p class="text-[11px] text-gray-500 mt-1">Prime de la période ({{ palierPrime.libelle }})</p>
+            <p class="text-xs text-muted-foreground mt-1">Prime de la période ({{ palierPrime.libelle }})</p>
           </div>
         </div>
 
         <div v-if="!score.primeEligible && score.motifNonEligibilite"
-          class="flex items-start gap-2.5 rounded-lg px-3.5 py-2.5 bg-warning-bg text-warning text-xs">
+          class="flex items-start gap-2.5 rounded px-3.5 py-2.5 bg-warning-bg text-warning text-xs">
           <AlertTriangle class="w-4 h-4 shrink-0 mt-px" />
           <span><strong>Prime non versée :</strong> {{ score.motifNonEligibilite }}</span>
         </div>
@@ -104,14 +104,14 @@
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><Gauge class="w-4 h-4 text-primary" /> Décomposition du score</h2>
           </div>
-          <p class="text-[11px] text-muted-foreground mb-3 -mt-1">
+          <p class="text-xs text-muted-foreground mb-3 -mt-1">
             Pondérations fixées par la direction - modifiables depuis Flotte → Paramétrage.
           </p>
           <div class="flex flex-col gap-3">
             <div v-for="f in score.familles" :key="f.famille">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-medium text-foreground">{{ f.libelle }}</span>
-                <span class="text-[11px] text-muted-foreground">
+                <span class="text-xs text-muted-foreground">
                   {{ f.note }} / 100 · poids {{ f.poids }} % · {{ f.evenements }} événement(s)
                 </span>
               </div>
@@ -138,75 +138,47 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><Award class="w-4 h-4 text-primary" /> Grille de prime</h2>
-            <router-link :to="{ name: 'fleet-configuration' }" class="text-[11px] text-primary hover:underline">
+            <router-link :to="{ name: 'fleet-configuration' }" class="text-xs text-primary hover:underline">
               Modifier dans Paramétrage
             </router-link>
           </div>
-          <p class="text-[11px] text-warning bg-warning-bg rounded-md px-2.5 py-2 mb-3">
+          <p class="text-xs text-warning bg-warning-bg rounded px-2.5 py-2 mb-3">
             Montants indicatifs (GTD ne les a pas communiqués) - à valider par la Direction et les
             Ressources Humaines avant activation. Modifiables sans développeur depuis Flotte →
             Paramétrage, onglet Paramètres.
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div v-for="p in scoresStore.grillePrime" :key="p.libelle"
-              class="rounded-lg border px-3 py-2 text-center"
+              class="rounded border px-3 py-2 text-center"
               :class="palierPrime.libelle === p.libelle ? 'border-primary bg-primary/5' : 'border-border'">
-              <p class="text-[11px] text-muted-foreground">{{ p.libelle }}</p>
+              <p class="text-xs text-muted-foreground">{{ p.libelle }}</p>
               <p class="text-sm font-semibold text-foreground">{{ p.montant ? fmtAr(p.montant) : '-' }}</p>
-              <p class="text-[10px] text-muted-foreground">score ≥ {{ p.min }}</p>
+              <p class="text-xs text-muted-foreground">score ≥ {{ p.min }}</p>
             </div>
           </div>
-        </div>
-        <!-- Bons carburant chauffeur - avantage RH, distinct du carburant
-             véhicule (stores/carburant.ts) : ne compte jamais dans la
-             consommation plein-à-plein du camion (retour client 02/09/2026). -->
-        <div :class="L.card">
-          <div :class="L.cardHeader">
-            <h2 :class="L.cardTitle"><Fuel class="w-4 h-4 text-primary" /> Bons carburant chauffeur</h2>
-            <span class="text-[11px] text-muted-foreground">{{ bonsCarburantStore.litresDuMois(chauffeurId) }} L ce mois-ci</span>
-          </div>
-          <p class="text-[11px] text-muted-foreground mb-3">
-            Avantage remis au chauffeur, séparé du carburant du véhicule - n'entre jamais dans le calcul
-            de consommation du camion.
-          </p>
-          <div v-if="!bonsConducteur.length" class="text-xs text-muted-foreground py-2">
-            Aucun bon carburant enregistré.
-          </div>
-          <ul v-else class="flex flex-col gap-1.5">
-            <li v-for="b in bonsConducteur" :key="b.id" class="flex items-center justify-between text-xs">
-              <span>{{ fmtDate(b.date) }} · {{ b.motif }}</span>
-              <span class="flex items-center gap-2 shrink-0">
-                <span class="font-semibold">{{ b.litres }} L</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full"
-                  :class="b.statut === 'remis' ? 'bg-success-bg text-success' : 'bg-warning-bg text-warning'">
-                  {{ LIB_STATUT_BON[b.statut] }}
-                </span>
-              </span>
-            </li>
-          </ul>
         </div>
       </div>
 
       <!-- ══ SYNTHÈSE ═══════════════════════════════════════════ -->
       <div v-if="tab === 'itineraires'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ score.tauxConformiteItineraire }} %</p>
-            <p class="text-[11px] text-gray-500 mt-1">Conformité d’itinéraire</p>
+            <p class="text-xs text-muted-foreground mt-1">Conformité d’itinéraire</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ ecarts.length }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">Écarts sur la période</p>
+            <p class="text-xs text-muted-foreground mt-1">Écarts sur la période</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="score.depassementsKm ? 'text-warning' : ''">
               {{ score.depassementsKm }}
             </p>
-            <p class="text-[11px] text-gray-500 mt-1">Dépassements km / voyage</p>
+            <p class="text-xs text-muted-foreground mt-1">Dépassements km / voyage</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ score.kmMoyenParVoyage.toLocaleString('fr-FR') }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">Km moyen par voyage</p>
+            <p class="text-xs text-muted-foreground mt-1">Km moyen par voyage</p>
           </div>
         </div>
 
@@ -225,7 +197,7 @@
               <tr v-for="e in ecarts" :key="e.id" :class="L.rowHover">
                 <td :class="L.td"><span class="font-mono text-xs">{{ e.id }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ LIB_TYPE_ECART[e.type] }}</span></td>
-                <td :class="L.td"><span :class="LIB_NATURE[e.nature].cls" class="text-[11px] font-medium px-2 py-0.5 rounded-full">{{ LIB_NATURE[e.nature].label }}</span></td>
+                <td :class="L.td"><span :class="LIB_NATURE[e.nature].cls" class="text-xs font-medium px-2.5 py-0.5 rounded-full">{{ LIB_NATURE[e.nature].label }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ fmtDateTime(e.detecteLe) }}</span></td>
                 <td :class="L.td"><button :class="L.actView" @click="router.push({ name: 'fleet-ecart-detail', params: { id: e.id } })">Ouvrir</button></td>
               </tr>
@@ -237,20 +209,20 @@
       <!-- ══ CARBURANT ══════════════════════════════════════════ -->
       <div v-else-if="tab === 'carburant'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ score.consoMoyenne100km }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">Conso moyenne (L/100 km)</p>
+            <p class="text-xs text-muted-foreground mt-1">Conso moyenne (L/100 km)</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none"
               :class="score.ecartConsoPct > 5 ? 'text-danger' : score.ecartConsoPct > 0 ? 'text-warning' : 'text-success'">
               {{ score.ecartConsoPct > 0 ? '+' : '' }}{{ score.ecartConsoPct }} %
             </p>
-            <p class="text-[11px] text-gray-500 mt-1">Écart à la référence trajet</p>
+            <p class="text-xs text-muted-foreground mt-1">Écart à la référence trajet</p>
           </div>
-          <div class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          <div class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none">{{ recharges.length }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">Recharges sur la période</p>
+            <p class="text-xs text-muted-foreground mt-1">Recharges sur la période</p>
           </div>
         </div>
 
@@ -271,8 +243,8 @@
                 <td :class="L.td"><span class="text-xs">{{ fmtL(r.litres) }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ r.lieu }}</span></td>
                 <td :class="L.td">
-                  <span v-if="r.statut === 'valide'" class="text-[11px] px-2 py-0.5 rounded-full bg-success-bg text-success">Conforme</span>
-                  <span v-else class="text-[11px] px-2 py-0.5 rounded-full bg-danger-bg text-danger">Anomalie</span>
+                  <span v-if="r.statut === 'valide'" class="text-xs px-2 py-0.5 rounded-full bg-success-bg text-success">Conforme</span>
+                  <span v-else class="text-xs px-2 py-0.5 rounded-full bg-danger-bg text-danger">Anomalie</span>
                 </td>
               </tr>
             </tbody>
@@ -290,16 +262,16 @@
       <div v-else-if="tab === 'documents'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div v-for="k in kpisDocs" :key="k.label"
-            class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+            class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
           </div>
         </div>
 
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><FileText class="w-4 h-4 text-primary" /> Pièces du dossier</h2>
-            <span class="text-[11px] text-muted-foreground">Alerte automatique {{ PREAVIS_JOURS }} jours avant échéance</span>
+            <span class="text-xs text-muted-foreground">Alerte automatique {{ PREAVIS_JOURS }} jours avant échéance</span>
           </div>
 
           <div v-if="!documents.length" class="text-xs text-muted-foreground py-3">
@@ -318,7 +290,7 @@
             <tbody>
               <tr v-for="d in documents" :key="d.id" :class="L.rowHover">
                 <td :class="L.td"><span class="text-xs font-medium">{{ d.type }}</span></td>
-                <td :class="L.td"><span class="font-mono text-[11px]">{{ d.numero ?? '-' }}</span></td>
+                <td :class="L.td"><span class="font-mono text-xs">{{ d.numero ?? '-' }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ fmtDate(d.dateEmission) }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ d.dateExpiration ? fmtDate(d.dateExpiration) : '-' }}</span></td>
                 <td :class="L.td">
@@ -327,7 +299,7 @@
                   </span>
                 </td>
                 <td :class="L.td">
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="CLS_STATUT_DOC[d.statut]">
+                  <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_STATUT_DOC[d.statut]">
                     {{ LIB_STATUT_DOC[d.statut] }}
                   </span>
                 </td>
@@ -335,7 +307,7 @@
             </tbody>
           </table>
 
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Une pièce expirée bloque l’affectation du conducteur à un voyage. Le permis et la
             visite médicale sont les deux pièces obligatoires exigées par le cahier des charges.
           </p>
@@ -350,9 +322,9 @@
       <div v-else-if="tab === 'formations'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div v-for="k in kpisFormations" :key="k.label"
-            class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+            class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
           </div>
         </div>
 
@@ -380,7 +352,7 @@
                   <span class="text-xs">{{ f.dateExpiration ? fmtDate(f.dateExpiration) : 'sans échéance' }}</span>
                 </td>
                 <td :class="L.td">
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="clsFormation(f.dateExpiration).cls">
+                  <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="clsFormation(f.dateExpiration).cls">
                     {{ clsFormation(f.dateExpiration).label }}
                   </span>
                 </td>
@@ -393,23 +365,23 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><ShieldCheck class="w-4 h-4 text-primary" /> Habilitations obligatoires</h2>
-            <span class="text-[11px]" :class="habilitationsOk ? 'text-success' : 'text-danger'">
+            <span class="text-xs" :class="habilitationsOk ? 'text-success' : 'text-danger'">
               {{ habilitations.filter(h => h.acquise).length }}/{{ habilitations.length }} acquises
             </span>
           </div>
           <div class="flex flex-col gap-1.5">
             <div v-for="h in habilitations" :key="h.code"
-              class="flex items-start gap-2.5 rounded-md px-3 py-2"
+              class="flex items-start gap-2.5 rounded px-3 py-2"
               :class="h.acquise ? 'bg-background' : 'bg-danger-bg'">
               <component :is="h.acquise ? CheckCircle2 : XCircle" class="w-4 h-4 shrink-0 mt-px"
                 :class="h.acquise ? 'text-success' : 'text-danger'" />
               <div class="min-w-0">
                 <p class="text-xs font-medium" :class="h.acquise ? 'text-foreground' : 'text-danger'">{{ h.libelle }}</p>
-                <p class="text-[11px] text-muted-foreground">{{ h.detail }}</p>
+                <p class="text-xs text-muted-foreground">{{ h.detail }}</p>
               </div>
             </div>
           </div>
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Un chauffeur sans habilitation APTH ou ADR valide ne peut pas conduire un camion-citerne.
             L’affectation est bloquée tant que l’habilitation n’est pas régularisée.
           </p>
@@ -425,9 +397,9 @@
       <div v-else-if="tab === 'planning'" class="flex flex-col gap-3.5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div v-for="k in kpisPlanning" :key="k.label"
-            class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+            class="bg-card rounded border border-border px-4 py-3">
             <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-            <p class="text-[11px] text-gray-500 mt-1">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
           </div>
         </div>
 
@@ -436,12 +408,12 @@
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><CalendarCheck class="w-4 h-4 text-primary" /> Disponibilité</h2>
           </div>
-          <div class="flex items-start gap-2.5 rounded-lg px-3.5 py-2.5"
+          <div class="flex items-start gap-2.5 rounded px-3.5 py-2.5"
             :class="disponibilite.ok ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'">
             <component :is="disponibilite.ok ? CheckCircle2 : AlertTriangle" class="w-4 h-4 shrink-0 mt-px" />
             <div>
               <p class="text-xs font-medium">{{ disponibilite.titre }}</p>
-              <p v-if="disponibilite.motifs.length" class="text-[11px] leading-snug mt-0.5">
+              <p v-if="disponibilite.motifs.length" class="text-xs leading-snug mt-0.5">
                 {{ disponibilite.motifs.join(' · ') }}
               </p>
             </div>
@@ -452,7 +424,7 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><Package class="w-4 h-4 text-primary" /> Voyages</h2>
-            <span class="text-[11px] text-muted-foreground">{{ voyagesConducteur.length }} sur la période</span>
+            <span class="text-xs text-muted-foreground">{{ voyagesConducteur.length }} sur la période</span>
           </div>
 
           <div v-if="!voyagesConducteur.length" class="text-xs text-muted-foreground py-3">
@@ -473,12 +445,12 @@
                 <td :class="L.td"><span class="font-mono text-xs font-semibold">{{ v.reference }}</span></td>
                 <td :class="L.td">
                   <span class="text-xs">{{ v.origine }} → {{ v.destination }}</span>
-                  <div class="text-[11px] text-muted-foreground">{{ v.etapes.length }} site(s)</div>
+                  <div class="text-xs text-muted-foreground">{{ v.etapes.length }} site(s)</div>
                 </td>
                 <td :class="L.td"><span class="font-mono text-xs">{{ v.vehiculePlaque ?? '-' }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ fmtDate(v.datePlanifiee) }}</span></td>
                 <td :class="L.td">
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="CLS_STATUT_VOYAGE[v.statut]">
+                  <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_STATUT_VOYAGE[v.statut]">
                     {{ LIB_STATUT_VOYAGE[v.statut] }}
                   </span>
                 </td>
@@ -496,7 +468,7 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><CalendarOff class="w-4 h-4 text-primary" /> Absences et congés</h2>
-            <span class="text-[11px] text-muted-foreground">source : module Administration</span>
+            <span class="text-xs text-muted-foreground">source : module Administration</span>
           </div>
 
           <div v-if="!absencesConducteur.length" class="text-xs text-muted-foreground py-3">
@@ -515,12 +487,12 @@
                 <td :class="L.td"><span class="text-xs font-medium">{{ a.type }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ fmtDate(a.startDate) }}</span></td>
                 <td :class="L.td"><span class="text-xs">{{ fmtDate(a.endDate) }}</span></td>
-                <td :class="L.td"><span class="text-[11px] text-muted-foreground">{{ a.status }}</span></td>
+                <td :class="L.td"><span class="text-xs text-muted-foreground">{{ a.status }}</span></td>
               </tr>
             </tbody>
           </table>
 
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Une absence en cours rend le conducteur indisponible : le code CON pour un congé,
             TRH pour un repos, MED pour une visite médicale, selon la nomenclature de GTD.
           </p>
@@ -533,18 +505,18 @@
             <h2 :class="L.cardTitle"><IdCard class="w-4 h-4 text-primary" /> Données administratives</h2>
           </div>
           <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-xs">
-            <div><dt class="text-muted-foreground text-[11px]">Permis de conduire</dt>
+            <div><dt class="text-muted-foreground text-xs">Permis de conduire</dt>
               <dd :class="estProche(score.permisExpireLe) ? 'text-danger font-medium' : ''">
                 expire le {{ fmtDate(score.permisExpireLe) }}</dd></div>
-            <div><dt class="text-muted-foreground text-[11px]">Visite médicale</dt>
+            <div><dt class="text-muted-foreground text-xs">Visite médicale</dt>
               <dd :class="estProche(score.visiteMedicaleExpireLe) ? 'text-danger font-medium' : ''">
                 expire le {{ fmtDate(score.visiteMedicaleExpireLe) }}</dd></div>
-            <div><dt class="text-muted-foreground text-[11px]">Voyages sur la période</dt>
+            <div><dt class="text-muted-foreground text-xs">Voyages sur la période</dt>
               <dd>{{ score.voyagesPeriode }}</dd></div>
-            <div><dt class="text-muted-foreground text-[11px]">Kilométrage cumulé</dt>
+            <div><dt class="text-muted-foreground text-xs">Kilométrage cumulé</dt>
               <dd>{{ score.kmPeriode.toLocaleString('fr-FR') }} km</dd></div>
-            <div><dt class="text-muted-foreground text-[11px]">Infractions de conduite</dt><dd>{{ score.infractions }}</dd></div>
-            <div><dt class="text-muted-foreground text-[11px]">Excès de vitesse</dt><dd>{{ score.exces }}</dd></div>
+            <div><dt class="text-muted-foreground text-xs">Infractions de conduite</dt><dd>{{ score.infractions }}</dd></div>
+            <div><dt class="text-muted-foreground text-xs">Excès de vitesse</dt><dd>{{ score.exces }}</dd></div>
           </dl>
         </div>
 
@@ -552,7 +524,7 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><CalendarOff class="w-4 h-4 text-primary" /> Absences</h2>
-            <span class="text-[11px] text-muted-foreground">{{ absencesConducteur.length }} demande(s)</span>
+            <span class="text-xs text-muted-foreground">{{ absencesConducteur.length }} demande(s)</span>
           </div>
           <div v-if="!absencesConducteur.length" class="text-xs text-muted-foreground py-2">Aucune absence enregistrée.</div>
           <ul v-else class="flex flex-col gap-1.5">
@@ -568,7 +540,7 @@
         <div :class="L.card">
           <div :class="L.cardHeader">
             <h2 :class="L.cardTitle"><AlertCircle class="w-4 h-4 text-primary" /> Infractions internes & sanctions</h2>
-            <span v-if="sanctionsEnCoursConducteur.length" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-warning-bg text-warning">
+            <span v-if="sanctionsEnCoursConducteur.length" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-warning-bg text-warning">
               {{ sanctionsEnCoursConducteur.length }} en cours
             </span>
           </div>
@@ -578,23 +550,23 @@
           </div>
 
           <ul v-else class="flex flex-col gap-2.5">
-            <li v-for="s in sanctionsConducteur" :key="s.id" class="rounded-lg border border-border px-3 py-2.5">
+            <li v-for="s in sanctionsConducteur" :key="s.id" class="rounded border border-border px-3 py-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-foreground">{{ LIB_NATURE_SANCTION[s.nature] }}</p>
-                  <p class="text-[11px] text-muted-foreground">{{ fmtDate(s.date) }} · signalé par {{ s.responsable }}</p>
+                  <p class="text-xs text-muted-foreground">{{ fmtDate(s.date) }} · signalé par {{ s.responsable }}</p>
                 </div>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0" :class="CLS_STATUT_SANCTION[s.statut]">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full shrink-0" :class="CLS_STATUT_SANCTION[s.statut]">
                   {{ LIB_STATUT_SANCTION[s.statut] }}
                 </span>
               </div>
               <p class="text-xs text-foreground mt-1.5 leading-relaxed">{{ s.description }}</p>
               <div class="flex items-center gap-3 mt-1.5 flex-wrap">
-                <span v-if="s.sanction" class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                <span v-if="s.sanction" class="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
                   {{ LIB_TYPE_SANCTION[s.sanction] }}
                 </span>
-                <span v-if="s.voyageRef" class="text-[11px] font-mono text-muted-foreground">Voyage {{ s.voyageRef }}</span>
-                <span v-if="s.dateCloture" class="text-[11px] text-muted-foreground">Clôturée le {{ fmtDate(s.dateCloture) }}</span>
+                <span v-if="s.voyageRef" class="text-xs font-mono text-muted-foreground">Voyage {{ s.voyageRef }}</span>
+                <span v-if="s.dateCloture" class="text-xs text-muted-foreground">Clôturée le {{ fmtDate(s.dateCloture) }}</span>
               </div>
             </li>
           </ul>
@@ -630,8 +602,6 @@ import { useConfigurationStore } from '../../stores/configuration'
 import { useAbsenceStore } from '../../stores/absences'
 import { useSanctionsRHStore } from '../../stores/sanctionsRH'
 import { LIB_NATURE_SANCTION, LIB_TYPE_SANCTION, LIB_STATUT_SANCTION, CLS_STATUT_SANCTION } from '../../types/rh'
-import { useBonsCarburantStore } from '../../stores/bonsCarburant'
-import { LIB_STATUT_BON } from '../../types/rh'
 import { StatusPill } from '../../components'
 import { fmtAr, fmtL, fmtDate, fmtDateTime } from '../../lib/fmsUtils'
 import * as L from '../../lib/listClasses'
@@ -646,13 +616,11 @@ const profilsStore   = useConduceteursProfilesStore()
 const voyagesStore   = useVoyagesStore()
 const absencesStore  = useAbsenceStore()
 const sanctionsStore = useSanctionsRHStore()
-const bonsCarburantStore = useBonsCarburantStore()
 
 const chauffeurId = computed(() => String(route.params.id))
 const score = computed(() => scoresStore.getById(chauffeurId.value))
 
 const sanctionsConducteur = computed(() => sanctionsStore.sanctionsDeLEmploye(chauffeurId.value))
-const bonsConducteur = computed(() => bonsCarburantStore.bonsDeLEmploye(chauffeurId.value))
 const sanctionsEnCoursConducteur = computed(() => sanctionsConducteur.value.filter(s => s.statut === 'en_cours'))
 
 type OngletFiche = 'score' | 'itineraires' | 'carburant' | 'documents' | 'formations' | 'planning' | 'rh'
@@ -736,7 +704,7 @@ const CLS_STATUT_DOC: Record<string, string> = {
   depose:  'bg-info-bg text-info',
   valide:  'bg-success-bg text-success',
   refuse:  'bg-danger-bg text-danger',
-  archive: 'bg-gray-100 text-gray-500',
+  archive: 'bg-muted text-muted-foreground',
 }
 
 const docsExpires = computed(() =>
@@ -840,10 +808,10 @@ const LIB_STATUT_VOYAGE: Record<string, string> = {
   cloture: 'Clôturé', litige: 'En litige', annule: 'Annulé',
 }
 const CLS_STATUT_VOYAGE: Record<string, string> = {
-  planifie: 'bg-gray-100 text-gray-600',  affecte: 'bg-primary/10 text-primary',
+  planifie: 'bg-muted text-muted-foreground',  affecte: 'bg-primary/10 text-primary',
   en_cours: 'bg-info-bg text-info',       livre: 'bg-success-bg text-success',
-  cloture:  'bg-gray-100 text-gray-500',  litige: 'bg-danger-bg text-danger',
-  annule:   'bg-gray-100 text-gray-400',
+  cloture:  'bg-muted text-muted-foreground',  litige: 'bg-danger-bg text-danger',
+  annule:   'bg-muted text-muted-foreground',
 }
 
 /**

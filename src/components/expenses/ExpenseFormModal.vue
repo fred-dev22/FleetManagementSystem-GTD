@@ -14,11 +14,11 @@
     <FormSection title="Informations générales">
       <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
         <div class="col-span-2 flex flex-col gap-1">
-          <label class="text-[12px] font-medium text-muted-foreground">Titre *</label>
-          <input v-model="form.title" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" type="text" placeholder="Ex: Mission Antananarivo – Juin 2026" />
+          <label class="text-xs font-medium text-muted-foreground">Titre *</label>
+          <input v-model="form.title" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" type="text" placeholder="Ex: Mission Antananarivo – Juin 2026" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-[12px] font-medium text-muted-foreground">Mission liée <span class="font-normal">(optionnel)</span></label>
+          <label class="text-xs font-medium text-muted-foreground">Mission liée <span class="font-normal">(optionnel)</span></label>
           <SearchableDropdown
             v-model="form.missionId"
             :items="optionsMissions"
@@ -31,44 +31,44 @@
     <FormSection title="Lignes de dépense">
       <template #default>
         <div class="flex justify-end mb-2">
-          <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded text-[12px] font-semibold bg-primary/10 text-primary cursor-pointer" @click="addLine"><Plus class="w-3 h-3" /> Ajouter</button>
+          <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold bg-primary/10 text-primary cursor-pointer" @click="addLine"><Plus class="w-3 h-3" /> Ajouter</button>
         </div>
-        <table class="lines-table w-full border-collapse text-[12px]">
+        <table class="lines-table w-full border-collapse text-xs">
           <thead>
             <tr>
-              <th class="text-left text-[11px] font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Date</th>
-              <th class="text-left text-[11px] font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Catégorie</th>
-              <th class="text-left text-[11px] font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Description</th>
-              <th class="text-left text-[11px] font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Montant (MGA)</th>
-              <th class="text-center text-[11px] font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Justif.</th>
+              <th class="text-left text-xs font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Date</th>
+              <th class="text-left text-xs font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Catégorie</th>
+              <th class="text-left text-xs font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Description</th>
+              <th class="text-left text-xs font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Montant (MGA)</th>
+              <th class="text-center text-xs font-semibold text-muted-foreground bg-background border-b border-border px-2 py-2">Justif.</th>
               <th class="border-b border-border px-2 py-2"></th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="(line, idx) in form.lines" :key="line.id">
-              <td class="border-b border-border px-1 py-1"><input v-model="line.date" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-[12px] bg-background text-foreground focus:outline-none focus:border-primary" type="date" /></td>
+              <td class="border-b border-border px-1 py-1"><input v-model="line.date" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-xs bg-background text-foreground focus:outline-none focus:border-primary" type="date" /></td>
               <td class="border-b border-border px-1 py-1"><SearchableDropdown
   v-model="line.category"
   :items="optCATEGORY_LABELS"
   placeholder="Sélectionner…"
 /></td>
-              <td class="border-b border-border px-1 py-1"><input v-model="line.description" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-[12px] bg-background text-foreground focus:outline-none focus:border-primary" type="text" placeholder="Description..." /></td>
-              <td class="border-b border-border px-1 py-1"><input v-model.number="line.amount" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-[12px] bg-background text-foreground focus:outline-none focus:border-primary text-right" type="number" min="0" /></td>
+              <td class="border-b border-border px-1 py-1"><input v-model="line.description" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-xs bg-background text-foreground focus:outline-none focus:border-primary" type="text" placeholder="Description..." /></td>
+              <td class="border-b border-border px-1 py-1"><input v-model.number="line.amount" class="cell-input w-full h-[30px] px-1.5 border border-border rounded text-xs bg-background text-foreground focus:outline-none focus:border-primary text-right" type="number" min="0" /></td>
               <td class="border-b border-border px-1 py-1 text-center"><input type="checkbox" v-model="line.receipt" /></td>
-              <td class="border-b border-border px-1 py-1"><button class="w-6 h-6 flex items-center justify-center rounded bg-red-50 text-red-500 cursor-pointer border-0" @click="removeLine(idx)"><Trash2 class="w-3.5 h-3.5" /></button></td>
+              <td class="border-b border-border px-1 py-1"><button class="w-6 h-6 flex items-center justify-center rounded bg-danger-bg text-danger cursor-pointer border-0" @click="removeLine(idx)"><Trash2 class="w-3.5 h-3.5" /></button></td>
             </tr>
             <tr v-if="form.lines.length === 0">
-              <td colspan="6" class="text-center py-5 text-muted-foreground italic text-[12px]">Aucune ligne — cliquez "Ajouter" pour commencer</td>
+              <td colspan="6" class="text-center py-5 text-muted-foreground italic text-xs">Aucune ligne — cliquez "Ajouter" pour commencer</td>
             </tr>
           </tbody>
         </table>
-        <div class="mt-3 bg-background border border-border rounded-lg px-4 py-3 flex flex-col gap-1.5 text-[13px]">
+        <div class="mt-3 bg-background border border-border rounded px-4 py-3 flex flex-col gap-1.5 text-sm">
           <div class="flex justify-between"><span class="text-muted-foreground">Nombre de lignes</span><span class="font-medium">{{ form.lines.length }}</span></div>
           <div class="flex justify-between"><span class="text-muted-foreground">Lignes avec justificatif</span><span class="font-medium">{{ form.lines.filter(l => l.receipt).length }} / {{ form.lines.length }}</span></div>
           <div class="flex justify-between border-t border-border pt-2 mt-1"><span class="text-muted-foreground">Total</span><span class="font-bold text-primary text-[15px]">{{ fmt(totalAmount) }} MGA</span></div>
         </div>
         <div class="pt-4">
-          <button class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium border border-border rounded text-foreground hover:bg-background transition cursor-pointer" @click="saveDraft">
+          <button class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium border border-border rounded text-foreground hover:bg-accent transition cursor-pointer" @click="saveDraft">
             <Save class="w-4 h-4" /> Enregistrer en brouillon
           </button>
         </div>

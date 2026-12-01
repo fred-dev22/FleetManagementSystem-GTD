@@ -1,10 +1,10 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <div class="flex items-start justify-between mb-5 gap-3 flex-wrap">
           <div>
             <div class="text-xl font-bold text-foreground">Statistiques RH</div>
-            <div class="text-[13px] text-muted-foreground mt-0.5">Vue d'ensemble — {{ currentYear }}</div>
+            <div class="text-sm text-muted-foreground mt-0.5">Vue d'ensemble — {{ currentYear }}</div>
           </div>
           <div class="flex gap-2 items-center">
             <SearchableDropdown
@@ -75,7 +75,7 @@
             <div class="flex flex-col gap-2">
               <div class="flex items-center gap-2" v-for="s in leaveStats" :key="s.label">
                 <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: s.color }"></span>
-                <span class="flex-1 text-[13px] text-foreground">{{ s.label }}</span>
+                <span class="flex-1 text-sm text-foreground">{{ s.label }}</span>
                 <span class="text-sm font-semibold text-foreground">{{ s.count }}</span>
               </div>
             </div>
@@ -99,7 +99,7 @@
             <div class="flex flex-col gap-2">
               <div class="flex items-center gap-2" v-for="m in missionStats" :key="m.label">
                 <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: m.color }"></span>
-                <span class="flex-1 text-[13px] text-foreground">{{ m.label }}</span>
+                <span class="flex-1 text-sm text-foreground">{{ m.label }}</span>
                 <span class="text-sm font-semibold text-foreground">{{ m.count }}</span>
               </div>
             </div>
@@ -108,15 +108,15 @@
             <div :class="cardTitle">Montants engagés</div>
             <div class="flex flex-col gap-2.5">
               <div class="flex justify-between py-1.5 border-b border-border">
-                <span class="text-[13px] text-muted-foreground">Total approuvé</span>
-                <span class="text-[13px] font-semibold text-foreground">{{ fmt(missionAmounts.approved) }} MGA</span>
+                <span class="text-sm text-muted-foreground">Total approuvé</span>
+                <span class="text-sm font-semibold text-foreground">{{ fmt(missionAmounts.approved) }} MGA</span>
               </div>
               <div class="flex justify-between py-1.5 border-b border-border">
-                <span class="text-[13px] text-muted-foreground">En attente</span>
-                <span class="text-[13px] font-semibold text-foreground">{{ fmt(missionAmounts.pending) }} MGA</span>
+                <span class="text-sm text-muted-foreground">En attente</span>
+                <span class="text-sm font-semibold text-foreground">{{ fmt(missionAmounts.pending) }} MGA</span>
               </div>
               <div class="flex justify-between pt-2.5 mt-1 border-t border-border">
-                <span class="text-[13px] text-muted-foreground">Total global</span>
+                <span class="text-sm text-muted-foreground">Total global</span>
                 <span class="text-[15px] font-semibold text-primary">{{ fmt(missionAmounts.total) }} MGA</span>
               </div>
             </div>
@@ -147,11 +147,11 @@ const kpiCard = 'bg-card border border-border rounded-[10px] p-4 flex items-cent
 const kpiIcon = 'w-11 h-11 rounded-[10px] flex items-center justify-center shrink-0'
 const kpiVal = 'text-2xl font-bold text-foreground leading-none'
 const kpiLabel = 'text-xs text-muted-foreground mt-0.5'
-const kpiSub = 'text-[11px] text-muted-foreground mt-[3px]'
+const kpiSub = 'text-xs text-muted-foreground mt-[3px]'
 const sectionTitle = 'text-sm font-bold text-foreground flex items-center gap-2 mt-5 mb-3'
 const twoCol = 'grid grid-cols-2 gap-3.5 mb-2 max-md:grid-cols-1'
 const card = 'bg-card border border-border rounded-[10px] p-4'
-const cardTitle = 'text-[13px] font-semibold text-foreground mb-3.5'
+const cardTitle = 'text-sm font-semibold text-foreground mb-3.5'
 
 const selectedYear = ref(2026)
 const currentYear  = computed(() => selectedYear.value)

@@ -1,10 +1,10 @@
 <template>
-  <div class="px-7 py-6 max-w-[1400px] mx-auto w-full">
+  <div class="px-2 py-4 max-w-[1400px] mx-auto w-full">
 
         <div class="flex items-center justify-between mb-3.5">
           <div>
             <div class="text-lg font-semibold">{{ t('dashboard.welcome') }}</div>
-            <div class="text-[13px] text-muted-foreground mt-px">{{ t('dashboard.greeting') }} {{ auth.user?.name }} — {{ today }}</div>
+            <div class="text-sm text-muted-foreground mt-px">{{ t('dashboard.greeting') }} {{ auth.user?.name }} — {{ today }}</div>
           </div>
         </div>
 
@@ -39,10 +39,10 @@
         <!-- Structure organisationnelle -->
         <router-link
           :to="{ name: 'hr-entities' }"
-          class="flex items-center justify-between bg-card border border-border rounded-lg px-4 py-3.5 mb-3 no-underline text-foreground cursor-pointer transition-shadow hover:shadow-[0_2px_12px_rgba(0,0,0,0.08)] hover:border-primary/20"
+          class="flex items-center justify-between bg-card border border-border rounded px-4 py-3.5 mb-3 no-underline text-foreground cursor-pointer transition-shadow hover:shadow-[0_2px_12px_rgba(0,0,0,0.08)] hover:border-primary/20"
         >
           <div class="flex items-center gap-3">
-            <div class="w-[38px] h-[38px] rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <div class="w-[38px] h-[38px] rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
               <Network class="w-5 h-5" />
             </div>
             <div>
@@ -54,7 +54,7 @@
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <span v-if="entityStore.pendingEntities.length > 0" class="bg-danger-bg text-danger text-[11px] font-semibold px-2.5 py-[3px] rounded-full">
+            <span v-if="entityStore.pendingEntities.length > 0" class="bg-danger-bg text-danger text-xs font-semibold px-2.5 py-[3px] rounded-full">
               {{ entityStore.pendingEntities.length }} en attente
             </span>
             <ChevronRight class="w-4 h-4 text-muted-foreground" />
@@ -67,7 +67,7 @@
             <div :class="cardTitle">
               <CalendarClock class="w-4 h-4 text-primary" />
               {{ t('absence.pending_title') }}
-              <span class="bg-primary text-primary-foreground text-[11px] font-semibold px-[7px] py-px rounded-full">{{ pending.length }}</span>
+              <span class="bg-primary text-primary-foreground text-xs font-semibold px-[7px] py-px rounded-full">{{ pending.length }}</span>
             </div>
             <router-link :to="{ name: 'hr-absences' }" class="text-xs text-info no-underline cursor-pointer">{{ t('absence.see_all') }}</router-link>
           </div>
@@ -80,7 +80,7 @@
             </div>
           </div>
           <div v-for="r in activeRequests" :key="r.id" class="flex items-center gap-2.5 py-2 border-b border-border last:border-b-0">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0" :style="{ background: r.avatarColor, color: r.avatarTextColor }">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0" :style="{ background: r.avatarColor, color: r.avatarTextColor }">
               {{ r.employeeInitials }}
             </div>
             <div class="flex-1">
@@ -144,10 +144,10 @@
               </table>
               <!-- Pagination soldes -->
               <div class="flex items-center gap-3 px-2.5 py-2 border-t border-border text-xs text-muted-foreground">
-                <span class="flex-1 whitespace-nowrap text-[11px]">{{ t('absence.employees_total', { count: employeeBalances.length }) }}</span>
-                <div class="flex items-center gap-1.5 text-[11px] whitespace-nowrap">
+                <span class="flex-1 whitespace-nowrap text-xs">{{ t('absence.employees_total', { count: employeeBalances.length }) }}</span>
+                <div class="flex items-center gap-1.5 text-xs whitespace-nowrap">
                   {{ t('absence.per_page') }}
-                  <select v-model.number="balPageSize" class="h-6 px-1.5 border border-border rounded text-[11px] text-foreground bg-card outline-none cursor-pointer focus:border-primary">
+                  <select v-model.number="balPageSize" class="h-6 px-1.5 border border-border rounded text-xs text-foreground bg-card outline-none cursor-pointer focus:border-primary">
                     <option :value="5">5</option>
                     <option :value="10">10</option>
                     <option :value="25">25</option>
@@ -183,7 +183,7 @@
               <div
                 v-for="(day, i) in calDays"
                 :key="i"
-                class="text-xs text-center py-[5px] px-0.5 rounded cursor-pointer text-foreground relative hover:bg-background"
+                class="text-xs text-center py-[5px] px-0.5 rounded cursor-pointer text-foreground relative hover:bg-accent"
                 :class="dayClass(day)"
                 @mouseenter="day.dateStr ? showTooltip($event, day.dateStr) : undefined"
                 @mouseleave="hideTooltip"
@@ -204,7 +204,7 @@
 
   <!-- Tooltip calendrier -->
   <Teleport to="body">
-    <div v-if="tooltip.visible" class="bg-card border border-border rounded-md px-2.5 py-2 text-[11px] text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] min-w-40 max-w-[240px]" :style="tooltipStyle">
+    <div v-if="tooltip.visible" class="bg-card border border-border rounded px-2.5 py-2 text-xs text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.12)] min-w-40 max-w-[240px]" :style="tooltipStyle">
       <div v-for="(line, idx) in tooltip.lines" :key="idx" class="flex items-center gap-1.5 py-0.5 whitespace-nowrap overflow-hidden text-ellipsis">
         <span v-if="line.color" class="w-[7px] h-[7px] rounded-full shrink-0" :style="{ background: line.color }"></span>
         {{ line.text }}
@@ -260,23 +260,23 @@ const entityStore = useEntityStore()
 const { t, locale } = useI18n()
 
 // ── Classes du design system ─────────────────────────────────
-const btnPrimary = 'px-4 py-[7px] rounded-md text-[13px] font-medium cursor-pointer flex items-center gap-1.5 bg-primary text-primary-foreground transition-colors hover:bg-primary/90'
-const btnOutline = 'px-4 py-[7px] rounded-md text-[13px] font-medium cursor-pointer flex items-center gap-1.5 bg-card text-foreground border border-border transition-colors hover:bg-background'
-const kpiCard = 'bg-card border border-border rounded-lg px-3.5 py-3'
-const kpiAccent = 'w-8 h-8 rounded-md flex items-center justify-center mb-2'
-const kpiLabel = 'text-[13px] text-muted-foreground mb-1'
+const btnPrimary = 'px-4 py-[7px] rounded text-sm font-medium cursor-pointer flex items-center gap-1.5 bg-primary text-primary-foreground transition-colors hover:bg-primary/90'
+const btnOutline = 'px-4 py-[7px] rounded text-sm font-medium cursor-pointer flex items-center gap-1.5 bg-card text-foreground border border-border transition-colors hover:bg-accent'
+const kpiCard = 'bg-card border border-border rounded px-3.5 py-3'
+const kpiAccent = 'w-8 h-8 rounded flex items-center justify-center mb-2'
+const kpiLabel = 'text-sm text-muted-foreground mb-1'
 const kpiValue = 'text-[28px] font-semibold leading-none'
 const kpiSub = 'text-xs text-muted-foreground mt-[3px]'
-const card = 'bg-card border border-border rounded-lg p-3.5'
+const card = 'bg-card border border-border rounded p-3.5'
 const cardHeader = 'flex items-center justify-between mb-3'
 const cardTitle = 'flex items-center gap-1.5 text-sm font-semibold text-foreground'
-const tabClass = 'px-3.5 py-2 text-[13px] text-muted-foreground cursor-pointer border-b-2 border-transparent'
+const tabClass = 'px-3.5 py-2 text-sm text-muted-foreground cursor-pointer border-b-2 border-transparent'
 const tabActive = '!text-primary !border-primary font-medium'
 const balTh = 'px-2.5 py-2 text-left text-xs font-semibold text-foreground bg-primary/10 border-b border-primary/20 whitespace-nowrap cursor-pointer select-none hover:bg-primary/15'
 const balTd = 'px-2.5 py-2 border-b border-border'
-const pagBtn = 'min-w-[26px] h-[26px] px-1.5 rounded text-[11px] font-medium cursor-pointer border border-border bg-card text-foreground flex items-center justify-center transition-colors hover:bg-background disabled:opacity-35 disabled:cursor-not-allowed'
+const pagBtn = 'min-w-[26px] h-[26px] px-1.5 rounded text-xs font-medium cursor-pointer border border-border bg-card text-foreground flex items-center justify-center transition-colors hover:bg-accent disabled:opacity-35 disabled:cursor-not-allowed'
 const pagBtnActive = '!bg-primary !text-primary-foreground !border-primary'
-const calNavBtn = 'border border-border rounded w-[22px] h-[22px] flex items-center justify-center cursor-pointer text-muted-foreground transition-colors hover:bg-background hover:text-foreground'
+const calNavBtn = 'border border-border rounded w-[22px] h-[22px] flex items-center justify-center cursor-pointer text-muted-foreground transition-colors hover:bg-accent hover:text-foreground'
 const legClass = 'flex items-center gap-1.5 text-xs text-muted-foreground'
 
 const balCols = [

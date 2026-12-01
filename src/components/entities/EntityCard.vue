@@ -73,7 +73,7 @@ function save() {
 }
 
 const pageTitle = computed(() => (current.value ? `${current.value.code} · ${current.value.name}` : ''))
-const readBox = 'text-[13px] text-foreground bg-background border border-border rounded-md px-2.5 h-[38px] flex items-center'
+const readBox = 'text-sm text-foreground bg-background border border-border rounded px-2.5 h-[38px] flex items-center'
 </script>
 
 <template>
@@ -123,7 +123,7 @@ const readBox = 'text-[13px] text-foreground bg-background border border-border 
           <div :class="cls.field">
             <label :class="cls.fieldLabel">Type</label>
             <select v-if="isEditMode" v-model="form.type" :class="cls.fieldSelect"><option value="direction">Direction</option><option value="department">Département</option><option value="service">Service</option></select>
-            <div v-else :class="readBox"><span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="TYPE_BADGE[current.type]">{{ TYPE_LABELS[current.type] }}</span></div>
+            <div v-else :class="readBox"><span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="TYPE_BADGE[current.type]">{{ TYPE_LABELS[current.type] }}</span></div>
           </div>
           <div :class="cls.field">
             <label :class="cls.fieldLabel">Entité parente</label>
@@ -172,10 +172,10 @@ const readBox = 'text-[13px] text-foreground bg-background border border-border 
         <!-- Pools de validation -->
         <FormSection title="Pools de validation">
         <div v-if="sortedPools.length" class="flex flex-col gap-2.5">
-          <div v-for="pool in sortedPools" :key="pool.level" class="flex items-center gap-2.5 px-2.5 py-2 bg-background rounded-md">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0" :style="{ background: pool.validatorColor }">{{ pool.validatorInitials }}</div>
-            <div class="flex-1"><div class="text-[13px] font-medium">{{ pool.validatorName }}</div><div class="text-[11px] text-muted-foreground">Validateur N+{{ pool.level }}</div></div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">N+{{ pool.level }}</span>
+          <div v-for="pool in sortedPools" :key="pool.level" class="flex items-center gap-2.5 px-2.5 py-2 bg-background rounded">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" :style="{ background: pool.validatorColor }">{{ pool.validatorInitials }}</div>
+            <div class="flex-1"><div class="text-sm font-medium">{{ pool.validatorName }}</div><div class="text-xs text-muted-foreground">Validateur N+{{ pool.level }}</div></div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">N+{{ pool.level }}</span>
           </div>
         </div>
         <div v-else class="text-xs text-muted-foreground italic">Aucun validateur configuré</div>
@@ -184,9 +184,9 @@ const readBox = 'text-[13px] text-foreground bg-background border border-border 
         <!-- Sous-entités -->
         <FormSection v-if="children.length" :title="`Sous-entités (${children.length})`">
           <div class="flex flex-col gap-1.5">
-            <div v-for="child in children" :key="child.id" class="flex items-center gap-2 px-2.5 py-2 bg-background rounded-md text-[13px]">
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" :class="TYPE_BADGE[child.type]">{{ TYPE_LABELS[child.type] }}</span>
-              <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary">{{ child.code }}</span>
+            <div v-for="child in children" :key="child.id" class="flex items-center gap-2 px-2.5 py-2 bg-background rounded text-sm">
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="TYPE_BADGE[child.type]">{{ TYPE_LABELS[child.type] }}</span>
+              <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary">{{ child.code }}</span>
               <span>{{ child.name }}</span>
             </div>
           </div>

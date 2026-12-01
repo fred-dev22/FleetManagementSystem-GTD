@@ -27,13 +27,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@
     </template>
 
     <template #cell-code="{ item }">
-      <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">
+      <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em] font-mono">
         {{ item.code }}
       </span>
     </template>
@@ -64,12 +64,12 @@
         @click="openCard(item.id)">
         {{ item.libelle }}
       </button>
-      <div v-if="item.clientNom" class="text-[11px] text-muted-foreground">{{ item.clientNom }}</div>
+      <div v-if="item.clientNom" class="text-xs text-muted-foreground">{{ item.clientNom }}</div>
     </template>
 
     <template #cell-sites="{ item }">
       <span class="text-xs font-semibold">{{ item.etapes.length }}</span>
-      <div class="text-[11px] text-muted-foreground">
+      <div class="text-xs text-muted-foreground">
         {{ compter(item, 'livraison') }} livraison(s)
       </div>
     </template>
@@ -85,21 +85,21 @@
 
     <template #cell-distance="{ item }">
       <span class="text-xs">{{ item.distanceEstimeeKm }} km</span>
-      <div class="text-[11px] text-muted-foreground">{{ fmtDuree(item.dureeEstimeeMin) }}</div>
+      <div class="text-xs text-muted-foreground">{{ fmtDuree(item.dureeEstimeeMin) }}</div>
     </template>
 
     <template #cell-statut="{ item }">
       <span class="text-xs font-medium px-2 py-0.5 rounded-full"
-        :class="item.statut === 'actif' ? 'bg-success-bg text-success' : 'bg-gray-100 text-gray-400'">
+        :class="item.statut === 'actif' ? 'bg-success-bg text-success' : 'bg-muted text-muted-foreground'">
         {{ item.statut === 'actif' ? 'Actif' : 'Archivé' }}
       </span>
-      <div v-if="item.recurrent" class="text-[11px] text-muted-foreground">réutilisable</div>
+      <div v-if="item.recurrent" class="text-xs text-muted-foreground">réutilisable</div>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary font-mono">
+          <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary font-mono">
             {{ item.code }}
           </span>
           <div class="font-medium text-foreground mt-1.5">{{ item.libelle }}</div>
@@ -107,20 +107,20 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Sites</div>{{ item.etapes.length }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Distance</div>{{ item.distanceEstimeeKm }} km</div>
-          <div><div class="text-muted-foreground text-[11px]">Durée</div>{{ fmtDuree(item.dureeEstimeeMin) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Livraisons</div>{{ compter(item, 'livraison') }}</div>
+          <div><div class="text-muted-foreground text-xs">Sites</div>{{ item.etapes.length }}</div>
+          <div><div class="text-muted-foreground text-xs">Distance</div>{{ item.distanceEstimeeKm }} km</div>
+          <div><div class="text-muted-foreground text-xs">Durée</div>{{ fmtDuree(item.dureeEstimeeMin) }}</div>
+          <div><div class="text-muted-foreground text-xs">Livraisons</div>{{ compter(item, 'livraison') }}</div>
         </div>
 
         <div>
-          <div class="text-muted-foreground text-[11px] mb-1.5">Séquence</div>
+          <div class="text-muted-foreground text-xs mb-1.5">Séquence</div>
           <ol class="relative pl-4 border-l-2 border-border flex flex-col gap-1.5">
             <li v-for="e in item.etapes" :key="e.id" class="relative">
               <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full border-2 border-card"
                 :style="{ backgroundColor: COULEUR_ROLE[e.role] }" />
-              <p class="text-[11px] font-medium text-foreground leading-tight">{{ e.siteNom }}</p>
-              <p class="text-[10px] text-muted-foreground">{{ LIB_ROLE_ETAPE[e.role] }}</p>
+              <p class="text-xs font-medium text-foreground leading-tight">{{ e.siteNom }}</p>
+              <p class="text-xs text-muted-foreground">{{ LIB_ROLE_ETAPE[e.role] }}</p>
             </li>
           </ol>
         </div>

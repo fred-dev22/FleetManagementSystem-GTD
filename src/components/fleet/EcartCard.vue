@@ -25,11 +25,11 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- Le système mesure un écart, il ne présume aucune intention -->
         <div v-if="item.nature === 'a_qualifier'"
-          class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-5">
+          class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-5">
           <Info class="w-4 h-4 shrink-0 mt-px" />
           <p class="text-xs leading-relaxed">
             Statut <strong>« à qualifier »</strong>. Seule une qualification en <strong>déviation non justifiée</strong> alimente le score du conducteur.
@@ -41,7 +41,7 @@
           title="Identification"
           :recaps="[item.id, LIB_TYPE_ECART[item.type], item.voyageRef]"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Type d’écart</label>
               <span class="text-sm font-medium text-foreground">{{ LIB_TYPE_ECART[item.type] }}</span>
@@ -78,7 +78,7 @@
             <div class="col-span-2 flex flex-col gap-1 max-sm:col-span-1">
               <label :class="F.fieldLabel">Lieu</label>
               <span class="text-sm text-foreground">{{ item.lieu ?? '-' }}</span>
-              <span class="text-[11px] text-muted-foreground font-mono">
+              <span class="text-xs text-muted-foreground font-mono">
                 {{ item.lat.toFixed(4) }}, {{ item.lng.toFixed(4) }}
               </span>
             </div>
@@ -106,7 +106,7 @@
               <p class="text-lg font-bold" :class="m.cls">{{ m.value }}</p>
             </div>
           </div>
-          <p v-if="typeConfig" class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p v-if="typeConfig" class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Règle appliquée : <strong>{{ typeConfig.libelle }}</strong>
             <span v-if="typeConfig.seuilValeur != null">
               - seuil de {{ typeConfig.seuilValeur }} {{ typeConfig.seuilUnite }}</span>.
@@ -120,7 +120,7 @@
             <li v-for="(e, i) in chronologie" :key="i" class="relative">
               <span class="absolute -left-[26px] top-0.5 w-3 h-3 rounded-full border-2 border-card" :class="e.cls" />
               <div class="text-xs font-medium text-foreground">{{ e.titre }}</div>
-              <div class="text-[11px] text-muted-foreground">
+              <div class="text-xs text-muted-foreground">
                 {{ e.heure }}<span v-if="e.detail"> · {{ e.detail }}</span>
               </div>
             </li>
@@ -133,10 +133,10 @@
           :recaps="[item.justificationChauffeur ? 'déposée' : 'en attente']"
         >
           <template v-if="item.justificationChauffeur">
-            <p class="text-sm text-foreground leading-relaxed bg-background rounded-md px-3 py-2.5">
+            <p class="text-sm text-foreground leading-relaxed bg-background rounded px-3 py-2.5">
               {{ item.justificationChauffeur }}
             </p>
-            <p class="text-[11px] text-muted-foreground mt-1.5">
+            <p class="text-xs text-muted-foreground mt-1.5">
               Déposée le {{ fmtDateTime(item.justifieLe) }}
             </p>
           </template>
@@ -161,12 +161,12 @@
           <template v-if="item.nature === 'a_qualifier'">
             <div class="flex flex-col gap-1.5 mb-3">
               <label v-for="opt in OPTIONS_NATURE" :key="opt.value"
-                class="flex items-start gap-2 rounded-md border px-2.5 py-2 cursor-pointer transition-colors"
-                :class="nature === opt.value ? 'border-primary bg-primary/5' : 'border-border hover:bg-background'">
+                class="flex items-start gap-2 rounded border px-2.5 py-2 cursor-pointer transition-colors"
+                :class="nature === opt.value ? 'border-primary bg-primary/5' : 'border-border hover:bg-accent'">
                 <input type="radio" :value="opt.value" v-model="nature" class="accent-primary mt-0.5" />
                 <span>
                   <span class="text-xs font-medium text-foreground block">{{ opt.label }}</span>
-                  <span class="text-[11px] text-muted-foreground">{{ opt.aide }}</span>
+                  <span class="text-xs text-muted-foreground">{{ opt.aide }}</span>
                 </span>
               </label>
             </div>
@@ -194,7 +194,7 @@
           </template>
 
           <template v-else>
-            <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+            <div class="fiche-grid">
               <div class="flex flex-col gap-1">
                 <label :class="F.fieldLabel">Nature retenue</label>
                 <span :class="LIB_NATURE[item.nature].cls" class="text-xs font-medium px-2 py-0.5 rounded-full w-fit">
@@ -205,7 +205,7 @@
                 <label :class="F.fieldLabel">Suite donnée</label>
                 <span class="text-sm text-foreground">
                   {{ item.decision ? LIB_DECISION[item.decision] : '-' }}
-                  <span v-if="item.refCodis" class="font-mono text-[11px]"> · {{ item.refCodis }}</span>
+                  <span v-if="item.refCodis" class="font-mono text-xs"> · {{ item.refCodis }}</span>
                 </span>
               </div>
               <div class="col-span-2 flex flex-col gap-1 max-sm:col-span-1">

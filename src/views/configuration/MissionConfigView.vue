@@ -1,16 +1,16 @@
 <template>
-  <div class="px-7 py-6 flex flex-col gap-4">
+  <div class="px-2 py-4 flex flex-col gap-4">
 
         <!-- En-tête -->
         <div class="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 class="text-xl font-bold text-foreground">Configuration des missions</h1>
-            <p class="text-[13px] text-muted-foreground mt-0.5">Définissez les types de frais et leurs règles par catégorie d'employé</p>
+            <p class="text-sm text-muted-foreground mt-0.5">Définissez les types de frais et leurs règles par catégorie d'employé</p>
           </div>
         </div>
 
         <!-- Banner avertissement -->
-        <!-- <div class="flex items-start gap-2.5 bg-warning-bg border-l-4 border-warning rounded-md px-4 py-3 text-[13px] text-foreground leading-relaxed">
+        <!-- <div class="flex items-start gap-2.5 bg-warning-bg border-l-4 border-warning rounded px-4 py-3 text-sm text-foreground leading-relaxed">
           <TriangleAlert class="w-4 h-4 text-warning shrink-0 mt-px" />
           <span>
             Les catégories et montants affichés sont <strong>provisoires</strong>.
@@ -19,7 +19,7 @@
         </div> -->
 
         <!-- Toast -->
-        <div v-if="showToast" class="fixed bottom-6 right-6 bg-success text-white px-5 py-3 rounded-lg text-[13px] font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)]">
+        <div v-if="showToast" class="fixed bottom-6 right-6 bg-success text-white px-5 py-3 rounded text-sm font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)]">
           <Check class="w-4 h-4" />
           {{ toastMsg }}
         </div>
@@ -29,7 +29,7 @@
           <div class="flex items-start justify-between px-5 pt-4 gap-3">
             <div>
               <h2 class="text-[15px] font-semibold text-foreground">Catégories d'employés</h2>
-              <!-- <p class="text-[11px] text-warning mt-0.5">⚠️ À valider avec la direction — les catégories sont provisoires</p> -->
+              <!-- <p class="text-xs text-warning mt-0.5">⚠️ À valider avec la direction — les catégories sont provisoires</p> -->
             </div>
             <div class="flex gap-2 items-center">
               <button :class="[L.btnOutline, '!px-3 !py-1.5 !text-xs']" @click="showCatImport = true">
@@ -85,7 +85,7 @@
           </div>
 
           <div class="overflow-x-auto pb-1">
-            <table class="w-full border-collapse text-[13px] min-w-[700px]">
+            <table class="w-full border-collapse text-sm min-w-[700px]">
               <thead>
                 <tr>
                   <th :class="thUpper">Type de frais</th>
@@ -95,11 +95,11 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="ft in store.feeTypes" :key="ft.id" class="hover:bg-background">
+                <tr v-for="ft in store.feeTypes" :key="ft.id" class="hover:bg-accent">
                   <td :class="tdCell">
                     <div class="flex flex-col gap-0.5">
                       <span class="font-medium text-foreground">{{ ft.name }}</span>
-                      <span class="text-[11px] text-muted-foreground">{{ unitLabel(ft.unit) }}</span>
+                      <span class="text-xs text-muted-foreground">{{ unitLabel(ft.unit) }}</span>
                     </div>
                   </td>
                   <td v-for="cat in store.categories" :key="cat.id" :class="tdCell">
@@ -108,7 +108,7 @@
                         <input
                           type="number"
                           min="0"
-                          class="w-[90px] h-7 px-1.5 border border-primary rounded text-[13px] bg-card outline-none"
+                          class="w-[90px] h-7 px-1.5 border border-primary rounded text-sm bg-card outline-none"
                           :value="getAmount(ft.id, cat.id)"
                           @change="onAmountChange(ft.id, cat.id, $event)"
                           @blur="editing = null"
@@ -118,14 +118,14 @@
                       <template v-else>
                         <span
                           v-if="getAmount(ft.id, cat.id) === 0"
-                          class="text-[11px] font-semibold bg-info-bg text-info rounded px-[7px] py-0.5 cursor-pointer whitespace-nowrap hover:opacity-75"
+                          class="text-xs font-semibold bg-info-bg text-info rounded px-[7px] py-0.5 cursor-pointer whitespace-nowrap hover:opacity-75"
                           @click="startEdit(ft.id, cat.id)"
                         >Au réel</span>
                         <span
                           v-else
-                          class="text-[13px] font-medium text-foreground cursor-pointer whitespace-nowrap hover:text-primary"
+                          class="text-sm font-medium text-foreground cursor-pointer whitespace-nowrap hover:text-primary"
                           @click="startEdit(ft.id, cat.id)"
-                        >{{ fmt(getAmount(ft.id, cat.id)) }}<span class="text-[10px] text-muted-foreground ml-0.5">MGA/j</span></span>
+                        >{{ fmt(getAmount(ft.id, cat.id)) }}<span class="text-xs text-muted-foreground ml-0.5">MGA/j</span></span>
                       </template>
                     </div>
                   </td>
@@ -150,7 +150,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-[11px] text-muted-foreground px-4 pt-2 pb-3">Cliquez sur un montant pour le modifier. "Au réel" signifie remboursement sur justificatif.</p>
+          <p class="text-xs text-muted-foreground px-4 pt-2 pb-3">Cliquez sur un montant pour le modifier. "Au réel" signifie remboursement sur justificatif.</p>
         </div>
 
   </div>
@@ -227,9 +227,9 @@ const auth  = useAuthStore()
 const store = useMissionConfigStore()
 
 // ── Classes du design system ─────────────────────────────────
-const thUpper = 'px-3 py-2.5 text-left text-[11px] font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border whitespace-nowrap'
+const thUpper = 'px-3 py-2.5 text-left text-xs font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border whitespace-nowrap'
 const tdCell = 'px-3 py-2.5 border-b border-border'
-const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded-md bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
+const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
 
 const showToast = ref(false)
 const toastMsg  = ref('')

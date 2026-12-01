@@ -13,10 +13,10 @@
     <!-- Indicateurs, mêmes tuiles que les autres pages -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
       <div v-for="k in kpis" :key="k.label"
-        class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+        class="bg-card rounded border border-border px-4 py-3">
         <p class="text-xl font-bold leading-none" :class="k.cls">{{ k.value }}</p>
-        <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
-        <p v-if="k.note" class="text-[11px] text-muted-foreground mt-0.5">{{ k.note }}</p>
+        <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+        <p v-if="k.note" class="text-xs text-muted-foreground mt-0.5">{{ k.note }}</p>
       </div>
     </div>
 
@@ -29,7 +29,7 @@
         <h2 :class="L.cardTitle"><Gauge class="w-4 h-4 text-primary" /> Taux d’occupation</h2>
         <span class="flex items-center gap-2">
           <MentionSimulation groupe="capacite" texte="capacité simulée" />
-          <span class="text-[11px] text-muted-foreground">
+          <span class="text-xs text-muted-foreground">
             {{ cap.postes }} poste(s) × {{ cap.heuresParJour }} h ×
             {{ cap.joursOuvresParSemaine }} j = {{ store.capaciteHeuresParSemaine }} h par semaine
           </span>
@@ -46,12 +46,12 @@
       </div>
 
       <!-- Au-delà de 100 %, la barre sature et le dépassement est écrit -->
-      <div class="h-2.5 rounded-full bg-gray-100 overflow-hidden">
+      <div class="h-2.5 rounded-full bg-muted overflow-hidden">
         <div class="h-full rounded-full transition-all" :class="clsBarreOccupation"
           :style="{ width: Math.min(100, store.tauxOccupationSemaine ?? 0) + '%' }" />
       </div>
 
-      <p class="text-[11px] mt-2.5 leading-relaxed"
+      <p class="text-xs mt-2.5 leading-relaxed"
         :class="(store.tauxOccupationSemaine ?? 0) > 100 ? 'text-danger' : 'text-muted-foreground'">
         <template v-if="(store.tauxOccupationSemaine ?? 0) > 100">
           L’atelier est saturé : {{ store.joursPourAbsorberCharge }} jour(s) ouvré(s) sont
@@ -65,11 +65,11 @@
       </p>
     </div>
 
-    <div v-else class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3.5">
+    <div v-else class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3.5">
       <FileQuestion class="w-4 h-4 shrink-0 mt-px" />
       <div>
         <p class="text-xs font-medium">Taux d’occupation non calculé</p>
-        <p class="text-[11px] leading-relaxed mt-0.5">
+        <p class="text-xs leading-relaxed mt-0.5">
           La charge est connue - {{ store.chargeTotaleH }} h estimées - mais pas la capacité.
           Renseignez le nombre de postes de travail du garage et ses heures d’ouverture dans
           <RouterLink :to="{ name: 'maintenance-parametres' }" class="underline font-medium">
@@ -85,7 +85,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><Users class="w-4 h-4 text-primary" /> Charge par mécanicien</h2>
-          <span class="text-[11px] text-muted-foreground">triée par priorité</span>
+          <span class="text-xs text-muted-foreground">triée par priorité</span>
         </div>
 
         <div v-if="!store.chargeParMecanicien.length" class="text-xs text-muted-foreground py-3">
@@ -94,39 +94,39 @@
 
         <div v-else class="flex flex-col gap-3">
           <div v-for="m in store.chargeParMecanicien" :key="m.mecanicien"
-            class="border border-border rounded-lg px-3 py-2.5">
+            class="border border-border rounded px-3 py-2.5">
             <div class="flex items-baseline justify-between mb-2">
               <span class="text-xs font-semibold text-foreground">{{ m.mecanicien }}</span>
-              <span class="text-[11px] text-muted-foreground">
+              <span class="text-xs text-muted-foreground">
                 {{ m.interventions.length }} intervention(s) · {{ m.heuresEstimees }} h estimées
               </span>
             </div>
 
-            <div v-if="!m.interventions.length" class="text-[11px] text-muted-foreground">
+            <div v-if="!m.interventions.length" class="text-xs text-muted-foreground">
               Aucune intervention en cours.
             </div>
 
             <div v-for="o in m.interventions" :key="o.id"
               class="flex items-center gap-2 py-1.5 border-t border-border/60">
-              <span class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 text-white"
+              <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-white"
                 :class="CLS_PRIORITE[store.prioriteDe(o)]">
                 {{ store.prioriteDe(o) }}
               </span>
               <div class="min-w-0 flex-1">
-                <p class="text-[11px] font-medium text-foreground truncate">
+                <p class="text-xs font-medium text-foreground truncate">
                   {{ o.reference }} - {{ o.vehiculePlaque }}
                 </p>
-                <p class="text-[10px] text-muted-foreground">
+                <p class="text-xs text-muted-foreground">
                   {{ o.sousSysteme ? LIB_SOUS_SYSTEME[o.sousSysteme] : 'diagnostic à établir' }}
                   <span v-if="o.planifieeLe"> · programmée le {{ fmtDate(o.planifieeLe) }}</span>
                 </p>
               </div>
               <span v-if="store.competenceDe(o)"
-                class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0"
+                class="text-xs font-medium px-2.5 py-0.5 rounded-full shrink-0"
                 :class="CLS_COMPETENCE[store.competenceDe(o)!]">
                 {{ LIB_COMPETENCE[store.competenceDe(o)!] }}
               </span>
-              <span class="text-[11px] text-muted-foreground shrink-0">
+              <span class="text-xs text-muted-foreground shrink-0">
                 {{ o.dureeEstimeeH ? o.dureeEstimeeH + ' h' : '-' }}
               </span>
             </div>
@@ -138,7 +138,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><Wrench class="w-4 h-4 text-primary" /> Compétences requises</h2>
-          <span class="text-[11px] text-muted-foreground">déduites du diagnostic</span>
+          <span class="text-xs text-muted-foreground">déduites du diagnostic</span>
         </div>
 
         <table :class="L.table">
@@ -150,7 +150,7 @@
           <tbody>
             <tr v-for="c in chargeParCompetence" :key="c.competence" :class="L.rowHover">
               <td :class="L.td">
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="CLS_COMPETENCE[c.competence]">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_COMPETENCE[c.competence]">
                   {{ LIB_COMPETENCE[c.competence] }}
                 </span>
               </td>
@@ -166,7 +166,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><AlertTriangle class="w-4 h-4 text-primary" /> Non affectées</h2>
-          <span class="text-[11px]" :class="store.nonAffectees.length ? 'text-warning' : 'text-success'">
+          <span class="text-xs" :class="store.nonAffectees.length ? 'text-warning' : 'text-success'">
             {{ store.nonAffectees.length }} en attente
           </span>
         </div>
@@ -187,16 +187,16 @@
               <td :class="L.td"><span class="font-mono text-xs">{{ o.reference }}</span></td>
               <td :class="L.td"><span class="font-mono text-xs">{{ o.vehiculePlaque }}</span></td>
               <td :class="L.td">
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="LIB_GRAVITE_OT[o.gravite].cls">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="LIB_GRAVITE_OT[o.gravite].cls">
                   {{ LIB_GRAVITE_OT[o.gravite].label }}
                 </span>
               </td>
               <td :class="L.td">
-                <span v-if="store.competenceDe(o)" class="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                <span v-if="store.competenceDe(o)" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
                   :class="CLS_COMPETENCE[store.competenceDe(o)!]">
                   {{ LIB_COMPETENCE[store.competenceDe(o)!] }}
                 </span>
-                <span v-else class="text-[11px] text-warning">diagnostic requis</span>
+                <span v-else class="text-xs text-warning">diagnostic requis</span>
               </td>
             </tr>
           </tbody>
@@ -321,7 +321,7 @@ const kpis = computed(() => [
     cls: store.nonAffectees.length ? 'text-warning' : 'text-success', note: '' },
   { label: 'Taux d’occupation',
     value: store.tauxOccupationSemaine != null ? store.tauxOccupationSemaine + ' %' : '-',
-    cls: store.tauxOccupationSemaine != null ? clsOccupation.value : 'text-gray-300',
+    cls: store.tauxOccupationSemaine != null ? clsOccupation.value : 'text-muted-foreground',
     note: store.capaciteRenseignee
       ? `sur ${store.capaciteHeuresParSemaine} h ouvrables`
       : 'capacité à renseigner' },

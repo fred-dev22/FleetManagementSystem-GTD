@@ -1,13 +1,13 @@
 <template>
   <div class="flex flex-col min-w-max">
     <!-- ── Carte du nœud ── -->
-    <div class="border border-border rounded-lg bg-card overflow-hidden transition-shadow min-w-[380px] max-w-[560px] hover:shadow-[0_2px_10px_rgba(0,0,0,0.08)]" :style="cardBorder">
+    <div class="border border-border rounded bg-card overflow-hidden transition-shadow min-w-[380px] max-w-[560px] hover:shadow-[0_2px_10px_rgba(0,0,0,0.08)]" :style="cardBorder">
       <div class="flex items-center gap-2 px-3 py-2.5">
 
         <!-- Toggle collapse -->
         <button
           v-if="hasChildren"
-          class="w-[22px] h-[22px] border-0 bg-transparent cursor-pointer text-muted-foreground rounded flex items-center justify-center shrink-0 transition-colors hover:bg-background hover:text-foreground"
+          class="w-[22px] h-[22px] border-0 bg-transparent cursor-pointer text-muted-foreground rounded flex items-center justify-center shrink-0 transition-colors hover:bg-accent hover:text-foreground"
           @click.stop="toggle"
           :title="isCollapsed ? 'Déplier' : 'Replier'"
         >
@@ -17,27 +17,27 @@
         <div v-else class="w-[22px] shrink-0"></div>
 
         <!-- Icône type -->
-        <div class="w-7 h-7 rounded-md flex items-center justify-center shrink-0" :style="typeColor">
+        <div class="w-7 h-7 rounded flex items-center justify-center shrink-0" :style="typeColor">
           <component :is="typeIcon" class="w-3.5 h-3.5" />
         </div>
 
         <!-- Code badge -->
-        <span class="text-[10px] font-bold px-[7px] py-0.5 rounded whitespace-nowrap shrink-0 tracking-[0.04em]" :style="typeColor">{{ entity.code }}</span>
+        <span class="text-xs font-bold px-[7px] py-0.5 rounded whitespace-nowrap shrink-0 tracking-[0.04em]" :style="typeColor">{{ entity.code }}</span>
 
         <!-- Nom + responsable -->
         <div class="flex-1 min-w-0">
-          <div class="text-[13px] font-semibold text-foreground whitespace-nowrap overflow-hidden text-ellipsis">{{ entity.name }}</div>
-          <div class="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5" v-if="entity.responsibleName">
+          <div class="text-sm font-semibold text-foreground whitespace-nowrap overflow-hidden text-ellipsis">{{ entity.name }}</div>
+          <div class="text-xs text-muted-foreground flex items-center gap-1 mt-0.5" v-if="entity.responsibleName">
             <User class="w-[11px] h-[11px]" /> {{ entity.responsibleName }}
           </div>
         </div>
 
         <!-- Méta droite -->
         <div class="flex items-center gap-2 shrink-0">
-          <span class="text-[11px] text-muted-foreground flex items-center gap-[3px]">
+          <span class="text-xs text-muted-foreground flex items-center gap-[3px]">
             <Users class="w-[11px] h-[11px]" /> {{ entity.headcount }}
           </span>
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="statusClass">{{ statusText }}</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap" :class="statusClass">{{ statusText }}</span>
         </div>
 
         <!-- Actions -->
@@ -98,7 +98,7 @@ const navigateToDetail = inject<(id: string) => void>(
   (id: string) => router.push({ name: 'hr-entity-detail', params: { id } })
 )
 
-const actBtn = 'px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer border-0 whitespace-nowrap no-underline inline-flex items-center bg-background text-muted-foreground transition-colors hover:bg-neutral-bg hover:text-foreground'
+const actBtn = 'px-2.5 py-1 rounded text-xs font-medium cursor-pointer border-0 whitespace-nowrap no-underline inline-flex items-center bg-background text-muted-foreground transition-colors hover:bg-neutral-bg hover:text-foreground'
 
 const hasChildren = computed(() => (props.entity.children?.length ?? 0) > 0)
 const isCollapsed = computed(() => collapsedIds.value.includes(props.entity.id))

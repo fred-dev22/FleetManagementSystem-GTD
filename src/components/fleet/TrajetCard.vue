@@ -17,7 +17,7 @@
   >
     <template #title-badges>
       <span class="px-2.5 py-0.5 rounded-full text-xs font-medium"
-        :class="item.statut === 'actif' ? 'bg-success-bg text-success' : 'bg-gray-100 text-gray-400'">
+        :class="item.statut === 'actif' ? 'bg-success-bg text-success' : 'bg-muted text-muted-foreground'">
         {{ item.statut === 'actif' ? 'Actif' : 'Archivé' }}
       </span>
       <span v-if="item.recurrent" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-info-bg text-info">
@@ -26,7 +26,7 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- ═══════════════════════════════════════════════════
              1. IDENTIFICATION
@@ -35,7 +35,7 @@
           title="Identification"
           :recaps="[item.code, item.clientNom ?? 'Tous clients']"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Code</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.code }}</span>
@@ -79,7 +79,7 @@
             :show-legend="false"
           />
 
-          <p class="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-2 leading-relaxed">
             Le camion quitte le premier site et dessert les suivants dans cet ordre.
             Le tracé affiché relie simplement les points : le système ne calcule aucun itinéraire,
             il vérifie que les sites ont été atteints.
@@ -96,12 +96,12 @@
           <table class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">#</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Site</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Rôle</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Depuis l’étape précédente</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Pause</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Volume prévu</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">#</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Site</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Rôle</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Depuis l’étape précédente</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Pause</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Volume prévu</th>
               </tr>
             </thead>
             <tbody>
@@ -109,7 +109,7 @@
                 <td class="py-2 text-xs font-mono">{{ e.ordre }}</td>
                 <td class="py-2 text-xs font-medium">{{ e.siteNom }}</td>
                 <td class="py-2">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="CLS_ROLE[e.role]">
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="CLS_ROLE[e.role]">
                     {{ LIB_ROLE_ETAPE[e.role] }}
                   </span>
                 </td>
@@ -135,10 +135,10 @@
           <table v-else class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Voyage</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Véhicule</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Statut</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Voyage</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Véhicule</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Statut</th>
               </tr>
             </thead>
             <tbody>
@@ -182,12 +182,12 @@ const voyagesStore = useVoyagesStore()
 const item = computed(() => store.getById(props.trajet.id) ?? props.trajet)
 
 const CLS_ROLE: Record<RoleEtape, string> = {
-  depart:     'bg-gray-100 text-gray-600',
+  depart:     'bg-muted text-muted-foreground',
   chargement: 'bg-primary/10 text-primary',
   livraison:  'bg-success-bg text-success',
   controle:   'bg-info-bg text-info',
   repos:      'bg-warning-bg text-warning',
-  arrivee:    'bg-gray-100 text-gray-600',
+  arrivee:    'bg-muted text-muted-foreground',
 }
 
 const COULEUR_ROLE: Record<RoleEtape, string> = {

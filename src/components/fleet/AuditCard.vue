@@ -26,10 +26,10 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <FormSection title="Identification" :recaps="[item.tracteurPlaque, item.auditeur]">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Référence</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.reference }}</span>
@@ -68,20 +68,20 @@
           <table class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Code</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Point de contrôle</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Verdict</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Code</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Point de contrôle</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Verdict</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="p in postes" :key="p.code" class="border-b border-border/60">
-                <td class="py-2 text-[11px] font-mono">{{ p.code }}</td>
+                <td class="py-2 text-xs font-mono">{{ p.code }}</td>
                 <td class="py-2">
                   <span class="text-xs">{{ p.libelle }}</span>
-                  <div v-if="p.observation" class="text-[11px] text-muted-foreground">{{ p.observation }}</div>
+                  <div v-if="p.observation" class="text-xs text-muted-foreground">{{ p.observation }}</div>
                 </td>
                 <td class="py-2">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="LIB_VERDICT[p.verdict].cls">
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="LIB_VERDICT[p.verdict].cls">
                     {{ LIB_VERDICT[p.verdict].label }}
                   </span>
                 </td>
@@ -95,16 +95,16 @@
           title="Rapport archivé"
           :recaps="[item.rapportArchiveLe ? 'archivé' : 'non archivé']"
         >
-          <div v-if="item.rapportArchiveLe" class="flex items-start gap-2.5 bg-success-bg text-success rounded-lg px-3.5 py-2.5">
+          <div v-if="item.rapportArchiveLe" class="flex items-start gap-2.5 bg-success-bg text-success rounded px-3.5 py-2.5">
             <FileCheck class="w-4 h-4 shrink-0 mt-px" />
             <div>
               <p class="text-xs font-medium">Rapport archivé le {{ fmtDate(item.rapportArchiveLe) }}</p>
-              <p class="text-[11px] leading-relaxed mt-0.5">
+              <p class="text-xs leading-relaxed mt-0.5">
                 Consultable indéfiniment, opposable en vetting.
               </p>
             </div>
           </div>
-          <div v-else class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5">
+          <div v-else class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5">
             <AlertTriangle class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               Rapport non archivé : l’audit n’est pas opposable.
@@ -113,7 +113,7 @@
         </FormSection>
 
         <FormSection v-if="!item.conforme" title="Suite à donner" :recaps="['contre-visite']">
-          <div class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5">
+          <div class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5">
             <AlertTriangle class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">
               {{ nonConformes.length }} poste(s) non conforme(s). Une contre-visite est programmée

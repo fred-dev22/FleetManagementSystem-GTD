@@ -36,12 +36,12 @@
       <div class="flex flex-col gap-px">
         <div
           v-for="p in filterPresets" :key="p.value"
-          class="text-[13px] text-foreground px-2 py-1.5 rounded-md cursor-pointer hover:bg-background"
+          class="text-sm text-foreground px-2 py-1.5 rounded cursor-pointer hover:bg-accent"
           :class="{ '!text-primary font-medium bg-primary/10': activePreset === p.value }"
           @click="activePreset = p.value"
         >{{ p.label }}</div>
       </div>
-      <div class="text-[11px] text-muted-foreground font-medium mt-1">{{ t('absence.filters.filter_by') }}</div>
+      <div class="text-xs text-muted-foreground font-medium mt-1">{{ t('absence.filters.filter_by') }}</div>
       <div :class="L.fpField">
         <label :class="L.fpFieldLabel">{{ t('absence.fields.type') }}</label>
         <select v-model="filterType" :class="L.fpSelect">
@@ -77,13 +77,13 @@
       <span class="text-muted-foreground whitespace-nowrap">{{ typeLabel(r.type) }}</span>
     </template>
     <template #cell-dates="{ item: r }">
-      <span class="whitespace-nowrap text-[11px]">{{ r.startDate }} → {{ r.endDate }}</span>
+      <span class="whitespace-nowrap text-xs">{{ r.startDate }} → {{ r.endDate }}</span>
     </template>
     <template #cell-days="{ item: r }">
       <span class="font-medium whitespace-nowrap">{{ r.workingDays }}j</span>
     </template>
     <template #cell-submitted="{ item: r }">
-      <span class="text-muted-foreground whitespace-nowrap text-[11px]">{{ r.submittedAt }}</span>
+      <span class="text-muted-foreground whitespace-nowrap text-xs">{{ r.submittedAt }}</span>
     </template>
     <template #cell-status="{ item: r }">
       <StatusPill :status="r.status" />
@@ -96,21 +96,21 @@
           <UserAvatar :name="r.employeeName" size="md" />
           <div class="min-w-0">
             <div class="text-sm font-semibold text-foreground truncate">{{ r.employeeName }}</div>
-            <div class="text-[11px] text-muted-foreground">{{ typeLabel(r.type) }}</div>
+            <div class="text-xs text-muted-foreground">{{ typeLabel(r.type) }}</div>
           </div>
         </div>
         <div><StatusPill :status="r.status" /></div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Début</div>{{ r.startDate }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Fin</div>{{ r.endDate }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Jours ouvrés</div>{{ r.workingDays }}j</div>
-          <div><div class="text-muted-foreground text-[11px]">Soumis le</div>{{ r.submittedAt }}</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Début</div>{{ r.startDate }}</div>
+          <div><div class="text-muted-foreground text-xs">Fin</div>{{ r.endDate }}</div>
+          <div><div class="text-muted-foreground text-xs">Jours ouvrés</div>{{ r.workingDays }}j</div>
+          <div><div class="text-muted-foreground text-xs">Soumis le</div>{{ r.submittedAt }}</div>
         </div>
-        <div v-if="r.reason" class="text-[12px]">
-          <div class="text-muted-foreground text-[11px]">Motif</div>{{ r.reason }}
+        <div v-if="r.reason" class="text-xs">
+          <div class="text-muted-foreground text-xs">Motif</div>{{ r.reason }}
         </div>
-        <div v-if="r.rejectionReason" class="text-[12px] text-danger">
-          <div class="text-[11px] font-medium">Motif du refus</div>{{ r.rejectionReason }}
+        <div v-if="r.rejectionReason" class="text-xs text-danger">
+          <div class="text-xs font-medium">Motif du refus</div>{{ r.rejectionReason }}
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(r)">Ouvrir la fiche</button>
         <AbsenceWorkflowActions v-if="isActionable(r)" :leave="r" />
@@ -120,7 +120,7 @@
     <!-- État vide -->
     <template #empty>
       <CalendarOff class="w-8 h-8" />
-      <p class="text-[13px]">{{ t('absence.empty') }}</p>
+      <p class="text-sm">{{ t('absence.empty') }}</p>
     </template>
 
     <!-- Fiche (double-clic) + création -->

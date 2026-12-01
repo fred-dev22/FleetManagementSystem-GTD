@@ -1,11 +1,11 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <!-- En-tête -->
         <div class="flex items-start justify-between gap-4 mb-5 flex-wrap">
           <div>
             <h1 class="text-xl font-bold text-foreground">Types d'absence</h1>
-            <p class="text-[13px] text-muted-foreground mt-0.5">Configurez les types d'absence et leurs règles</p>
+            <p class="text-sm text-muted-foreground mt-0.5">Configurez les types d'absence et leurs règles</p>
           </div>
           <div class="flex gap-2">
             <button :class="L.btnOutline" @click="showImportToast">
@@ -20,7 +20,7 @@
         </div>
 
         <!-- Toast -->
-        <div v-if="showToast" class="fixed bottom-6 right-6 bg-primary text-white px-5 py-3 rounded-lg text-[13px] font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)] max-w-md">
+        <div v-if="showToast" class="fixed bottom-6 right-6 bg-primary text-white px-5 py-3 rounded text-sm font-medium flex items-center gap-2 z-[2000] shadow-[0_4px_16px_rgba(0,0,0,0.16)] max-w-md">
           <Info class="w-[15px] h-[15px] shrink-0" />
           {{ toastMsg }}
         </div>
@@ -30,16 +30,16 @@
 
           <template #cell-name="{ row }">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-md flex items-center justify-center shrink-0" :style="{ background: row.color }">
-                <i :class="`ti ${row.icon}`" class="text-white text-[13px]" aria-hidden="true"></i>
+              <span class="w-7 h-7 rounded flex items-center justify-center shrink-0" :style="{ background: row.color }">
+                <i :class="`ti ${row.icon}`" class="text-white text-sm" aria-hidden="true"></i>
               </span>
-              <span class="text-[13px] font-medium text-foreground">{{ row.name }}</span>
+              <span class="text-sm font-medium text-foreground">{{ row.name }}</span>
               <Lock v-if="row.isSystem" class="w-3 h-3 text-muted-foreground" title="Type système" />
             </div>
           </template>
 
           <template #cell-code="{ row }">
-            <code class="text-[11px] font-bold font-mono bg-background border border-border rounded px-1.5 py-0.5 text-muted-foreground">{{ row.code }}</code>
+            <code class="text-xs font-bold font-mono bg-background border border-border rounded px-1.5 py-0.5 text-muted-foreground">{{ row.code }}</code>
           </template>
 
           <template #cell-daysPerYear="{ row }">
@@ -47,7 +47,7 @@
           </template>
 
           <template #cell-workflow="{ row }">
-            <span class="inline-flex items-center text-[11px] font-semibold rounded-full px-2 py-0.5"
+            <span class="inline-flex items-center text-xs font-semibold rounded-full px-2 py-0.5"
               :class="row.workflow === 'standard' ? 'bg-primary/10 text-primary' : 'bg-danger-bg text-danger'">
               {{ row.workflow === 'standard' ? 'Standard' : 'Médical' }}
             </span>
@@ -103,7 +103,7 @@ const auth  = useAuthStore()
 const store = useLeaveTypesStore()
 
 // ── Classes du design system ─────────────────────────────────
-const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded-md bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
+const iconBtn = 'w-7 h-7 flex items-center justify-center border-0 rounded bg-background text-muted-foreground cursor-pointer transition-colors hover:bg-primary/10 hover:text-primary'
 const toggleTrack = "w-8 h-[18px] rounded-full bg-border transition-colors peer-checked:bg-primary peer-disabled:opacity-50 peer-disabled:cursor-not-allowed relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:shadow after:transition-all peer-checked:after:left-[16px]"
 
 const showModal = ref(false)

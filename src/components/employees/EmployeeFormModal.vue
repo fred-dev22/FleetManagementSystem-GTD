@@ -62,19 +62,19 @@
         <div :class="[cls.field, 'col-span-2 max-sm:col-span-1']">
           <label :class="cls.fieldLabel">
             Manager direct
-            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-muted-foreground bg-background border border-border rounded-full px-2 py-0.5 ml-1.5 align-middle">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground bg-background border border-border rounded-full px-2 py-0.5 ml-1.5 align-middle">
               <Lock class="w-2.5 h-2.5" /> Auto
             </span>
           </label>
-          <div class="flex items-center gap-2 h-[38px] px-2.5 border border-border rounded-md bg-background text-[13px]" :class="directManager ? 'text-foreground' : 'text-muted-foreground italic'">
+          <div class="flex items-center gap-2 h-[38px] px-2.5 border border-border rounded bg-background text-sm" :class="directManager ? 'text-foreground' : 'text-muted-foreground italic'">
             <template v-if="directManager">
-              <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0" :style="{ background: directManager.avatarColor }">{{ directManager.initials }}</div>
+              <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" :style="{ background: directManager.avatarColor }">{{ directManager.initials }}</div>
               <span class="font-medium">{{ directManager.name }}</span>
               <span class="text-muted-foreground text-xs">· Responsable d'entité</span>
             </template>
             <span v-else class="text-xs">Sélectionnez une entité pour voir le manager</span>
           </div>
-          <span class="flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
+          <span class="flex items-center gap-1 text-xs text-muted-foreground mt-0.5">
             <Info class="w-3 h-3 text-primary shrink-0" />
             Défini automatiquement depuis le responsable de l'entité de rattachement
           </span>

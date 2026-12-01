@@ -14,36 +14,36 @@
         <FormSection title="Informations du site">
           <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Code *</label>
-              <input v-model="form.code" type="text" placeholder="ex: GAR-TNR-01" @input="form.code = (form.code as string).toUpperCase()" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] font-mono text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.code" class="text-red-500 text-[11px]">{{ errors.code }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Code *</label>
+              <input v-model="form.code" type="text" placeholder="ex: GAR-TNR-01" @input="form.code = (form.code as string).toUpperCase()" class="h-[38px] px-3 border border-border rounded bg-background text-sm font-mono text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.code" class="text-danger text-xs">{{ errors.code }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Type *</label>
+              <label class="text-xs font-medium text-muted-foreground">Type *</label>
               <SearchableDropdown
                 v-model="form.type"
                 :items="optform_type"
                 placeholder="Sélectionner un type"
               />
-              <p v-if="errors.type" class="text-red-500 text-[11px]">{{ errors.type }}</p>
+              <p v-if="errors.type" class="text-danger text-xs">{{ errors.type }}</p>
             </div>
             <div class="col-span-2 flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Nom complet *</label>
-              <input v-model="form.nom" type="text" placeholder="ex: Garage principal Antananarivo" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.nom" class="text-red-500 text-[11px]">{{ errors.nom }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Nom complet *</label>
+              <input v-model="form.nom" type="text" placeholder="ex: Garage principal Antananarivo" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.nom" class="text-danger text-xs">{{ errors.nom }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Ville *</label>
-              <input v-model="form.ville" type="text" placeholder="ex: Antananarivo" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.ville" class="text-red-500 text-[11px]">{{ errors.ville }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Ville *</label>
+              <input v-model="form.ville" type="text" placeholder="ex: Antananarivo" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.ville" class="text-danger text-xs">{{ errors.ville }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Région</label>
-              <input v-model="form.region" type="text" placeholder="ex: Analamanga" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
+              <label class="text-xs font-medium text-muted-foreground">Région</label>
+              <input v-model="form.region" type="text" placeholder="ex: Analamanga" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
             </div>
             <div class="col-span-2 flex items-center gap-3 pt-1">
               <input id="actifModal" v-model="form.actif" type="checkbox" class="w-4 h-4 rounded" />
-              <label for="actifModal" class="text-[13px] font-medium text-foreground cursor-pointer">Site actif</label>
+              <label for="actifModal" class="text-sm font-medium text-foreground cursor-pointer">Site actif</label>
             </div>
           </div>
         </FormSection>

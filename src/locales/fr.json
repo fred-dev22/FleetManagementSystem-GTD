@@ -32,6 +32,7 @@
     "role_label": "Type de compte",
     "role_rh": "RH / Manager",
     "role_employee": "Employé(e)",
+    "demo_hint": "Choisissez un profil de démonstration (retiré en production).",
     "dev_only": "dev only",
     "dev_note": "Le sélecteur de rôle est temporaire. En production, le rôle sera lu depuis le token JWT.",
     "error_fields": "Veuillez remplir tous les champs."

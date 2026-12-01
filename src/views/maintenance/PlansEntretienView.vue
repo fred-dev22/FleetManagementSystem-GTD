@@ -21,13 +21,13 @@
          proposer de créer le plan manquant en un clic.
          ═══════════════════════════════════════════════════════════ -->
     <div v-if="modelesSansPlan.length"
-      class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-3 mb-3.5">
+      class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-3 mb-3.5">
       <FileQuestion class="w-4 h-4 shrink-0 mt-px" />
       <div class="flex-1">
         <p class="text-xs font-medium">
           {{ modelesSansPlan.length }} modèle(s) du parc sans plan d’entretien
         </p>
-        <!-- <p class="text-[11px] leading-relaxed mt-1">
+        <!-- <p class="text-xs leading-relaxed mt-1">
           Aucune échéance préventive n’est calculée pour ces véhicules : ils ne remonteront
           jamais dans l’écran Échéances, quel que soit leur kilométrage. Le plan constructeur
           de chaque modèle - liste des opérations, intervalle en kilomètres ou en mois, et
@@ -36,7 +36,7 @@
         <div class="flex flex-wrap gap-1.5 mt-2">
           <button
             v-for="m in modelesSansPlan" :key="m.modele"
-            class="text-[11px] font-medium px-2.5 py-1 rounded-full border border-warning/30 bg-card text-warning cursor-pointer inline-flex items-center gap-1 hover:bg-warning/10"
+            class="text-xs font-medium px-2.5 py-1 rounded-full border border-warning/30 bg-card text-warning cursor-pointer inline-flex items-center gap-1 hover:bg-warning/10"
             @click="ouvrirCreation(m.marque, m.modele)"
           >
             <Plus class="w-3 h-3" />
@@ -54,14 +54,14 @@
             <Wrench class="w-4 h-4 text-primary" /> {{ plan.marque }} {{ plan.modele }}
           </h2>
           <div class="flex items-center gap-2">
-            <span class="text-[11px]"
+            <span class="text-xs"
               :class="nbVehicules(plan.modele) ? 'text-muted-foreground' : 'text-warning'">
               {{ plan.operations.length }} opération(s) ·
               {{ nbVehicules(plan.modele) }} véhicule(s) concerné(s)
             </span>
             <button
-              class="text-[11px] font-medium px-2 py-0.5 rounded-full border-0 cursor-pointer"
-              :class="plan.actif ? 'bg-success-bg text-success' : 'bg-gray-100 text-gray-400'"
+              class="text-xs font-medium px-2.5 py-0.5 rounded-full border-0 cursor-pointer"
+              :class="plan.actif ? 'bg-success-bg text-success' : 'bg-muted text-muted-foreground'"
               @click="store.basculerPlanActif(plan.id)"
             >{{ plan.actif ? 'Actif' : 'Inactif' }}</button>
             <button :class="L.actView" @click="ouvrirDuplication(plan.id)">
@@ -92,7 +92,7 @@
                 <span class="text-xs text-muted-foreground">{{ LIB_SOUS_SYSTEME[op.sousSysteme] }}</span>
               </td>
               <td :class="L.td">
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="CLS_NATURE[op.nature]">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_NATURE[op.nature]">
                   {{ LIB_NATURE_OPERATION[op.nature] }}
                 </span>
               </td>
@@ -107,7 +107,7 @@
                 <span v-else-if="op.intervalleJours" class="text-xs">
                   tous les {{ op.intervalleJours }} jours
                 </span>
-                <span v-else class="text-[11px] text-danger">aucun intervalle</span>
+                <span v-else class="text-xs text-danger">aucun intervalle</span>
               </td>
               <td :class="L.td">
                 <button
@@ -178,7 +178,7 @@
         <div class="flex flex-col items-center gap-2 py-8 text-muted-foreground">
           <ClipboardList class="w-8 h-8" />
           <p class="text-sm">Aucun plan d’entretien enregistré</p>
-          <p class="text-[11px]">Aucune échéance préventive n’est calculée pour le parc.</p>
+          <p class="text-xs">Aucune échéance préventive n’est calculée pour le parc.</p>
         </div>
       </div>
     </div>
@@ -186,12 +186,12 @@
     <!-- ═══ Création ou duplication d'un plan ═══════════════════ -->
     <div v-if="modale" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
       @click.self="modale = null">
-      <div class="bg-card rounded-lg border border-border shadow-lg w-full max-w-md p-4">
+      <div class="bg-card rounded border border-border shadow-lg w-full max-w-md p-4">
         <h3 class="text-sm font-semibold text-foreground mb-3">
           {{ modale.source ? 'Dupliquer le plan' : 'Nouveau plan d’entretien' }}
         </h3>
 
-        <p v-if="modale.source" class="text-[11px] text-muted-foreground mb-3 leading-relaxed">
+        <p v-if="modale.source" class="text-xs text-muted-foreground mb-3 leading-relaxed">
           Les {{ store.getPlan(modale.source)?.operations.length ?? 0 }} opérations du plan
           {{ store.getPlan(modale.source)?.marque }} {{ store.getPlan(modale.source)?.modele }}
           seront recopiées et resteront modifiables indépendamment.
@@ -224,7 +224,7 @@
     <!-- ═══ Confirmation de suppression ════════════════════════ -->
     <div v-if="aSupprimer" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
       @click.self="aSupprimer = null">
-      <div class="bg-card rounded-lg border border-border shadow-lg w-full max-w-md p-4">
+      <div class="bg-card rounded border border-border shadow-lg w-full max-w-md p-4">
         <h3 class="text-sm font-semibold text-foreground mb-2">Supprimer ce plan ?</h3>
         <p class="text-xs text-muted-foreground leading-relaxed">
           Le plan {{ aSupprimer.marque }} {{ aSupprimer.modele }} et ses

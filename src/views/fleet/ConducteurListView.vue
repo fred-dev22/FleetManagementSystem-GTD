@@ -23,7 +23,7 @@
            La règle est appliquée à l'affectation ; elle est rappelée ici
            pour que le nombre de conducteurs disponibles ne surprenne pas. -->
       <div v-if="bloques.length"
-        class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5 mb-3.5">
+        class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5 mb-3.5">
         <ShieldAlert class="w-4 h-4 shrink-0 mt-px" />
         <p class="text-xs leading-relaxed">
           {{ bloques.length }} conducteur(s) ne peuvent pas être affectés :
@@ -36,10 +36,10 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
+          class="bg-card rounded border border-border px-4 py-3">
           <p class="text-xl font-bold leading-none" :class="k.color">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-1">{{ k.label }}</p>
-          <p v-if="k.note" class="text-[11px] text-muted-foreground mt-0.5">{{ k.note }}</p>
+          <p class="text-xs text-muted-foreground mt-1">{{ k.label }}</p>
+          <p v-if="k.note" class="text-xs text-muted-foreground mt-0.5">{{ k.note }}</p>
         </div>
       </div>
     </template>
@@ -79,16 +79,16 @@
           {{ initiales(item) }}
         </div>
         <div>
-          <p class="font-medium text-gray-800">{{ item.nom }} {{ item.prenom }}</p>
-          <p class="text-xs text-gray-400">{{ item.matricule }}</p>
+          <p class="font-medium text-card-foreground">{{ item.nom }} {{ item.prenom }}</p>
+          <p class="text-xs text-muted-foreground">{{ item.matricule }}</p>
         </div>
       </div>
     </template>
 
     <template #cell-permis="{ item }">
-      <span class="text-xs font-mono text-gray-700">{{ item.categoriePermis ?? '-' }}</span>
+      <span class="text-xs font-mono text-card-foreground">{{ item.categoriePermis ?? '-' }}</span>
       <span v-if="item.dateExpirationPermis" class="block mt-0.5">
-        <span :class="clsEcheance(item.dateExpirationPermis)" class="px-1.5 py-0.5 rounded text-[11px] font-medium">
+        <span :class="clsEcheance(item.dateExpirationPermis)" class="px-1.5 py-0.5 rounded text-xs font-medium">
           {{ fmtDate(item.dateExpirationPermis) }}
         </span>
       </span>
@@ -97,21 +97,21 @@
     <template #cell-visite="{ item }">
       <span v-if="item.dateExpirationVisiteMedicale"
         :class="clsEcheance(item.dateExpirationVisiteMedicale)"
-        class="px-1.5 py-0.5 rounded text-[11px] font-medium">
+        class="px-1.5 py-0.5 rounded text-xs font-medium">
         {{ fmtDate(item.dateExpirationVisiteMedicale) }}
       </span>
-      <span v-else class="text-gray-300 text-xs">-</span>
+      <span v-else class="text-muted-foreground text-xs">-</span>
     </template>
 
     <template #cell-score="{ item }">
       <div v-if="item.score != null" class="flex items-center gap-2">
-        <div class="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+        <div class="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
           <div class="h-full rounded-full transition-all"
             :style="{ width: item.score + '%' }" :class="barreScore(item.score)" />
         </div>
         <span class="text-xs font-semibold" :class="texteScore(item.score)">{{ item.score }}</span>
       </div>
-      <span v-else class="text-gray-300 text-xs">-</span>
+      <span v-else class="text-muted-foreground text-xs">-</span>
     </template>
 
     <template #cell-statut="{ item }">
@@ -133,51 +133,51 @@
             {{ initiales(item) }}
           </div>
           <div>
-            <div class="font-semibold text-gray-800">{{ item.nom }} {{ item.prenom }}</div>
-            <div class="text-xs text-gray-500">{{ item.matricule }}</div>
+            <div class="font-semibold text-card-foreground">{{ item.nom }} {{ item.prenom }}</div>
+            <div class="text-xs text-muted-foreground">{{ item.matricule }}</div>
           </div>
         </div>
 
-        <div v-if="item.motifBlocage" class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+        <div v-if="item.motifBlocage" class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           Affectation refusée : {{ item.motifBlocage }}. L’autorisation de départ ne peut pas
           être délivrée tant que la pièce n’est pas régularisée.
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-muted-foreground text-[11px]">Permis</div>
+            <div class="text-muted-foreground text-xs">Permis</div>
             {{ item.categoriePermis ?? '-' }}
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">N° de permis</div>
-            <span class="font-mono text-[11px]">{{ item.numeroPermis ?? '-' }}</span>
+            <div class="text-muted-foreground text-xs">N° de permis</div>
+            <span class="font-mono text-xs">{{ item.numeroPermis ?? '-' }}</span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Exp. permis</div>
+            <div class="text-muted-foreground text-xs">Exp. permis</div>
             <span :class="clsEcheance(item.dateExpirationPermis)" class="px-1.5 py-0.5 rounded">
               {{ fmtDate(item.dateExpirationPermis) }}
             </span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Visite médicale</div>
+            <div class="text-muted-foreground text-xs">Visite médicale</div>
             <span :class="clsEcheance(item.dateExpirationVisiteMedicale)" class="px-1.5 py-0.5 rounded">
               {{ fmtDate(item.dateExpirationVisiteMedicale) }}
             </span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Score conduite</div>
+            <div class="text-muted-foreground text-xs">Score conduite</div>
             <span :class="texteScore(item.score ?? 0)" class="font-semibold">
               {{ item.score ?? '-' }} / 100
             </span>
           </div>
           <div>
-            <div class="text-muted-foreground text-[11px]">Infractions</div>
+            <div class="text-muted-foreground text-xs">Infractions</div>
             {{ item.nbInfractions }}
           </div>
         </div>
 
         <div v-if="item.formationsExpirees.length"
-          class="bg-warning-bg text-warning rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-warning-bg text-warning rounded px-2.5 py-2 text-xs leading-snug">
           Formation expirée : {{ item.formationsExpirees.join(', ') }}.
         </div>
 
@@ -349,7 +349,7 @@ const kpis = computed(() => {
   const proches = chauffeurs.value.filter(c =>
     estProche(c.dateExpirationPermis) || estProche(c.dateExpirationVisiteMedicale)).length
   return [
-    { label: 'Conducteurs', value: chauffeurs.value.length, color: 'text-gray-800', note: '' },
+    { label: 'Conducteurs', value: chauffeurs.value.length, color: 'text-card-foreground', note: '' },
     { label: 'Disponibles', value: chauffeurs.value.filter(c => c.disponible && !c.motifBlocage).length,
       color: 'text-success', note: 'et affectables' },
     { label: 'Non affectables', value: bloques.value.length,
@@ -435,7 +435,7 @@ const initiales = (c: LigneConducteur) => (c.nom[0] ?? '') + (c.prenom[0] ?? '')
 
 /** Vert, orange ou rouge selon le préavis paramétré, plus une valeur figée. */
 function clsEcheance(date?: string) {
-  if (!date) return 'text-gray-300'
+  if (!date) return 'text-muted-foreground'
   if (estExpire(date)) return 'bg-danger-bg text-danger'
   if (estProche(date)) return 'bg-warning-bg text-warning'
   return 'bg-success-bg text-success'

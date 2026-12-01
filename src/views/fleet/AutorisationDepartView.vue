@@ -21,13 +21,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -38,7 +38,7 @@
         @click="openCard(item.id)">
         {{ item.reference }}
       </button>
-      <div v-if="item.voyageRef" class="text-[11px] text-muted-foreground font-mono">{{ item.voyageRef }}</div>
+      <div v-if="item.voyageRef" class="text-xs text-muted-foreground font-mono">{{ item.voyageRef }}</div>
     </template>
 
     <template #cell-vehicule="{ item }">
@@ -53,28 +53,28 @@
     <template #cell-controles="{ item }">
       <div class="flex items-center gap-1">
         <span v-for="c in item.controles" :key="c.controle"
-          class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold"
+          class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
           :class="c.conforme ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'"
           :title="`${LIB_CONTROLE_DEPART[c.controle]} - ${c.conforme ? 'conforme' : 'non conforme'}`">
           {{ c.conforme ? '✓' : '✗' }}
         </span>
       </div>
-      <div class="text-[11px] text-muted-foreground mt-0.5">
+      <div class="text-xs text-muted-foreground mt-0.5">
         {{ item.controles.filter((c: ResultatControleDepart) => c.conforme).length }}/4 conformes
       </div>
     </template>
 
     <template #cell-decision="{ item }">
-      <span v-if="!item.decideLe" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-warning-bg text-warning">
+      <span v-if="!item.decideLe" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-warning-bg text-warning">
         En attente
       </span>
-      <span v-else-if="item.accordee" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">
+      <span v-else-if="item.accordee" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-success-bg text-success">
         Accordée
       </span>
-      <span v-else class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">
+      <span v-else class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-danger-bg text-danger">
         Refusée
       </span>
-      <div v-if="item.decidePar" class="text-[11px] text-muted-foreground">{{ item.decidePar }}</div>
+      <div v-if="item.decidePar" class="text-xs text-muted-foreground">{{ item.decidePar }}</div>
     </template>
 
     <template #cell-demandee="{ item }">
@@ -84,7 +84,7 @@
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full"
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full"
             :class="!item.decideLe ? 'bg-warning-bg text-warning'
                   : item.accordee ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'">
             {{ !item.decideLe ? 'En attente' : item.accordee ? 'Accordée' : 'Refusée' }}
@@ -95,7 +95,7 @@
 
         <div class="flex flex-col gap-1.5">
           <div v-for="c in item.controles" :key="c.controle"
-            class="flex items-start gap-2 text-[11px]">
+            class="flex items-start gap-2 text-xs">
             <component :is="c.conforme ? CheckCircle2 : XCircle" class="w-3.5 h-3.5 shrink-0 mt-px"
               :class="c.conforme ? 'text-success' : 'text-danger'" />
             <div class="min-w-0">
@@ -107,7 +107,7 @@
           </div>
         </div>
 
-        <div v-if="item.motifRefus" class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+        <div v-if="item.motifRefus" class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           {{ item.motifRefus }}
         </div>
 

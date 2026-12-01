@@ -17,11 +17,11 @@
     @cancel="handleCancel"
   >
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- Badge statut -->
         <div class="flex items-center gap-2 mb-6">
-          <span :class="item.typeVehicule === 'tracteur' ? 'bg-blue-50 text-blue-700' : 'bg-purple-50 text-purple-700'"
+          <span :class="item.typeVehicule === 'tracteur' ? 'bg-info-bg text-info' : 'bg-primary/10 text-primary'"
             class="px-2.5 py-0.5 rounded-full text-xs font-medium capitalize">
             {{ vehicule.typeVehicule }}
           </span>
@@ -31,7 +31,7 @@
         </div>
 
         <FormSection title="Identification" :recaps="[vehicule.plaque, `${vehicule.marque ?? ''} ${vehicule.modele ?? ''}`.trim()]">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Plaque</label>
               <input v-if="isEditMode" v-model="form.plaque" :class="cls.fieldInput" />
@@ -40,7 +40,7 @@
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">VIN</label>
               <input v-if="isEditMode" v-model="form.vin" :class="cls.fieldInput" />
-              <span v-else class="text-xs font-mono text-gray-600">{{ vehicule.vin ?? '-' }}</span>
+              <span v-else class="text-xs font-mono text-muted-foreground">{{ vehicule.vin ?? '-' }}</span>
             </div>
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Marque</label>
@@ -72,7 +72,7 @@
 
         <!-- Tracteur uniquement -->
         <FormSection v-if="vehicule.typeVehicule === 'tracteur'" title="Moteur & Carburant">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Type de carburant</label>
               <SearchableDropdown
@@ -90,21 +90,21 @@
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Niveau carburant</label>
               <div v-if="vehicule.niveauCarburant != null" class="flex items-center gap-3 mt-1">
-                <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div class="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                   <div class="h-full rounded-full"
                     :style="{ width: vehicule.niveauCarburant + '%' }"
                     :class="vehicule.niveauCarburant < 20 ? 'bg-danger' : vehicule.niveauCarburant < 40 ? 'bg-warning' : 'bg-success'" />
                 </div>
                 <span class="text-sm font-semibold">{{ vehicule.niveauCarburant }}%</span>
               </div>
-              <span v-else class="text-sm text-gray-400">-</span>
+              <span v-else class="text-sm text-muted-foreground">-</span>
             </div>
           </div>
         </FormSection>
 
         <!-- Remorque uniquement -->
         <FormSection v-if="vehicule.typeVehicule === 'remorque'" title="Remorque">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Type de remorque</label>
               <SearchableDropdown
@@ -124,7 +124,7 @@
         </FormSection>
 
         <FormSection title="Statut & Liaisons">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Statut administratif</label>
               <!-- « Archivé » ne figure plus ici : une sortie du parc exige un
@@ -158,7 +158,7 @@
         </FormSection>
 
         <FormSection title="Acquisition">
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="cls.fieldLabel">Mode d'acquisition</label>
               <template v-if="isEditMode">
@@ -193,26 +193,26 @@
           <table v-else class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Équipement</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">N° série</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Plateforme</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">État</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Équipement</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">N° série</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Plateforme</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">État</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="e in equipements" :key="e.id" class="border-b border-border/60">
                 <td class="py-2 text-xs">{{ LIB_EQUIPEMENT[e.type] }}</td>
-                <td class="py-2 text-[11px] font-mono">{{ e.numeroSerie ?? '-' }}</td>
-                <td class="py-2 text-[11px] text-muted-foreground">{{ e.plateforme ?? '-' }}</td>
+                <td class="py-2 text-xs font-mono">{{ e.numeroSerie ?? '-' }}</td>
+                <td class="py-2 text-xs text-muted-foreground">{{ e.plateforme ?? '-' }}</td>
                 <td class="py-2">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="LIB_ETAT_EQUIPEMENT[e.etat].cls">
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full" :class="LIB_ETAT_EQUIPEMENT[e.etat].cls">
                     {{ LIB_ETAT_EQUIPEMENT[e.etat].label }}
                   </span>
                 </td>
               </tr>
             </tbody>
           </table>
-          <div v-if="tentatives.length" class="bg-danger-bg text-danger rounded-md px-3 py-2 mt-3 text-[11px] leading-snug">
+          <div v-if="tentatives.length" class="bg-danger-bg text-danger rounded px-3 py-2 mt-3 text-xs leading-snug">
             <strong>{{ tentatives.length }} tentative(s) de désactivation détectée(s)</strong> par la télématique.
             <div v-for="(t, i) in tentatives" :key="i" class="mt-1">{{ t.detail }}</div>
           </div>
@@ -234,20 +234,20 @@
             <table class="w-full border-collapse">
               <thead>
                 <tr class="border-b border-border">
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Ordre</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Diagnostic</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Km</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Coût</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Ordre</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Diagnostic</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Km</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Coût</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="o in ordres" :key="o.id" class="border-b border-border/60">
                   <td class="py-2 text-xs">{{ fmtDate(o.declareLe) }}</td>
-                  <td class="py-2 text-[11px] font-mono">{{ o.reference }}</td>
+                  <td class="py-2 text-xs font-mono">{{ o.reference }}</td>
                   <td class="py-2">
                     <span class="text-xs">{{ o.sousSysteme ? LIB_SOUS_SYSTEME[o.sousSysteme] : '-' }}</span>
-                    <div v-if="o.modeDefaillance" class="text-[11px] text-muted-foreground">
+                    <div v-if="o.modeDefaillance" class="text-xs text-muted-foreground">
                       {{ LIB_MODE_DEFAILLANCE[o.modeDefaillance] }}
                     </div>
                   </td>
@@ -257,7 +257,7 @@
               </tbody>
             </table>
 
-            <div v-if="recurrences.length" class="bg-warning-bg text-warning rounded-md px-3 py-2 mt-3 text-[11px] leading-snug">
+            <div v-if="recurrences.length" class="bg-warning-bg text-warning rounded px-3 py-2 mt-3 text-xs leading-snug">
               <strong>Récurrence signalée</strong> - {{ recurrences.join(', ') }} : ce sous-système
               a défailli plusieurs fois. Une usure répétée relève souvent d'une maintenance
               insuffisante plutôt que d'un défaut fournisseur.
@@ -271,21 +271,21 @@
              porte un motif, une date et un auteur, et reste réversible. -->
         <FormSection title="Cycle de vie">
           <div v-if="estSorti && item.sortie" class="flex flex-col gap-3">
-            <div class="bg-gray-100 rounded-lg px-3.5 py-3">
-              <p class="text-sm font-semibold text-gray-700">
+            <div class="bg-muted rounded px-3.5 py-3">
+              <p class="text-sm font-semibold text-card-foreground">
                 {{ LIB_MOTIF_SORTIE[item.sortie.motif] }}
               </p>
-              <p class="text-xs text-gray-500 mt-1">
+              <p class="text-xs text-muted-foreground mt-1">
                 Sorti du parc le {{ fmtDate(item.sortie.date) }}, par {{ item.sortie.par }}.
                 <template v-if="item.sortie.kilometrageSortie">
                   Compteur figé à {{ item.sortie.kilometrageSortie.toLocaleString('fr-FR') }} km.
                 </template>
               </p>
-              <p v-if="item.sortie.commentaire" class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+              <p v-if="item.sortie.commentaire" class="text-xs text-muted-foreground mt-1.5 leading-relaxed">
                 {{ item.sortie.commentaire }}
               </p>
             </div>
-            <p class="text-[11px] text-muted-foreground leading-relaxed">
+            <p class="text-xs text-muted-foreground leading-relaxed">
               Ce véhicule n’apparaît plus dans le parc courant ni dans les affectations.
               Son historique reste consultable et sa plaque demeure réservée.
             </p>
@@ -299,7 +299,7 @@
               Sortir un véhicule du parc l’exclut des listes courantes, des affectations et des
               indicateurs de disponibilité, sans rien supprimer de son historique.
             </p>
-            <p v-if="obstacle" class="text-[11px] text-warning flex items-start gap-1.5">
+            <p v-if="obstacle" class="text-xs text-warning flex items-start gap-1.5">
               <AlertCircle class="w-3.5 h-3.5 shrink-0 mt-px" /> {{ obstacle }}
             </p>
             <button :class="cls.btnOutline" class="self-start" :disabled="!!obstacle"
@@ -317,7 +317,7 @@
   <Teleport to="body">
     <div v-if="sortieOuverte" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4"
       @click.self="sortieOuverte = false">
-      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-white rounded shadow-2xl w-full max-w-md overflow-hidden">
         <div class="bg-primary px-5 py-3.5 flex items-center justify-between">
           <h3 class="text-white font-semibold">Sortir {{ item.plaque }} du parc</h3>
           <button class="text-white/80 hover:text-white" @click="sortieOuverte = false">
@@ -364,7 +364,7 @@
           </p>
         </div>
 
-        <div class="px-5 py-3.5 bg-gray-50 border-t flex justify-end gap-3">
+        <div class="px-5 py-3.5 bg-muted border-t flex justify-end gap-3">
           <button :class="cls.btnOutline" @click="sortieOuverte = false">Annuler</button>
           <button :class="cls.btnPrimary" :disabled="!sortieValide" @click="confirmerSortie">
             Sortir du parc
@@ -460,10 +460,10 @@ const isDirty = computed(() =>
 )
 
 const cls = {
-  fieldLabel: 'text-xs font-semibold text-muted-foreground uppercase tracking-wide',
-  fieldInput: 'border border-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 w-full',
-  btnPrimary: 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer border-0 bg-primary text-white hover:bg-primary-dark disabled:opacity-40 disabled:cursor-not-allowed',
-  btnOutline: 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium cursor-pointer bg-card text-foreground border border-border hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed',
+  fieldLabel: 'text-sm text-muted-foreground',
+  fieldInput: 'h-9 min-w-0 px-3 py-1.5 border border-border rounded text-sm text-card-foreground bg-card focus:outline-none focus:border-primary w-full',
+  btnPrimary: 'inline-flex items-center gap-1.5 px-4 py-2 rounded text-sm font-medium cursor-pointer border-0 bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed',
+  btnOutline: 'inline-flex items-center gap-1.5 px-4 py-2 rounded text-sm font-medium cursor-pointer bg-card text-card-foreground border border-border hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed',
 }
 
 /* ══ US 2.1.5 - Sortie du parc ══════════════════════════════ */
@@ -542,8 +542,8 @@ const STATUT_MAP: Record<StatutAdminVehicule, { label: string; cls: string }> = 
   en_service:    { label: 'En service',     cls: 'bg-success-bg text-success' },
   en_reparation: { label: 'En réparation',  cls: 'bg-warning-bg text-warning' },
   hors_service:  { label: 'Hors service',   cls: 'bg-danger-bg text-danger'   },
-  vendu:         { label: 'Vendu',          cls: 'bg-gray-100 text-gray-500'  },
-  archive:       { label: 'Archivé',        cls: 'bg-gray-100 text-gray-400'  },
+  vendu:         { label: 'Vendu',          cls: 'bg-muted text-muted-foreground'  },
+  archive:       { label: 'Archivé',        cls: 'bg-muted text-muted-foreground'  },
 }
 const statutLabel = (s: StatutAdminVehicule) => STATUT_MAP[s]?.label ?? s
 const statutClass = (s: StatutAdminVehicule) => STATUT_MAP[s]?.cls ?? ''
@@ -551,7 +551,7 @@ const statutClass = (s: StatutAdminVehicule) => STATUT_MAP[s]?.cls ?? ''
 const OP_MAP: Partial<Record<StatutOperationnelVehicule, { label: string; cls: string }>> = {
   en_mouvement:    { label: 'En mouvement',    cls: 'bg-success-bg text-success' },
   allume_immobile: { label: 'Allumé·immobile', cls: 'bg-warning-bg text-warning' },
-  arrete:          { label: 'Arrêté',          cls: 'bg-gray-100 text-gray-500'  },
+  arrete:          { label: 'Arrêté',          cls: 'bg-muted text-muted-foreground'  },
   signal_perdu:    { label: 'Signal perdu',    cls: 'bg-danger-bg text-danger'   },
 }
 const opLabel = (s?: StatutOperationnelVehicule) => s ? (OP_MAP[s]?.label ?? s) : '-'

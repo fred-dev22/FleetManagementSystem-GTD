@@ -72,7 +72,7 @@ function build(submit: boolean) {
   emit('created'); emit('close')
 }
 
-const th = 'text-left px-2.5 py-2 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
+const th = 'text-left px-2.5 py-2 text-xs font-bold text-muted-foreground uppercase tracking-[0.05em] bg-background border-b border-border'
 const td = 'px-2.5 py-2 border-b border-border'
 const cellInput = 'w-full h-8 px-2 border border-border rounded bg-card text-xs text-foreground outline-none focus:border-primary'
 </script>
@@ -101,11 +101,11 @@ const cellInput = 'w-full h-8 px-2 border border-border rounded bg-card text-xs 
           <!-- Lignes -->
           <FormSection title="Lignes de dépense">
           <div class="flex justify-end mb-2">
-            <button class="inline-flex items-center gap-1 px-3 py-[5px] rounded-md bg-primary/10 text-primary text-xs font-semibold cursor-pointer hover:bg-primary/20" @click="addLine">
+            <button class="inline-flex items-center gap-1 px-3 py-[5px] rounded bg-primary/10 text-primary text-xs font-semibold cursor-pointer hover:bg-primary/20" @click="addLine">
               <Plus class="w-3.5 h-3.5" /> Ajouter
             </button>
           </div>
-          <table class="w-full border-collapse text-[13px] mb-5">
+          <table class="w-full border-collapse text-sm mb-5">
             <thead>
               <tr>
                 <th :class="th">Date</th>
@@ -123,7 +123,7 @@ const cellInput = 'w-full h-8 px-2 border border-border rounded bg-card text-xs 
                 <td :class="td"><input v-model="l.description" :class="cellInput" placeholder="Description…" /></td>
                 <td :class="td"><input type="number" min="0" v-model.number="l.amount" :class="[cellInput, 'text-right']" /></td>
                 <td :class="[td, 'text-center']"><input type="checkbox" class="accent-primary" v-model="l.receipt" /></td>
-                <td :class="td"><button class="w-7 h-7 rounded-md bg-danger-bg text-danger flex items-center justify-center cursor-pointer hover:brightness-95" @click="removeLine(i)"><Trash2 class="w-3.5 h-3.5" /></button></td>
+                <td :class="td"><button class="w-7 h-7 rounded bg-danger-bg text-danger flex items-center justify-center cursor-pointer hover:brightness-95" @click="removeLine(i)"><Trash2 class="w-3.5 h-3.5" /></button></td>
               </tr>
               <tr v-if="lines.length === 0"><td colspan="6" class="px-2.5 py-5 text-center text-muted-foreground italic">Aucune ligne — cliquez « Ajouter »</td></tr>
             </tbody>

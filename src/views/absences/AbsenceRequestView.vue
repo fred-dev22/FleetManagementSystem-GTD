@@ -40,9 +40,9 @@
 
     <!-- Cellules -->
     <template #cell-type="{ item }"><span class="whitespace-nowrap">{{ typeLabel(item.type) }}</span></template>
-    <template #cell-dates="{ item }"><span class="whitespace-nowrap text-[11px]">{{ item.startDate }} → {{ item.endDate }}</span></template>
+    <template #cell-dates="{ item }"><span class="whitespace-nowrap text-xs">{{ item.startDate }} → {{ item.endDate }}</span></template>
     <template #cell-days="{ item }"><span class="font-medium whitespace-nowrap">{{ item.workingDays }}j</span></template>
-    <template #cell-submitted="{ item }"><span class="text-muted-foreground whitespace-nowrap text-[11px]">{{ item.submittedAt }}</span></template>
+    <template #cell-submitted="{ item }"><span class="text-muted-foreground whitespace-nowrap text-xs">{{ item.submittedAt }}</span></template>
     <template #cell-status="{ item }"><StatusPill :status="item.status" /></template>
 
     <!-- Aperçu -->
@@ -50,20 +50,20 @@
       <div class="flex flex-col gap-3.5">
         <div class="text-sm font-semibold text-foreground">{{ typeLabel(item.type) }}</div>
         <div><StatusPill :status="item.status" /></div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Début</div>{{ item.startDate }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Fin</div>{{ item.endDate }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Jours ouvrés</div>{{ item.workingDays }}j</div>
-          <div><div class="text-muted-foreground text-[11px]">Soumis le</div>{{ item.submittedAt }}</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Début</div>{{ item.startDate }}</div>
+          <div><div class="text-muted-foreground text-xs">Fin</div>{{ item.endDate }}</div>
+          <div><div class="text-muted-foreground text-xs">Jours ouvrés</div>{{ item.workingDays }}j</div>
+          <div><div class="text-muted-foreground text-xs">Soumis le</div>{{ item.submittedAt }}</div>
         </div>
-        <div v-if="item.reason" class="text-[12px]"><div class="text-muted-foreground text-[11px]">Motif</div>{{ item.reason }}</div>
+        <div v-if="item.reason" class="text-xs"><div class="text-muted-foreground text-xs">Motif</div>{{ item.reason }}</div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
       </div>
     </template>
 
     <template #empty>
       <CalendarOff class="w-8 h-8" />
-      <p class="text-[13px]">{{ t('absence.my_empty') }}</p>
+      <p class="text-sm">{{ t('absence.my_empty') }}</p>
     </template>
 
     <AbsenceCard v-if="openCardId !== null" :leaves="filtered" :request-id="openCardId" @close="openCardId = null" />
@@ -89,8 +89,8 @@ const { t } = useI18n()
 const auth = useAuthStore()
 const absenceStore = useAbsenceStore()
 
-const kpiCard = 'bg-card border border-border rounded-lg px-3.5 py-3'
-const kpiLabel = 'text-[13px] text-muted-foreground mb-1'
+const kpiCard = 'bg-card border border-border rounded px-3.5 py-3'
+const kpiLabel = 'text-sm text-muted-foreground mb-1'
 const kpiValue = 'text-[28px] font-semibold leading-none'
 const kpiSub = 'text-xs text-muted-foreground mt-[3px]'
 

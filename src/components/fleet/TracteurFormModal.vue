@@ -14,36 +14,36 @@
         <FormSection title="Identification du véhicule">
           <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">VIN *</label>
-              <input v-model.trim="form.vin" type="text" placeholder="ex. YV2RT40A4SB123456" maxlength="17" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.vin" class="text-red-500 text-[11px]">{{ errors.vin }}</p>
+              <label class="text-xs font-medium text-muted-foreground">VIN *</label>
+              <input v-model.trim="form.vin" type="text" placeholder="ex. YV2RT40A4SB123456" maxlength="17" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.vin" class="text-danger text-xs">{{ errors.vin }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Plaque *</label>
-              <input v-model.trim="form.plaque" type="text" placeholder="ex. 1234 TAN" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] font-mono text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.plaque" class="text-red-500 text-[11px]">{{ errors.plaque }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Plaque *</label>
+              <input v-model.trim="form.plaque" type="text" placeholder="ex. 1234 TAN" class="h-[38px] px-3 border border-border rounded bg-background text-sm font-mono text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.plaque" class="text-danger text-xs">{{ errors.plaque }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Marque *</label>
+              <label class="text-xs font-medium text-muted-foreground">Marque *</label>
               <SearchableDropdown
                 v-model="form.marque"
                 :items="optionsMarques"
                 placeholder="Sélectionner une marque"
               />
-              <p v-if="errors.marque" class="text-red-500 text-[11px]">{{ errors.marque }}</p>
+              <p v-if="errors.marque" class="text-danger text-xs">{{ errors.marque }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Modèle *</label>
-              <input v-model.trim="form.modele" type="text" placeholder="ex. FH 460" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.modele" class="text-red-500 text-[11px]">{{ errors.modele }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Modèle *</label>
+              <input v-model.trim="form.modele" type="text" placeholder="ex. FH 460" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.modele" class="text-danger text-xs">{{ errors.modele }}</p>
             </div>
             <div class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Date de mise en circulation *</label>
-              <input v-model="form.dateMiseEnCirculation" type="date" :max="todayISO" class="h-[38px] px-3 border border-border rounded-md bg-background text-[13px] text-foreground focus:outline-none focus:border-primary" />
-              <p v-if="errors.dateMiseEnCirculation" class="text-red-500 text-[11px]">{{ errors.dateMiseEnCirculation }}</p>
+              <label class="text-xs font-medium text-muted-foreground">Date de mise en circulation *</label>
+              <input v-model="form.dateMiseEnCirculation" type="date" :max="todayISO" class="h-[38px] px-3 border border-border rounded bg-background text-sm text-foreground focus:outline-none focus:border-primary" />
+              <p v-if="errors.dateMiseEnCirculation" class="text-danger text-xs">{{ errors.dateMiseEnCirculation }}</p>
             </div>
             <div v-if="editId" class="flex flex-col gap-1">
-              <label class="text-[12px] font-medium text-muted-foreground">Statut administratif</label>
+              <label class="text-xs font-medium text-muted-foreground">Statut administratif</label>
               <SearchableDropdown
                 v-model="form.statutAdmin"
                 :items="optform_statutAdmin"

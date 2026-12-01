@@ -67,7 +67,7 @@
       <p class="text-xs text-muted-foreground -mt-2 mb-3">Définissez qui approuve les demandes des employés de cette entité.</p>
       <div class="flex flex-col gap-2">
         <div v-for="level in ([1, 2, 3, 4] as const)" :key="level" class="flex items-center gap-2">
-          <span class="text-[11px] font-semibold text-muted-foreground bg-background border border-border rounded px-2 py-0.5 min-w-[36px] text-center shrink-0">N+{{ level }}</span>
+          <span class="text-xs font-semibold text-muted-foreground bg-background border border-border rounded px-2 py-0.5 min-w-[36px] text-center shrink-0">N+{{ level }}</span>
           <template v-if="getPool(level)">
             <SearchableDropdown
               class="flex-1"
@@ -77,12 +77,12 @@
               show-avatar
               @update:model-value="v => updatePoolEmployee(level, v ?? '')"
             />
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" :style="{ background: getPool(level)!.validatorColor }">{{ getPool(level)!.validatorInitials }}</div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0" :style="{ background: getPool(level)!.validatorColor }">{{ getPool(level)!.validatorInitials }}</div>
             <button class="w-7 h-7 flex items-center justify-center rounded text-danger hover:bg-danger-bg transition-colors cursor-pointer shrink-0 border-0 bg-transparent" @click="removePool(level)" title="Supprimer"><Trash2 class="w-3.5 h-3.5" /></button>
           </template>
           <template v-else>
             <span class="flex-1 text-xs text-muted-foreground italic">Non configuré</span>
-            <button class="px-2.5 py-1 rounded text-[12px] font-medium cursor-pointer inline-flex items-center gap-1 border border-border bg-card text-foreground hover:bg-background transition-colors" @click="addPool(level)"><Plus class="w-3 h-3" /> Ajouter</button>
+            <button class="px-2.5 py-1 rounded text-xs font-medium cursor-pointer inline-flex items-center gap-1 border border-border bg-card text-foreground hover:bg-accent transition-colors" @click="addPool(level)"><Plus class="w-3 h-3" /> Ajouter</button>
           </template>
         </div>
       </div>

@@ -16,10 +16,10 @@
   >
     <template #cell-name="{ item }">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0" :style="{ background: item.avatarBg, color: item.avatarText }">{{ item.initials }}</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" :style="{ background: item.avatarBg, color: item.avatarText }">{{ item.initials }}</div>
         <div class="min-w-0">
-          <div class="font-medium text-[13px] truncate">{{ item.name }}</div>
-          <div class="text-[11px] text-muted-foreground truncate">{{ item.email }}</div>
+          <div class="font-medium text-sm truncate">{{ item.name }}</div>
+          <div class="text-xs text-muted-foreground truncate">{{ item.email }}</div>
         </div>
       </div>
     </template>
@@ -32,21 +32,21 @@
       <div class="flex flex-col gap-3.5">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0" :style="{ background: item.avatarBg, color: item.avatarText }">{{ item.initials }}</div>
-          <div class="min-w-0"><div class="text-sm font-semibold text-foreground truncate">{{ item.name }}</div><div class="text-[11px] text-muted-foreground">{{ item.jobTitle }}</div></div>
+          <div class="min-w-0"><div class="text-sm font-semibold text-foreground truncate">{{ item.name }}</div><div class="text-xs text-muted-foreground">{{ item.jobTitle }}</div></div>
         </div>
         <div><StatusPill :status="item.status" /></div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Matricule</div>{{ item.code }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Contrat</div>{{ item.contractType }}</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Matricule</div>{{ item.code }}</div>
+          <div><div class="text-muted-foreground text-xs">Contrat</div>{{ item.contractType }}</div>
         </div>
-        <div v-if="item.email" class="text-[12px]"><div class="text-muted-foreground text-[11px]">Email</div>{{ item.email }}</div>
+        <div v-if="item.email" class="text-xs"><div class="text-muted-foreground text-xs">Email</div>{{ item.email }}</div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
       </div>
     </template>
 
     <template #empty>
       <Users class="w-8 h-8" />
-      <p class="text-[13px]">Aucun membre d'équipe trouvé</p>
+      <p class="text-sm">Aucun membre d'équipe trouvé</p>
     </template>
 
     <EmployeeCard v-if="openCardId !== null" :employees="filtered" :employee-id="openCardId" @close="openCardId = null" />

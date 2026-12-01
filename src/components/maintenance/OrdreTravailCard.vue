@@ -26,7 +26,7 @@
     </template>
 
     <template #form>
-      <div class="flex-1 overflow-y-auto px-8 py-6 max-w-3xl mx-auto">
+      <div class="fiche-wrap flex-1 overflow-y-auto px-4 py-4">
 
         <!-- ═══════════════════════════════════════════════════
              1. DÉCLARATION - US 3.2.1
@@ -35,7 +35,7 @@
           title="Déclaration"
           :recaps="[item.reference, item.vehiculePlaque, LIB_ORIGINE_OT[item.origine]]"
         >
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 max-sm:grid-cols-1">
+          <div class="fiche-grid">
             <div class="flex flex-col gap-1">
               <label :class="F.fieldLabel">Référence</label>
               <span class="text-sm font-mono font-semibold text-foreground">{{ item.reference }}</span>
@@ -104,25 +104,25 @@
                 </span>
               </div>
             </div>
-            <p class="text-[11px] text-muted-foreground mt-3">
+            <p class="text-xs text-muted-foreground mt-3">
               Diagnostiqué par {{ item.diagnostiquePar }} le {{ fmtDateTime(item.diagnostiqueLe) }}.
             </p>
 
             <!-- US 3.2.2 - jusqu'à quatre pannes sur le même véhicule -->
             <template v-if="item.pannes?.length">
-              <p class="text-[11px] font-semibold text-foreground mt-4 mb-1.5">
+              <p class="text-xs font-semibold text-foreground mt-4 mb-1.5">
                 Pannes additionnelles relevées
               </p>
               <div v-for="pa in item.pannes" :key="pa.id"
-                class="rounded-md border border-border px-3 py-2 mb-1.5">
+                class="rounded border border-border px-3 py-2 mb-1.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
                     <p class="text-xs font-medium text-foreground">
                       {{ LIB_SOUS_SYSTEME[pa.sousSysteme] }} - {{ LIB_MODE_DEFAILLANCE[pa.modeDefaillance] }}
                     </p>
-                    <p class="text-[11px] text-muted-foreground">{{ LIB_CAUSE_RACINE[pa.causeRacine] }}</p>
+                    <p class="text-xs text-muted-foreground">{{ LIB_CAUSE_RACINE[pa.causeRacine] }}</p>
                   </div>
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0"
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0"
                     :class="LIB_GRAVITE_OT[pa.gravite].cls">
                     {{ LIB_GRAVITE_OT[pa.gravite].label }}
                   </span>
@@ -135,11 +135,11 @@
               <Plus class="w-3.5 h-3.5" />
               Ajouter une panne
             </button>
-            <p v-else class="text-[11px] text-muted-foreground mt-2">
+            <p v-else class="text-xs text-muted-foreground mt-2">
               Limite de {{ MAX_PANNES_SIMULTANEES }} pannes simultanées atteinte.
             </p>
 
-            <div v-if="ajoutPanneOuvert" class="mt-3 p-3 rounded-lg bg-background border border-border">
+            <div v-if="ajoutPanneOuvert" class="mt-3 p-3 rounded bg-background border border-border">
               <div class="grid grid-cols-2 gap-3 mb-2.5 max-sm:grid-cols-1">
                 <div :class="F.field">
                   <label :class="F.fieldLabel">Sous-système</label>
@@ -182,7 +182,7 @@
 
           <!-- Saisie du diagnostic -->
           <template v-else>
-            <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3.5">
+            <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3.5">
               <AlertCircle class="w-4 h-4 shrink-0 mt-px" />
               <p class="text-xs leading-relaxed">
                 Le diagnostic remplace la description libre par trois codes normalisés.
@@ -238,11 +238,11 @@
           <table v-else class="w-full border-collapse">
             <thead>
               <tr class="border-b border-border">
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Référence</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Désignation</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Qté</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Prix unitaire</th>
-                <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Origine</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Référence</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Désignation</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Qté</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Prix unitaire</th>
+                <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Origine</th>
               </tr>
             </thead>
             <tbody>
@@ -252,7 +252,7 @@
                 <td class="py-2 text-xs">{{ p.quantite }}</td>
                 <td class="py-2 text-xs">{{ fmtAr(p.prixUnitaireAr) }}</td>
                 <td class="py-2">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full"
                     :class="p.origine === 'stock' ? 'bg-success-bg text-success' : 'bg-warning-bg text-warning'">
                     {{ p.origine === 'stock' ? 'Sortie de stock' : 'Achat' }}
                   </span>
@@ -263,23 +263,23 @@
 
           <!-- Demandes d'achat rattachées : le lien que le client désigne comme urgence -->
           <template v-if="demandes.length">
-            <p class="text-[11px] font-semibold text-foreground mt-4 mb-1.5">Demandes d’achat rattachées</p>
+            <p class="text-xs font-semibold text-foreground mt-4 mb-1.5">Demandes d’achat rattachées</p>
             <div v-for="d in demandes" :key="d.id"
-              class="rounded-md border border-border px-3 py-2.5 mb-1.5">
+              class="rounded border border-border px-3 py-2.5 mb-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <p class="text-xs font-medium text-foreground">{{ d.designation }}</p>
-                  <p class="text-[11px] text-muted-foreground">
+                  <p class="text-xs text-muted-foreground">
                     <span class="font-mono">{{ d.reference }}</span>
                     <span v-if="d.fournisseur"> · {{ d.fournisseur }}</span>
                     <span v-if="d.numeroBonCommande"> · BC {{ d.numeroBonCommande }}</span>
                   </p>
                 </div>
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 bg-info-bg text-info">
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0 bg-info-bg text-info">
                   {{ LIB_STATUT_ACHAT[d.statut] }}
                 </span>
               </div>
-              <p class="text-[11px] text-muted-foreground mt-1">
+              <p class="text-xs text-muted-foreground mt-1">
                 Demandée le {{ fmtDate(d.dateDemande) }}
                 <span v-if="d.dateCommande"> · commandée le {{ fmtDate(d.dateCommande) }}</span>
                 <span v-if="d.dateReception"> · reçue le {{ fmtDate(d.dateReception) }}</span>
@@ -288,7 +288,7 @@
             </div>
           </template>
 
-          <p class="text-[11px] text-muted-foreground mt-3 leading-relaxed">
+          <p class="text-xs text-muted-foreground mt-3 leading-relaxed">
             Toute pièce sortie du stock est imputée à cette intervention. Le délai d’attente d’une
             pièce achetée est isolé du temps de réparation, afin de ne pas fausser le MTTR.
           </p>
@@ -329,9 +329,9 @@
             <table v-else class="w-full border-collapse mb-3">
               <thead>
                 <tr class="border-b border-border">
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Mécanicien</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Date</th>
-                  <th class="text-left py-1.5 text-[11px] font-semibold text-muted-foreground">Heures</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Mécanicien</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Date</th>
+                  <th class="text-left py-1.5 text-xs font-semibold text-muted-foreground">Heures</th>
                 </tr>
               </thead>
               <tbody>
@@ -378,16 +378,16 @@
           </div>
 
           <!-- Le tarif horaire n'a pas été communiqué : on le signale plutôt que d'inventer -->
-          <!-- <div class="flex items-start gap-2.5 bg-background border border-border rounded-lg px-3.5 py-2.5 mb-3">
+          <!-- <div class="flex items-start gap-2.5 bg-background border border-border rounded px-3.5 py-2.5 mb-3">
             <FileQuestion class="w-4 h-4 shrink-0 mt-px text-muted-foreground" />
-            <p class="text-[11px] text-muted-foreground leading-relaxed">
+            <p class="text-xs text-muted-foreground leading-relaxed">
               La main-d’œuvre interne n’est pas valorisée : le tarif horaire de l’atelier n’a pas été
               communiqué par GTD. Le coût affiché couvre les pièces et la sous-traitance.
             </p>
           </div> -->
 
           <template v-if="item.statut === 'cloture'">
-            <p class="text-[11px] text-muted-foreground">
+            <p class="text-xs text-muted-foreground">
               Clôturé par {{ item.cloturePar }} le {{ fmtDateTime(item.clotureLe) }}.
               Le véhicule a été remis en service à cette date.
             </p>
@@ -395,7 +395,7 @@
 
           <!-- US 3.2.4 - validation hiérarchique avant clôture définitive -->
           <template v-else-if="item.statut === 'attente_validation'">
-            <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded-lg px-3.5 py-2.5 mb-3">
+            <div class="flex items-start gap-2.5 bg-warning-bg text-warning rounded px-3.5 py-2.5 mb-3">
               <ShieldCheck class="w-4 h-4 shrink-0 mt-px" />
               <p class="text-xs leading-relaxed">
                 Les travaux sont décrits et le diagnostic est complet. La clôture définitive exige
@@ -416,7 +416,7 @@
             </div>
 
             <div v-if="!diagnosticComplet"
-              class="flex items-start gap-2.5 bg-danger-bg text-danger rounded-lg px-3.5 py-2.5 mb-2.5">
+              class="flex items-start gap-2.5 bg-danger-bg text-danger rounded px-3.5 py-2.5 mb-2.5">
               <AlertCircle class="w-4 h-4 shrink-0 mt-px" />
               <p class="text-xs leading-relaxed">
                 La clôture exige un diagnostic complet - sous-système, mode de défaillance et cause racine.

@@ -26,12 +26,12 @@
       <div class="flex items-center gap-2"><UserAvatar :name="item.employeeName" size="sm" /><span class="truncate">{{ item.employeeName }}</span></div>
     </template>
     <template #cell-type="{ item }"><span class="whitespace-nowrap">{{ item.type }}</span></template>
-    <template #cell-dates="{ item }"><span class="whitespace-nowrap text-[11px]">{{ item.startDate }} → {{ item.endDate }}</span></template>
+    <template #cell-dates="{ item }"><span class="whitespace-nowrap text-xs">{{ item.startDate }} → {{ item.endDate }}</span></template>
     <template #cell-workingDays="{ item }"><span class="font-medium">{{ item.workingDays }}j</span></template>
     <!-- Cellules MISSIONS -->
     <template #cell-code="{ item }"><span class="font-mono text-xs font-semibold text-primary">{{ item.code }}</span></template>
     <template #cell-destination="{ item }"><span class="truncate">{{ item.destination }}</span></template>
-    <template #cell-missionDates="{ item }"><span class="whitespace-nowrap text-[11px]">{{ shortDate(item.departureDate) }} → {{ shortDate(item.returnDate) }}</span></template>
+    <template #cell-missionDates="{ item }"><span class="whitespace-nowrap text-xs">{{ shortDate(item.departureDate) }} → {{ shortDate(item.returnDate) }}</span></template>
     <template #cell-totalMission="{ item }"><span class="font-semibold tabular-nums whitespace-nowrap">{{ fmtNum(item.totalMission) }} MGA</span></template>
     <!-- Commun -->
     <template #cell-status="{ item }"><StatusPill :status="item.status" /></template>
@@ -46,21 +46,21 @@
             <UserAvatar :name="item.employeeName" size="md" />
             <div class="min-w-0">
               <div class="text-sm font-semibold text-foreground truncate">{{ item.employeeName }}</div>
-              <div class="text-[11px] text-muted-foreground">{{ item.type }}</div>
+              <div class="text-xs text-muted-foreground">{{ item.type }}</div>
             </div>
           </div>
           <div><StatusPill :status="item.status" /></div>
-          <div class="grid grid-cols-2 gap-2 text-[12px]">
-            <div><div class="text-muted-foreground text-[11px]">Début</div>{{ item.startDate }}</div>
-            <div><div class="text-muted-foreground text-[11px]">Fin</div>{{ item.endDate }}</div>
-            <div><div class="text-muted-foreground text-[11px]">Jours ouvrés</div>{{ item.workingDays }}j</div>
-            <div><div class="text-muted-foreground text-[11px]">Soumis le</div>{{ item.submittedAt }}</div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><div class="text-muted-foreground text-xs">Début</div>{{ item.startDate }}</div>
+            <div><div class="text-muted-foreground text-xs">Fin</div>{{ item.endDate }}</div>
+            <div><div class="text-muted-foreground text-xs">Jours ouvrés</div>{{ item.workingDays }}j</div>
+            <div><div class="text-muted-foreground text-xs">Soumis le</div>{{ item.submittedAt }}</div>
           </div>
-          <div v-if="item.reason" class="text-[12px]">
-            <div class="text-muted-foreground text-[11px]">Motif</div>{{ item.reason }}
+          <div v-if="item.reason" class="text-xs">
+            <div class="text-muted-foreground text-xs">Motif</div>{{ item.reason }}
           </div>
-          <div v-if="item.rejectionReason" class="text-[12px] text-danger">
-            <div class="text-[11px] font-medium">Motif du refus</div>{{ item.rejectionReason }}
+          <div v-if="item.rejectionReason" class="text-xs text-danger">
+            <div class="text-xs font-medium">Motif du refus</div>{{ item.rejectionReason }}
           </div>
           <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
           <AbsenceWorkflowActions :leave="item" />
@@ -72,22 +72,22 @@
             <UserAvatar :name="item.employeeName" size="md" />
             <div class="min-w-0">
               <div class="text-sm font-semibold text-foreground truncate">{{ item.employeeName }}</div>
-              <div class="text-[11px] text-muted-foreground font-mono">{{ item.code }}</div>
+              <div class="text-xs text-muted-foreground font-mono">{{ item.code }}</div>
             </div>
           </div>
           <div><StatusPill :status="item.status" /></div>
-          <div class="grid grid-cols-2 gap-2 text-[12px]">
-            <div><div class="text-muted-foreground text-[11px]">Destination</div>{{ item.destination }}</div>
-            <div><div class="text-muted-foreground text-[11px]">Durée</div>{{ item.numberOfDays }}j</div>
-            <div><div class="text-muted-foreground text-[11px]">Départ</div>{{ shortDate(item.departureDate) }}</div>
-            <div><div class="text-muted-foreground text-[11px]">Retour</div>{{ shortDate(item.returnDate) }}</div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><div class="text-muted-foreground text-xs">Destination</div>{{ item.destination }}</div>
+            <div><div class="text-muted-foreground text-xs">Durée</div>{{ item.numberOfDays }}j</div>
+            <div><div class="text-muted-foreground text-xs">Départ</div>{{ shortDate(item.departureDate) }}</div>
+            <div><div class="text-muted-foreground text-xs">Retour</div>{{ shortDate(item.returnDate) }}</div>
           </div>
-          <div class="text-[12px]">
-            <div class="text-muted-foreground text-[11px]">Total mission</div>
+          <div class="text-xs">
+            <div class="text-muted-foreground text-xs">Total mission</div>
             <span class="font-semibold text-primary">{{ fmtNum(item.totalMission) }} MGA</span>
           </div>
-          <div v-if="item.purpose" class="text-[12px]">
-            <div class="text-muted-foreground text-[11px]">Objet</div>{{ item.purpose }}
+          <div v-if="item.purpose" class="text-xs">
+            <div class="text-muted-foreground text-xs">Objet</div>{{ item.purpose }}
           </div>
           <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item)">Ouvrir la fiche</button>
           <MissionWorkflowActions :mission="item" />
@@ -98,7 +98,7 @@
 
     <template #empty>
       <ClipboardCheck class="w-8 h-8" />
-      <p class="text-[13px]">{{ scope === 'absences' ? 'Aucune demande d\'absence' : 'Aucun ordre de mission' }}</p>
+      <p class="text-sm">{{ scope === 'absences' ? 'Aucune demande d\'absence' : 'Aucun ordre de mission' }}</p>
     </template>
 
     <AbsenceCard v-if="scope === 'absences' && openAbsenceId !== null" :leaves="(filtered as LeaveRequest[])" :request-id="openAbsenceId" @close="openAbsenceId = null" />

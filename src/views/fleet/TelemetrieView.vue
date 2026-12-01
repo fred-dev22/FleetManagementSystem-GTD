@@ -357,7 +357,7 @@ function fuelClass(pct: number): string {
 
 <style scoped>
 .telemetrie-view {
-  padding: 24px;
+  padding: 16px 8px;
   font-family: inherit;
 }
 
@@ -366,9 +366,9 @@ function fuelClass(pct: number): string {
 }
 
 .page-header h1 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-card-foreground, #212121);
 }
 
 .sim-banner {

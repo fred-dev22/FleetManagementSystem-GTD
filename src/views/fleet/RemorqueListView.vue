@@ -49,7 +49,7 @@
     </template>
 
     <template #cell-id="{ item }">
-      <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
+      <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
     </template>
     <template #cell-plaque="{ item }">
       <button class="font-mono font-semibold text-foreground hover:text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer" @click="openCard(item.id)">
@@ -57,7 +57,7 @@
       </button>
     </template>
     <template #cell-type="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', typeClass(item.type)]">{{ item.type ?? '-' }}</span>
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', typeClass(item.type)]">{{ item.type ?? '-' }}</span>
     </template>
     <template #cell-capacite="{ item }">
       <span class="text-foreground font-medium">{{ item.capacite ? `${item.capacite} ${item.uniteCapacite ?? ''}` : '-' }}</span>
@@ -66,21 +66,21 @@
       <span class="font-mono text-xs text-muted-foreground">{{ item.tracteurPlaque ?? '-' }}</span>
     </template>
     <template #cell-statut="{ item }">
-      <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', statutClass(item.statutAdmin)]">{{ statutLabel(item.statutAdmin) }}</span>
+      <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', statutClass(item.statutAdmin)]">{{ statutLabel(item.statutAdmin) }}</span>
     </template>
 
     <template #details-panel="{ item }">
       <div class="flex flex-col gap-3">
         <div>
-          <span class="text-[11px] font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
+          <span class="text-xs font-bold px-[7px] py-0.5 rounded bg-primary/10 text-primary tracking-[0.04em]">{{ item.id }}</span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.plaque }}</div>
-          <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full mt-1 inline-block', typeClass(item.type)]">{{ item.type }}</span>
+          <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full mt-1 inline-block', typeClass(item.type)]">{{ item.type }}</span>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-[12px]">
-          <div><div class="text-muted-foreground text-[11px]">Capacité</div>{{ item.capacite ? `${item.capacite} ${item.uniteCapacite ?? ''}` : '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Tracteur attelé</div><span class="font-mono">{{ item.tracteurPlaque ?? '-' }}</span></div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Statut</div>
-            <span :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', statutClass(item.statutAdmin)]">{{ statutLabel(item.statutAdmin) }}</span>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div><div class="text-muted-foreground text-xs">Capacité</div>{{ item.capacite ? `${item.capacite} ${item.uniteCapacite ?? ''}` : '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Tracteur attelé</div><span class="font-mono">{{ item.tracteurPlaque ?? '-' }}</span></div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Statut</div>
+            <span :class="['text-xs font-medium px-2.5 py-0.5 rounded-full', statutClass(item.statutAdmin)]">{{ statutLabel(item.statutAdmin) }}</span>
           </div>
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="openCard(item.id)">Ouvrir la fiche</button>
@@ -90,7 +90,7 @@
 
     <template #empty>
       <Container class="w-8 h-8" />
-      <p class="text-[13px]">Aucune remorque trouvée</p>
+      <p class="text-sm">Aucune remorque trouvée</p>
     </template>
 
     <RemorqueCard v-if="openCardId !== null" :remorques="store.remorques" :remorque-id="openCardId" @close="openCardId = null" />
@@ -112,8 +112,8 @@ import { useRemorquesStore } from '../../stores/remorques'
 
 const store = useRemorquesStore()
 
-const kpiItem = 'bg-card border border-border rounded-lg px-3.5 py-3 flex items-center gap-3'
-const kpiIcon = 'w-9 h-9 rounded-lg flex items-center justify-center shrink-0'
+const kpiItem = 'bg-card border border-border rounded px-3.5 py-3 flex items-center gap-3'
+const kpiIcon = 'w-9 h-9 rounded flex items-center justify-center shrink-0'
 const kpiVal  = 'text-[22px] font-bold leading-none'
 const kpiLbl  = 'text-xs text-muted-foreground mt-0.5'
 

@@ -1,14 +1,14 @@
 <template>
   <div v-if="param.justification"
-    class="mt-3 rounded-lg bg-warning-bg/40 border border-warning/20 px-3 py-2.5">
-    <p class="text-[11px] text-warning leading-relaxed">
+    class="mt-3 rounded bg-warning-bg/40 border border-warning/20 px-3 py-2.5">
+    <p class="text-xs text-warning leading-relaxed">
       <strong>D’où vient cette valeur.</strong> {{ param.justification }}
     </p>
   </div>
 
   <div v-else-if="modifie" class="mt-3 flex items-center justify-between gap-2">
     <button
-      class="text-[11px] font-medium text-muted-foreground bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1 hover:text-primary shrink-0"
+      class="text-xs font-medium text-muted-foreground bg-transparent border-0 cursor-pointer p-0 inline-flex items-center gap-1 hover:text-primary shrink-0"
       title="Revenir à la valeur de départ"
       @click="store.restaurerSimulation(groupe)"
     >

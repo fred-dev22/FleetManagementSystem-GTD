@@ -11,13 +11,13 @@
     <!-- Indicateurs, mêmes tuiles que les autres pages -->
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-3.5">
       <div v-for="k in kpis" :key="k.label"
-        class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+        class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
           <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
         </div>
         <div class="min-w-0">
           <p class="text-xl font-bold leading-none truncate" :class="k.cls">{{ k.value }}</p>
-          <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+          <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
         </div>
       </div>
     </div>
@@ -32,14 +32,14 @@
 
         <div class="flex flex-col gap-1.5">
           <button v-for="a in aTraiter" :key="a.libelle"
-            class="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left bg-transparent border-0 cursor-pointer transition-colors hover:bg-background"
+            class="flex items-center justify-between gap-3 rounded px-3 py-2.5 text-left bg-transparent border-0 cursor-pointer transition-colors hover:bg-accent"
             @click="router.push({ name: a.route })">
             <div class="flex items-start gap-2.5 min-w-0">
               <component :is="a.icon" class="w-4 h-4 shrink-0 mt-px"
                 :class="a.nb ? a.cls : 'text-muted-foreground'" />
               <div class="min-w-0">
                 <p class="text-xs font-medium text-foreground">{{ a.libelle }}</p>
-                <p class="text-[11px] text-muted-foreground">{{ a.detail }}</p>
+                <p class="text-xs text-muted-foreground">{{ a.detail }}</p>
               </div>
             </div>
             <span class="text-sm font-bold shrink-0" :class="a.nb ? a.cls : 'text-muted-foreground'">
@@ -53,7 +53,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><Wrench class="w-4 h-4 text-primary" /> Interventions en cours</h2>
-          <button :class="L.btnOutline" @click="router.push({ name: 'maintenance-ordres' })">
+          <button class="text-xs text-primary hover:underline font-medium bg-transparent border-0 cursor-pointer" @click="router.push({ name: 'maintenance-ordres' })">
             Tout voir
           </button>
         </div>
@@ -77,7 +77,7 @@
                 <span class="text-xs">{{ o.sousSysteme ? LIB_SOUS_SYSTEME[o.sousSysteme] : '-' }}</span>
               </td>
               <td :class="L.td">
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full" :class="CLS_STATUT[o.statut]">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="CLS_STATUT[o.statut]">
                   {{ LIB_STATUT_OT[o.statut] }}
                 </span>
               </td>
@@ -90,7 +90,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><CalendarOff class="w-4 h-4 text-primary" /> Véhicules immobilisés</h2>
-          <button :class="L.btnOutline" @click="router.push({ name: 'maintenance-indisponibilites' })">
+          <button class="text-xs text-primary hover:underline font-medium bg-transparent border-0 cursor-pointer" @click="router.push({ name: 'maintenance-indisponibilites' })">
             Tout voir
           </button>
         </div>
@@ -109,10 +109,10 @@
             <tr v-for="i in store.indisposEnCours" :key="i.id" :class="L.rowHover">
               <td :class="L.td"><span class="font-mono text-xs">{{ i.vehiculePlaque }}</span></td>
               <td :class="L.td">
-                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-danger-bg text-danger">
+                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-danger-bg text-danger">
                   {{ i.code }}
                 </span>
-                <div class="text-[11px] text-muted-foreground">{{ libelleDuCode(i.code) }}</div>
+                <div class="text-xs text-muted-foreground">{{ libelleDuCode(i.code) }}</div>
               </td>
               <td :class="L.td">
                 <span class="text-xs font-medium"
@@ -129,7 +129,7 @@
       <div :class="L.card">
         <div :class="L.cardHeader">
           <h2 :class="L.cardTitle"><Gauge class="w-4 h-4 text-primary" /> Pannes par sous-système</h2>
-          <button :class="L.btnOutline" @click="router.push({ name: 'maintenance-fiabilite' })">
+          <button class="text-xs text-primary hover:underline font-medium bg-transparent border-0 cursor-pointer" @click="router.push({ name: 'maintenance-fiabilite' })">
             Fiabilité
           </button>
         </div>
@@ -143,7 +143,7 @@
               <span class="text-xs text-foreground">{{ LIB_SOUS_SYSTEME[p.sousSysteme] }}</span>
               <span class="text-xs font-semibold">{{ p.nb }}</span>
             </div>
-            <div class="h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div class="h-2 rounded-full bg-muted overflow-hidden">
               <div class="h-full bg-primary rounded-full" :style="{ width: (p.nb / maxPannes * 100) + '%' }" />
             </div>
           </div>
@@ -187,7 +187,7 @@ const CLS_STATUT: Record<StatutOT, string> = {
   en_cours:           'bg-primary/10 text-primary',
   attente_validation: 'bg-warning-bg text-warning',
   cloture:            'bg-success-bg text-success',
-  annule:             'bg-gray-100 text-gray-400',
+  annule:             'bg-muted text-muted-foreground',
 }
 
 /** Échéances dépassées, calculées depuis les plans d'entretien. */
@@ -233,6 +233,6 @@ const kpis = computed(() => [
     icon: AlertTriangle, bg: 'bg-success-bg', iconColor: 'text-success',
     cls: (store.ratioPreventif ?? 0) >= 60 ? 'text-success' : 'text-danger' },
   { label: 'Coût pièces', value: fmtAr(store.coutTotal),
-    icon: PackageSearch, bg: 'bg-gray-100', iconColor: 'text-gray-600', cls: 'text-foreground' },
+    icon: PackageSearch, bg: 'bg-muted', iconColor: 'text-muted-foreground', cls: 'text-foreground' },
 ])
 </script>

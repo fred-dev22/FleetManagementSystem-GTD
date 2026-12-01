@@ -84,7 +84,7 @@ function confirmReject() {
     <textarea v-model="rejectModal.reason" :class="cls.fieldTextarea" placeholder="Indiquez le motif du refus…" rows="4"></textarea>
     <div v-if="rejectModal.error" :class="cls.fieldError">{{ rejectModal.error }}</div>
     <template #footer>
-      <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-0 bg-danger text-white transition-colors hover:opacity-90" @click="confirmReject">Confirmer le refus</button>
+      <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-sm font-semibold cursor-pointer border-0 bg-danger text-white transition-colors hover:opacity-90" @click="confirmReject">Confirmer le refus</button>
       <button :class="cls.btnOutline" @click="rejectModal.open = false">Annuler</button>
     </template>
   </ModalShell>

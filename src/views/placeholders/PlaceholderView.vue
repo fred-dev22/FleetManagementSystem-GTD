@@ -1,21 +1,12 @@
 <template>
-  <div :class="[L.shell, L.pagePadding]">
-    <AppTopNav :user="auth.user" />
-    <div :class="L.mainLayout">
-      <AppSidebar />
-      <main :class="L.content">
-        <ComingSoonView :title="(route.meta.title as string) ?? 'Module en développement'" />
-      </main>
-    </div>
+  <div class="px-2 py-4">
+    <ComingSoonView :title="(route.meta.title as string) ?? 'Module en développement'" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { AppTopNav, AppSidebar, ComingSoonView } from '../../components'
-import * as L from '../../lib/listClasses'
-import { useAuthStore } from '../../stores/auth'
+import { ComingSoonView } from '../../components'
 
-const auth  = useAuthStore()
 const route = useRoute()
 </script>

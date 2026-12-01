@@ -45,7 +45,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
             <span>{{ bannerLabel }}</span>
           </div>
           <div class="flex items-center gap-3">
-            <span class="flex items-center gap-1 text-yellow-200">
+            <span class="flex items-center gap-1 text-warning">
               <Plus class="w-4 h-4" /> Création
             </span>
           </div>
@@ -60,7 +60,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                 v-if="draftLabel"
                 @click="emit('saveDraft')"
                 :disabled="isSaving"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-background transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-accent transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Save class="w-4 h-4" />
                 {{ draftLabel }}
@@ -77,7 +77,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               <button
                 @click="emit('close')"
                 :disabled="isSaving"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-background transition disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-accent transition disabled:opacity-50 cursor-pointer"
               >
                 <X class="w-4 h-4" /> Annuler
               </button>

@@ -1,5 +1,5 @@
 <template>
-  <div class="px-7 py-6">
+  <div class="px-2 py-4">
 
         <div :class="L.pageHeader">
           <div>
@@ -41,7 +41,7 @@
             <div>
               <div :class="kpiVal" class="flex items-center gap-1.5">
                 {{ store.pendingEntities.length }}
-                <span v-if="store.pendingEntities.length > 0" class="bg-danger text-white text-[9px] font-bold px-[5px] py-px rounded-full">!</span>
+                <span v-if="store.pendingEntities.length > 0" class="bg-danger text-white text-xs font-bold px-[5px] py-px rounded-full">!</span>
               </div>
               <div :class="kpiLbl">En attente</div>
             </div>
@@ -64,8 +64,8 @@ import EntityTabsContent  from '../../components/entities/EntityTabsContent.vue'
 const auth  = useAuthStore()
 const store = useEntityStore()
 
-const kpiItem = 'bg-card border border-border rounded-lg px-3.5 py-3 flex items-center gap-3'
-const kpiIcon = 'w-9 h-9 rounded-lg flex items-center justify-center shrink-0'
+const kpiItem = 'bg-card border border-border rounded px-3.5 py-3 flex items-center gap-3'
+const kpiIcon = 'w-9 h-9 rounded flex items-center justify-center shrink-0'
 const kpiVal = 'text-[22px] font-bold leading-none'
 const kpiLbl = 'text-xs text-muted-foreground mt-0.5'
 </script>

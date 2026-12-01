@@ -29,13 +29,13 @@
     <template #above-table>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-3.5">
         <div v-for="k in kpis" :key="k.label"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" :class="k.bg">
+          class="bg-card rounded border border-border px-4 py-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded flex items-center justify-center shrink-0" :class="k.bg">
             <component :is="k.icon" class="w-4.5 h-4.5" :class="k.iconColor" />
           </div>
           <div class="min-w-0">
             <p class="text-xl font-bold leading-none truncate">{{ k.value }}</p>
-            <p class="text-xs text-gray-500 mt-0.5">{{ k.label }}</p>
+            <p class="text-xs text-muted-foreground mt-0.5">{{ k.label }}</p>
           </div>
         </div>
       </div>
@@ -83,17 +83,17 @@
 
     <template #cell-vehicule="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.vehiculePlaque }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.chauffeurNom ?? '-' }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.chauffeurNom ?? '-' }}</div>
     </template>
 
     <template #cell-bons="{ item }">
       <span class="text-sm font-bold text-primary">{{ item.nombreBons ?? '-' }}</span>
-      <div v-if="item.litresParBon" class="text-[11px] text-muted-foreground">{{ item.litresParBon }} L/bon</div>
+      <div v-if="item.litresParBon" class="text-xs text-muted-foreground">{{ item.litresParBon }} L/bon</div>
     </template>
 
     <template #cell-litres="{ item }">
       <span class="text-xs font-medium">{{ fmtL(item.litres) }}</span>
-      <div v-if="item.pleinComplet" class="text-[11px] text-primary">plein complet</div>
+      <div v-if="item.pleinComplet" class="text-xs text-primary">plein complet</div>
     </template>
 
     <template #cell-montant="{ item }">
@@ -101,12 +101,12 @@
     </template>
 
     <template #cell-canal="{ item }">
-      <span class="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{{ item.canal ? LIB_CANAL[item.canal] : "-" }}</span>
+      <span class="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{{ item.canal ? LIB_CANAL[item.canal] : "-" }}</span>
     </template>
 
     <template #cell-controles="{ item }">
       <span v-if="item.statut === 'valide'" class="text-xs font-medium px-2 py-0.5 rounded-full bg-success-bg text-success">Conforme</span>
-      <span v-else-if="item.statut === 'qualifie'" class="text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">Qualifiée</span>
+      <span v-else-if="item.statut === 'qualifie'" class="text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground">Qualifiée</span>
       <span v-else class="text-xs font-medium px-2 py-0.5 rounded-full bg-danger-bg text-danger">
         {{ (item.controles ?? []).filter(c => !c.ok).length }} anomalie(s)
       </span>
@@ -119,7 +119,7 @@
 
     <template #cell-plaqueConso="{ item }">
       <span class="font-mono font-semibold text-foreground">{{ item.vehiculePlaque }}</span>
-      <div class="text-[11px] text-muted-foreground">{{ item.chauffeurNom ?? '-' }}</div>
+      <div class="text-xs text-muted-foreground">{{ item.chauffeurNom ?? '-' }}</div>
     </template>
 
     <template #cell-km="{ item }">
@@ -136,7 +136,7 @@
 
     <template #cell-reference="{ item }">
       <span class="text-xs text-muted-foreground">{{ item.refConso }}</span>
-      <div v-if="item.trajetCode" class="text-[11px] text-muted-foreground font-mono">{{ item.trajetCode }}</div>
+      <div v-if="item.trajetCode" class="text-xs text-muted-foreground font-mono">{{ item.trajetCode }}</div>
     </template>
 
     <template #cell-ecartConso="{ item }">
@@ -165,11 +165,11 @@
 
     <template #cell-part="{ item }">
       <div class="flex items-center gap-2">
-        <div class="w-24 h-2 rounded-full bg-gray-100 overflow-hidden">
+        <div class="w-24 h-2 rounded-full bg-muted overflow-hidden">
           <div class="h-full bg-primary rounded-full"
             :style="{ width: (store.totalBons ? ((item.bons ?? 0) / store.totalBons) * 100 : 0) + '%' }" />
         </div>
-        <span class="text-[11px] text-muted-foreground">
+        <span class="text-xs text-muted-foreground">
           {{ store.totalBons ? Math.round(((item.bons ?? 0) / store.totalBons) * 100) : 0 }} %
         </span>
       </div>
@@ -181,21 +181,21 @@
         <div>
           <span class="text-xs font-medium px-2 py-0.5 rounded-full"
             :class="item.statut === 'valide' ? 'bg-success-bg text-success'
-                  : item.statut === 'qualifie' ? 'bg-gray-100 text-gray-600' : 'bg-danger-bg text-danger'">
+                  : item.statut === 'qualifie' ? 'bg-muted text-muted-foreground' : 'bg-danger-bg text-danger'">
             {{ item.statut === 'valide' ? 'Conforme' : item.statut === 'qualifie' ? 'Qualifiée' : 'En anomalie' }}
           </span>
           <div class="font-mono font-semibold text-foreground mt-1.5">{{ item.vehiculePlaque }}</div>
           <div class="text-xs text-muted-foreground">{{ fmtDateTime(item.date) }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Bons</div>{{ item.nombreBons ?? '-' }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Litres</div>{{ fmtL(item.litres) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Montant</div>{{ fmtAr(item.montant) }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Lieu déclaré</div>{{ item.lieu }}</div>
+          <div><div class="text-muted-foreground text-xs">Bons</div>{{ item.nombreBons ?? '-' }}</div>
+          <div><div class="text-muted-foreground text-xs">Litres</div>{{ fmtL(item.litres) }}</div>
+          <div><div class="text-muted-foreground text-xs">Montant</div>{{ fmtAr(item.montant) }}</div>
+          <div><div class="text-muted-foreground text-xs">Chauffeur</div>{{ item.chauffeurNom ?? '-' }}</div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Lieu déclaré</div>{{ item.lieu }}</div>
         </div>
         <div v-if="item.positionVehicule && item.positionVehicule.ecartKm > 2"
-          class="bg-danger-bg text-danger rounded-md px-2.5 py-2 text-[11px] leading-snug">
+          class="bg-danger-bg text-danger rounded px-2.5 py-2 text-xs leading-snug">
           Véhicule à {{ item.positionVehicule.ecartKm.toFixed(1) }} km du lieu déclaré à l’horodatage indiqué.
         </div>
         <button :class="L.btnPrimary" class="w-full justify-center" @click="item.id && openCard(item.id)">
@@ -209,19 +209,19 @@
           <div class="text-xs text-muted-foreground">{{ fmtDate(item.du) }} → {{ fmtDate(item.au) }}</div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Kilomètres</div>{{ (item.km ?? 0).toLocaleString('fr-FR') }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Litres</div>{{ (item.litres ?? 0).toLocaleString('fr-FR') }}</div>
-          <div><div class="text-muted-foreground text-[11px]">L / 100 km</div>{{ item.litresPour100km }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Référence</div>{{ item.refConso }}</div>
+          <div><div class="text-muted-foreground text-xs">Kilomètres</div>{{ (item.km ?? 0).toLocaleString('fr-FR') }}</div>
+          <div><div class="text-muted-foreground text-xs">Litres</div>{{ (item.litres ?? 0).toLocaleString('fr-FR') }}</div>
+          <div><div class="text-muted-foreground text-xs">L / 100 km</div>{{ item.litresPour100km }}</div>
+          <div><div class="text-muted-foreground text-xs">Référence</div>{{ item.refConso }}</div>
         </div>
       </div>
 
       <div v-else class="flex flex-col gap-3">
         <div class="font-mono font-semibold text-foreground">{{ item.plaque }}</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div><div class="text-muted-foreground text-[11px]">Bons</div>{{ item.bons }}</div>
-          <div><div class="text-muted-foreground text-[11px]">Litres</div>{{ fmtL(item.litres) }}</div>
-          <div class="col-span-2"><div class="text-muted-foreground text-[11px]">Montant</div>{{ fmtAr(item.montant) }}</div>
+          <div><div class="text-muted-foreground text-xs">Bons</div>{{ item.bons }}</div>
+          <div><div class="text-muted-foreground text-xs">Litres</div>{{ fmtL(item.litres) }}</div>
+          <div class="col-span-2"><div class="text-muted-foreground text-xs">Montant</div>{{ fmtAr(item.montant) }}</div>
         </div>
       </div>
     </template>

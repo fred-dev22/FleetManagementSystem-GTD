@@ -265,7 +265,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
             <span>Importer · {{ config.title }}</span>
           </div>
           <div class="flex items-center gap-3">
-            <span class="flex items-center gap-1 text-yellow-200">
+            <span class="flex items-center gap-1 text-warning">
               <Upload class="w-4 h-4" /> Import
             </span>
           </div>
@@ -279,7 +279,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               <button
                 v-if="step === 2"
                 :disabled="importing"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-background transition disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-accent transition disabled:opacity-50 cursor-pointer"
                 @click="goBack"
               >
                 <ArrowLeft class="w-4 h-4" /> Retour
@@ -297,7 +297,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               <button
                 v-if="step < 3"
                 :disabled="importing"
-                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-background transition disabled:opacity-50 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-card-foreground border border-border rounded hover:bg-accent transition disabled:opacity-50 cursor-pointer"
                 @click="handleClose"
               >
                 <X class="w-4 h-4" /> Annuler
@@ -309,11 +309,11 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
           <div class="flex items-start max-w-[420px] w-full mx-auto mt-5">
             <template v-for="(label, i) in STEP_LABELS" :key="label">
               <div class="flex flex-col items-center shrink-0">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-[12px] transition-all shrink-0" :class="stepCircleClass(i + 1)">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all shrink-0" :class="stepCircleClass(i + 1)">
                   <Check v-if="i + 1 < step" class="w-3.5 h-3.5" />
                   <span v-else>{{ i + 1 }}</span>
                 </div>
-                <span class="text-[11px] font-medium mt-1.5 text-center" :class="i + 1 === step ? 'text-primary' : 'text-muted-foreground'">{{ label }}</span>
+                <span class="text-xs font-medium mt-1.5 text-center" :class="i + 1 === step ? 'text-primary' : 'text-muted-foreground'">{{ label }}</span>
               </div>
               <div v-if="i < STEP_LABELS.length - 1" class="flex-1 h-[2px] rounded-sm self-center mb-4 transition-colors" :class="i + 1 < step ? 'bg-primary' : 'bg-border'"></div>
             </template>
@@ -325,12 +325,12 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 
           <!-- ═══ ÉTAPE 1 ═══ -->
           <template v-if="step === 1">
-            <p class="text-[13px] text-muted-foreground mb-4">{{ config.intro }}</p>
+            <p class="text-sm text-muted-foreground mb-4">{{ config.intro }}</p>
 
             <div v-if="config.dependencies.length" class="mb-5 flex flex-col gap-2">
               <div
                 v-for="(dep, i) in config.dependencies" :key="i"
-                class="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-[12px]"
+                class="flex items-center justify-between gap-3 rounded px-3 py-2.5 text-xs"
                 :class="dep.ok() ? 'bg-success-bg text-success' : dep.required ? 'bg-danger-bg text-danger' : 'bg-warning-bg text-warning'"
               >
                 <div class="flex items-center gap-2">
@@ -342,7 +342,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                   Aller créer
                 </button>
               </div>
-              <p v-if="blockingDependency" class="text-[11px] text-danger">
+              <p v-if="blockingDependency" class="text-xs text-danger">
                 Assurez-vous d'avoir déjà importé ou créé ces éléments avant de continuer.
               </p>
             </div>
@@ -353,23 +353,23 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               </button>
 
               <label
-                class="flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-lg py-10 px-4 text-center cursor-pointer transition-colors"
+                class="flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded py-10 px-4 text-center cursor-pointer transition-colors"
                 :class="dragOver ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'"
                 @dragover.prevent="dragOver = true"
                 @dragleave.prevent="dragOver = false"
                 @drop.prevent="onDrop"
               >
                 <Upload class="w-6 h-6 text-muted-foreground" />
-                <span class="text-[13px] text-foreground font-medium">Glissez un fichier CSV ici, ou cliquez pour parcourir</span>
-                <span v-if="fileReady" class="text-[11px] text-success flex items-center gap-1"><CheckCircle2 class="w-3.5 h-3.5" /> {{ fileName }} — {{ rows.length }} ligne(s), prêt</span>
-                <span v-else-if="fileName" class="text-[11px] text-primary">{{ fileName }}</span>
+                <span class="text-sm text-foreground font-medium">Glissez un fichier CSV ici, ou cliquez pour parcourir</span>
+                <span v-if="fileReady" class="text-xs text-success flex items-center gap-1"><CheckCircle2 class="w-3.5 h-3.5" /> {{ fileName }} — {{ rows.length }} ligne(s), prêt</span>
+                <span v-else-if="fileName" class="text-xs text-primary">{{ fileName }}</span>
                 <input type="file" accept=".csv" class="hidden" @change="onFileInput" />
               </label>
 
               <p v-if="fileError" :class="[cls.fieldErrorBlock, 'mt-3']">
                 <FileWarning class="w-3.5 h-3.5 shrink-0" /> {{ fileError }}
               </p>
-              <p v-if="fileReady" class="text-[12px] text-muted-foreground mt-3">
+              <p v-if="fileReady" class="text-xs text-muted-foreground mt-3">
                 Fichier différent ? Déposez-en un autre ci-dessus avant de cliquer sur « Suivant ».
               </p>
             </template>
@@ -378,14 +378,14 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
           <!-- ═══ ÉTAPE 2 ═══ -->
           <template v-else-if="step === 2">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[13px] text-foreground">{{ rows.length }} ligne(s) détectée(s)</span>
-              <span v-if="issueCount > 0" class="text-[12px] text-warning flex items-center gap-1">
+              <span class="text-sm text-foreground">{{ rows.length }} ligne(s) détectée(s)</span>
+              <span v-if="issueCount > 0" class="text-xs text-warning flex items-center gap-1">
                 <AlertTriangle class="w-3.5 h-3.5" /> {{ issueCount }} ligne(s) à corriger
               </span>
             </div>
 
-            <div class="overflow-x-auto border border-border rounded-lg">
-              <table class="w-full text-[12px] border-collapse">
+            <div class="overflow-x-auto border border-border rounded">
+              <table class="w-full text-xs border-collapse">
                 <thead>
                   <tr class="bg-background">
                     <th class="px-2 py-2 text-left font-semibold text-muted-foreground w-8"></th>
@@ -408,7 +408,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                       <select
                         v-if="col.type === 'select'"
                         v-model="row.values[col.key]"
-                        class="h-7 px-1.5 border border-border rounded text-[12px] bg-background outline-none w-full min-w-[130px]"
+                        class="h-7 px-1.5 border border-border rounded text-xs bg-background outline-none w-full min-w-[130px]"
                         :class="{ '!border-danger': col.required && !row.values[col.key] }"
                       >
                         <option value="">{{ row.raw[col.key] ? `« ${row.raw[col.key]} » introuvable` : '—' }}</option>
@@ -425,7 +425,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
                         v-else
                         :type="col.type === 'date' ? 'date' : col.type === 'number' ? 'number' : 'text'"
                         v-model="row.values[col.key]"
-                        class="h-7 px-1.5 border border-border rounded text-[12px] bg-background outline-none w-full min-w-[100px]"
+                        class="h-7 px-1.5 border border-border rounded text-xs bg-background outline-none w-full min-w-[100px]"
                         :class="{ '!border-danger': col.required && !row.values[col.key] }"
                       />
                     </td>
@@ -453,7 +453,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
           <template v-else>
             <div v-if="!done" class="flex flex-col items-center justify-center gap-4 py-10">
               <Loader2 class="w-8 h-8 text-primary animate-spin" />
-              <div class="text-[13px] text-foreground">
+              <div class="text-sm text-foreground">
                 Import en cours, élément {{ progress.current }} sur {{ progress.total }}
               </div>
               <div class="w-full max-w-md h-2 bg-background rounded-full overflow-hidden border border-border">
@@ -463,32 +463,32 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 
             <div v-else class="flex flex-col gap-4">
               <div class="flex items-center gap-4">
-                <div class="flex-1 bg-success-bg rounded-lg px-4 py-3 text-center">
+                <div class="flex-1 bg-success-bg rounded px-4 py-3 text-center">
                   <div class="text-[22px] font-semibold text-success">{{ succeededCount }}</div>
-                  <div class="text-[11px] text-success">Réussi(s)</div>
+                  <div class="text-xs text-success">Réussi(s)</div>
                 </div>
-                <div class="flex-1 bg-danger-bg rounded-lg px-4 py-3 text-center">
+                <div class="flex-1 bg-danger-bg rounded px-4 py-3 text-center">
                   <div class="text-[22px] font-semibold text-danger">{{ failedResults.length }}</div>
-                  <div class="text-[11px] text-danger">Échoué(s)</div>
+                  <div class="text-xs text-danger">Échoué(s)</div>
                 </div>
               </div>
 
-              <div v-if="failedResults.length > 0" class="border border-border rounded-lg overflow-hidden">
-                <div class="bg-background px-3 py-2 text-[11px] font-semibold text-muted-foreground">Détail des erreurs</div>
+              <div v-if="failedResults.length > 0" class="border border-border rounded overflow-hidden">
+                <div class="bg-background px-3 py-2 text-xs font-semibold text-muted-foreground">Détail des erreurs</div>
                 <div class="max-h-56 overflow-y-auto">
-                  <div v-for="r in failedResults" :key="r.index" class="px-3 py-2 text-[12px] border-t border-border flex items-start gap-2">
+                  <div v-for="r in failedResults" :key="r.index" class="px-3 py-2 text-xs border-t border-border flex items-start gap-2">
                     <span class="text-muted-foreground shrink-0">Ligne {{ r.index + 1 }}</span>
                     <span class="text-danger">{{ r.error }}</span>
                   </div>
                 </div>
               </div>
 
-              <div v-if="warnedResults.length > 0" class="border border-warning/30 rounded-lg overflow-hidden">
-                <div class="bg-warning-bg px-3 py-2 text-[11px] font-semibold text-warning flex items-center gap-1.5">
+              <div v-if="warnedResults.length > 0" class="border border-warning/30 rounded overflow-hidden">
+                <div class="bg-warning-bg px-3 py-2 text-xs font-semibold text-warning flex items-center gap-1.5">
                   <AlertTriangle class="w-3.5 h-3.5" /> Créé(s) avec un avertissement — à corriger manuellement
                 </div>
                 <div class="max-h-56 overflow-y-auto">
-                  <div v-for="r in warnedResults" :key="r.index" class="px-3 py-2 text-[12px] border-t border-border flex items-start gap-2">
+                  <div v-for="r in warnedResults" :key="r.index" class="px-3 py-2 text-xs border-t border-border flex items-start gap-2">
                     <span class="text-muted-foreground shrink-0">Ligne {{ r.index + 1 }}</span>
                     <span class="text-warning">{{ r.warning }}</span>
                   </div>

@@ -1,68 +1,68 @@
 <template>
-  <div class="px-7 py-6 max-w-2xl mx-auto space-y-6">
+  <div class="px-2 py-4 max-w-2xl mx-auto space-y-6">
     <!-- Header -->
     <div class="flex items-center gap-3">
-      <MapPinned class="w-7 h-7 text-blue-700" />
+      <MapPinned class="w-7 h-7 text-info" />
       <div>
-        <h1 class="text-2xl font-bold text-slate-800">{{ isEdit ? 'Modifier le site' : 'Nouveau site' }}</h1>
-        <p class="text-sm text-slate-500">{{ isEdit ? 'Mise à jour des informations du site' : 'Enregistrer un nouveau site géographique' }}</p>
+        <h1 class="text-2xl font-bold text-card-foreground">{{ isEdit ? 'Modifier le site' : 'Nouveau site' }}</h1>
+        <p class="text-sm text-muted-foreground">{{ isEdit ? 'Mise à jour des informations du site' : 'Enregistrer un nouveau site géographique' }}</p>
       </div>
     </div>
 
     <!-- Form -->
-    <form @submit.prevent="handleSubmit" class="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
+    <form @submit.prevent="handleSubmit" class="bg-card rounded border border-border p-6 space-y-5">
       <!-- Code -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Code <span class="text-red-500">*</span></label>
+        <label class="block text-sm font-medium text-card-foreground mb-1">Code <span class="text-danger">*</span></label>
         <input
           v-model="form.code"
           type="text"
           required
           placeholder="ex: GAR-TNR-01"
           @input="form.code = (form.code as string).toUpperCase()"
-          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+          class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
         />
-        <p v-if="codeError" class="text-red-500 text-xs mt-1">{{ codeError }}</p>
+        <p v-if="codeError" class="text-danger text-xs mt-1">{{ codeError }}</p>
       </div>
 
       <!-- Nom complet -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Nom complet <span class="text-red-500">*</span></label>
+        <label class="block text-sm font-medium text-card-foreground mb-1">Nom complet <span class="text-danger">*</span></label>
         <input
           v-model="form.nom"
           type="text"
           required
           placeholder="ex: Garage principal Antananarivo"
-          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
       <!-- Ville & Région -->
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Ville <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-medium text-card-foreground mb-1">Ville <span class="text-danger">*</span></label>
           <input
             v-model="form.ville"
             type="text"
             required
             placeholder="ex: Antananarivo"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Région</label>
+          <label class="block text-sm font-medium text-card-foreground mb-1">Région</label>
           <input
             v-model="form.region"
             type="text"
             placeholder="ex: Lagunes"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
 
       <!-- Type -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Type <span class="text-red-500">*</span></label>
+        <label class="block text-sm font-medium text-card-foreground mb-1">Type <span class="text-danger">*</span></label>
         <SearchableDropdown
           v-model="form.type"
           :items="optform_type"
@@ -73,44 +73,44 @@
       <!-- Latitude & Longitude -->
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Latitude</label>
+          <label class="block text-sm font-medium text-card-foreground mb-1">Latitude</label>
           <input
             v-model.number="form.latitude"
             type="number"
             step="any"
             placeholder="ex: 5.3600"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Longitude</label>
+          <label class="block text-sm font-medium text-card-foreground mb-1">Longitude</label>
           <input
             v-model.number="form.longitude"
             type="number"
             step="any"
             placeholder="ex: -4.0083"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
 
       <!-- Rayon géofence -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Rayon géofence (mètres)</label>
+        <label class="block text-sm font-medium text-card-foreground mb-1">Rayon géofence (mètres)</label>
         <input
           v-model.number="form.rayon"
           type="number"
           min="50"
           max="50000"
           placeholder="500"
-          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <p class="text-xs text-slate-400 mt-1">Par défaut : 500 m</p>
+        <p class="text-xs text-muted-foreground mt-1">Par défaut : 500 m</p>
       </div>
 
       <!-- Type alerte -->
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Type d'alerte</label>
+        <label class="block text-sm font-medium text-card-foreground mb-1">Type d'alerte</label>
         <SearchableDropdown
           v-model="form.typeAlerte"
           :items="optform_typeAlerte"
@@ -124,22 +124,22 @@
           id="actif"
           v-model="form.actif"
           type="checkbox"
-          class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500"
+          class="w-4 h-4 text-info border-border rounded focus:ring-blue-500"
         />
-        <label for="actif" class="text-sm font-medium text-slate-700">Site actif</label>
+        <label for="actif" class="text-sm font-medium text-card-foreground">Site actif</label>
       </div>
 
       <!-- Actions -->
-      <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-border">
         <router-link
           to="/fleet/sites"
-          class="px-4 py-2 text-sm text-slate-600 hover:text-slate-800 border border-slate-300 rounded-lg transition-colors"
+          class="px-4 py-2 text-sm text-muted-foreground hover:text-card-foreground border border-border rounded transition-colors"
         >
           Annuler
         </router-link>
         <button
           type="submit"
-          class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors"
+          class="inline-flex items-center gap-2 bg-info hover:bg-info text-white px-5 py-2 rounded text-sm font-medium transition-colors"
         >
           <Save class="w-4 h-4" />
           {{ isEdit ? 'Mettre à jour' : 'Enregistrer' }}

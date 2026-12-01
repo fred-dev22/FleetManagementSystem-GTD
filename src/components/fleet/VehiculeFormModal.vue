@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @click.self="emit('close')">
-      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="bg-white rounded shadow-2xl w-full max-w-lg overflow-hidden">
         <!-- Header -->
         <div class="bg-primary px-6 py-4 flex items-center justify-between">
           <h2 class="text-white font-semibold text-lg">Nouveau véhicule</h2>
@@ -11,12 +11,12 @@
         <!-- Form -->
         <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
           <div>
-            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Type de véhicule *</label>
+            <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Type de véhicule *</label>
             <div class="flex gap-3">
               <button v-for="t in ['tracteur', 'remorque']" :key="t"
                 @click="form.typeVehicule = t as any"
-                :class="form.typeVehicule === t ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 text-gray-600'"
-                class="flex-1 py-2 rounded-lg border-2 font-medium text-sm capitalize transition-colors">
+                :class="form.typeVehicule === t ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground'"
+                class="flex-1 py-2 rounded border-2 font-medium text-sm capitalize transition-colors">
                 {{ t }}
               </button>
             </div>
@@ -24,42 +24,42 @@
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Plaque *</label>
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Plaque *</label>
               <input v-model="form.plaque" placeholder="MG-0000-TX"
-                class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-                :class="plaqueEnDouble ? 'border-danger bg-danger-bg/40' : 'border-gray-200'" />
-              <p v-if="plaqueEnDouble" class="text-[11px] text-danger mt-1">Plaque déjà attribuée</p>
+                class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                :class="plaqueEnDouble ? 'border-danger bg-danger-bg/40' : 'border-border'" />
+              <p v-if="plaqueEnDouble" class="text-xs text-danger mt-1">Plaque déjà attribuée</p>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">VIN</label>
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">VIN</label>
               <input v-model="form.vin" placeholder="VIN 17 caractères"
-                class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-                :class="vinEnDouble ? 'border-danger bg-danger-bg/40' : 'border-gray-200'" />
-              <p v-if="vinEnDouble" class="text-[11px] text-danger mt-1">Châssis déjà enregistré</p>
+                class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                :class="vinEnDouble ? 'border-danger bg-danger-bg/40' : 'border-border'" />
+              <p v-if="vinEnDouble" class="text-xs text-danger mt-1">Châssis déjà enregistré</p>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Marque</label>
-              <input v-model="form.marque" placeholder="Volvo, Scania…" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Marque</label>
+              <input v-model="form.marque" placeholder="Volvo, Scania…" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Modèle</label>
-              <input v-model="form.modele" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Modèle</label>
+              <input v-model="form.modele" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Année</label>
-              <input v-model.number="form.annee" type="number" placeholder="2024" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Année</label>
+              <input v-model.number="form.annee" type="number" placeholder="2024" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Mise en circulation</label>
-              <input v-model="form.dateMiseEnCirculation" type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Mise en circulation</label>
+              <input v-model="form.dateMiseEnCirculation" type="date" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
           </div>
 
           <!-- Tracteur uniquement -->
           <div v-if="form.typeVehicule === 'tracteur'" class="border-t pt-4">
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Tracteur</p>
+            <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Tracteur</p>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Type de carburant</label>
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Type de carburant</label>
               <SearchableDropdown
                 v-model="form.typeCarburant"
                 :items="optCarburants"
@@ -70,10 +70,10 @@
 
           <!-- Remorque uniquement -->
           <div v-if="form.typeVehicule === 'remorque'" class="border-t pt-4">
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Remorque</p>
+            <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Remorque</p>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Type</label>
+                <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Type</label>
                 <SearchableDropdown
                   v-model="form.typeRemorque"
                   :items="optRemorques"
@@ -81,8 +81,8 @@
                 />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Capacité</label>
-                <input v-model="form.capacite" placeholder="28T ou 30000L" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Capacité</label>
+                <input v-model="form.capacite" placeholder="28T ou 30000L" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
               </div>
             </div>
           </div>
@@ -90,11 +90,11 @@
           <!-- Site + financier -->
           <div class="border-t pt-4 grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Site</label>
-              <input v-model="form.siteAffectation" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Site</label>
+              <input v-model="form.siteAffectation" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Mode acquisition</label>
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Mode acquisition</label>
               <SearchableDropdown
                 v-model="form.modeAcquisition"
                 :items="optform_modeAcquisition"
@@ -102,25 +102,25 @@
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Coût (MGA)</label>
-              <input v-model.number="form.coutAcquisition" type="number" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label class="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Coût (MGA)</label>
+              <input v-model.number="form.coutAcquisition" type="number" class="w-full border border-border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
           </div>
         </div>
 
         <!-- Footer -->
-        <div class="px-6 py-4 bg-gray-50 border-t">
+        <div class="px-6 py-4 bg-muted border-t">
           <!-- US 2.1.1 - le refus est motivé, jamais silencieux -->
           <div v-if="erreur" class="flex items-start gap-2 mb-3 text-danger">
             <AlertCircle class="w-4 h-4 shrink-0 mt-px" />
             <p class="text-xs leading-relaxed">{{ erreur }}</p>
           </div>
           <div class="flex justify-end gap-3">
-            <button class="px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-100 transition-colors" @click="emit('close')">
+            <button class="px-4 py-2 border border-border rounded text-sm text-muted-foreground hover:bg-muted transition-colors" @click="emit('close')">
               Annuler
             </button>
             <button :disabled="!peutCreer" @click="submit"
-              class="px-5 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-40">
+              class="px-5 py-2 bg-primary text-white rounded text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-40">
               Créer le véhicule
             </button>
           </div>
